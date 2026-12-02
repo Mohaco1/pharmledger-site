@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PharmLedger — For the owner's side of the counter.</title>
+<meta name="theme-color" content="#FFFFFF" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+  :root {
+    --paper: #FFFFFF;
+    --band: #F6F7F9;
+    --track: #E8EBEF;
+    --ink: #18181B;
+    --ink-2: #3F3F46;
+    --mute: #6B7280;
+    --hair: rgba(24, 24, 27, 0.10);
+    --hair-strong: rgba(24, 24, 27, 0.18);
+    --teal: #0F766E;
+    --teal-soft: rgba(15, 118, 110, 0.09);
+    --vermilion: #C2410C;
+    --vermilion-soft: rgba(194, 65, 12, 0.09);
+    --forest: #15803D;
+    --forest-soft: rgba(21, 128, 61, 0.09);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --shadow-phone: 0 24px 60px -16px rgba(24, 24, 27, 0.16), 0 4px 16px -4px rgba(24, 24, 27, 0.06);
+    --shadow-paper: 0 20px 50px -18px rgba(24, 24, 27, 0.14), 0 2px 10px -2px rgba(24, 24, 27, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .serif {
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  }
+  .mono {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  .micro-grid {
+    background-color: var(--band);
+    background-image:
+      linear-gradient(to right, rgba(24, 24, 27, 0.024) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(24, 24, 27, 0.024) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 48px);
+  }
+
+  /* Header */
+  header.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--hair);
+  }
+  .header-inner {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+  .edition-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mute);
+    padding: 2px 7px;
+    border: 1px solid var(--hair-strong);
+    border-radius: 5px;
+    letter-spacing: 0.04em;
+  }
+  nav.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  nav.site-nav a {
+    color: var(--ink-2);
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: color 0.15s ease;
+  }
+  nav.site-nav a:hover { color: var(--ink); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { background: #27272A; }
+  .btn-secondary {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--hair-strong);
+  }
+  .btn-secondary:hover {
+    background: var(--band);
+    border-color: rgba(24, 24, 27, 0.28);
+  }
+  .btn-lg {
+    min-height: 48px;
+    padding: 0 22px;
+    font-size: 15px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: clamp(44px, 7vw, 80px) 0 clamp(56px, 8vw, 88px);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.01em;
+    margin-bottom: 14px;
+  }
+  .eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--teal);
+  }
+  h1 {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--teal);
+    font-weight: 500;
+  }
+  .hero-lead {
+    margin: 20px 0 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 48ch;
+  }
+  .hero-actions {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .trust-row {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hair);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    font-size: 13px;
+    color: var(--mute);
+  }
+  .trust-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Phone Showcase Frame */
+  .phone-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .phone-frame {
+    width: 100%;
+    max-width: 364px;
+    background: var(--paper);
+    border: 1.5px solid rgba(24, 24, 27, 0.16);
+    border-radius: 34px;
+    padding: 10px;
+    box-shadow: var(--shadow-phone);
+  }
+  .phone-screen {
+    background: var(--paper);
+    border: 1px solid var(--hair);
+    border-radius: 25px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 560px;
+  }
+  .p-statusbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 18px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .p-appbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px 10px;
+    border-bottom: 1px solid var(--hair);
+    background: var(--paper);
+  }
+  .p-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .p-log-btn {
+    background: var(--ink);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .p-log-btn:hover { background: #27272A; }
+
+  .p-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+  }
+  .p-band {
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .p-seg {
+    display: inline-flex;
+    background: var(--track);
+    padding: 3px;
+    border-radius: 9px;
+    gap: 2px;
+  }
+  .p-seg button {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .p-seg button.active {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(24, 24, 27, 0.08);
+  }
+  .p-flush-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--hair);
+    background: var(--paper);
+    padding: 0 16px;
+    gap: 18px;
+  }
+  .p-flush-tab {
+    border: none;
+    background: none;
+    padding: 10px 0 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mute);
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+  }
+  .p-flush-tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+  .p-list {
+    padding: 6px 16px 14px;
+    flex: 1;
+  }
+  .p-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .p-row:last-child { border-bottom: none; }
+  .p-row-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.32;
+  }
+  .p-row-sub {
+    font-size: 12.5px;
+    color: var(--mute);
+    margin-top: 2px;
+    line-height: 1.35;
+  }
+  .p-pill {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .pill-open { background: var(--vermilion-soft); color: var(--vermilion); }
+  .pill-ok { background: var(--forest-soft); color: var(--forest); }
+  .pill-teal { background: var(--teal-soft); color: var(--teal); }
+  .pill-mute { background: var(--track); color: var(--ink-2); }
+
+  .p-rollup-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 10px;
+  }
+  .p-rollup-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mute);
+    padding: 0 4px 6px 0;
+    border-bottom: 1px solid var(--hair-strong);
+  }
+  .p-rollup-table td {
+    padding: 8px 4px 8px 0;
+    border-bottom: 1px solid var(--hair);
+    color: var(--ink-2);
+  }
+  .p-rollup-table tr.clickable { cursor: pointer; }
+  .p-rollup-table tr.clickable:hover td { background: rgba(15, 118, 110, 0.05); }
+  .p-rollup-table td:first-child { font-weight: 600; color: var(--ink); }
+
+  .p-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .p-chip {
+    border: 1px solid var(--hair-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .p-chip.active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .p-textarea {
+    width: 100%;
+    min-height: 76px;
+    border: 1px solid var(--hair-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--paper);
+    resize: none;
+    line-height: 1.45;
+  }
+  .p-cta {
+    width: 100%;
+    min-height: 44px;
+    border: none;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .p-cta-sec {
+    width: 100%;
+    min-height: 40px;
+    border: 1px solid var(--hair-strong);
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+
+  .p-dock {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid var(--hair);
+    background: var(--paper);
+    padding: 6px 4px 8px;
+  }
+  .p-dock button {
+    border: none;
+    background: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 2px;
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--mute);
+    cursor: pointer;
+  }
+  .p-dock button.active { color: var(--ink); }
+  .p-dock button svg { width: 18px; height: 18px; }
+
+  .phone-hint {
+    font-size: 13px;
+    color: var(--mute);
+    text-align: center;
+  }
+
+  /* Sections */
+  section.band-sec {
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+    padding: clamp(52px, 6.5vw, 76px) 0;
+  }
+  section.open-sec {
+    padding: clamp(56px, 7vw, 88px) 0;
+  }
+  .sec-head {
+    max-width: 64ch;
+    margin-bottom: 36px;
+  }
+  h2 {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(28px, 3.4vw, 39px);
+    font-weight: 500;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .sec-sub {
+    margin: 12px 0 0;
+    font-size: 16px;
+    color: var(--ink-2);
+    line-height: 1.58;
+  }
+
+  /* 3 Quiet Promises */
+  .promise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .promise-item {
+    border-top: 2px solid var(--ink);
+    padding-top: 18px;
+  }
+  .promise-num {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .promise-item h3 {
+    margin: 0 0 8px;
+    font-size: 17.5px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .promise-item p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink-2);
+    line-height: 1.56;
+  }
+
+  /* Old Way -> PharmLedger Reality Strip */
+  .shift-wrap {
+    margin-top: 44px;
+    padding-top: 32px;
+    border-top: 1px solid var(--hair-strong);
+  }
+  .shift-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mute);
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+  }
+  .shift-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1.15fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-top: 1px solid var(--hair);
+  }
+  .shift-old {
+    font-size: 14.5px;
+    color: var(--mute);
+  }
+  .shift-arrow {
+    color: var(--teal);
+    font-weight: 700;
+    text-align: center;
+  }
+  .shift-new {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Walkthrough Grid */
+  .walk-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .walk-card {
+    text-align: left;
+    background: var(--paper);
+    border: 1px solid var(--hair-strong);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .walk-card:hover { background: var(--band); }
+  .walk-card.active {
+    border-color: var(--ink);
+    background: var(--band);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  .walk-tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--teal);
+  }
+  .walk-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .walk-desc {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.45;
+  }
+
+  /* Physical A4 Paper Artifact Section */
+  .paper-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: clamp(28px, 5vw, 56px);
+    align-items: start;
+  }
+  .paper-sheet {
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 24, 27, 0.22);
+    border-radius: 4px;
+    padding: clamp(22px, 3.5vw, 34px);
+    box-shadow: var(--shadow-paper);
+    color: #18181B;
+    position: relative;
+  }
+  .paper-sheet::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(24, 24, 27, 0.06);
+    pointer-events: none;
+  }
+  .a4-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #18181B;
+  }
+  .a4-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 4px 0 2px;
+  }
+  .a4-meta {
+    font-size: 12px;
+    color: #52525B;
+    line-height: 1.45;
+  }
+  .a4-seal {
+    border: 1.5px solid #18181B;
+    padding: 6px 10px;
+    font-size: 11px;
+    line-height: 1.35;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .a4-sec {
+    margin-top: 16px;
+  }
+  .a4-sec-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #52525B;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(24, 24, 27, 0.16);
+    margin-bottom: 8px;
+  }
+  .a4-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .a4-table td {
+    padding: 6px 8px 6px 0;
+    border-bottom: 1px solid rgba(24, 24, 27, 0.09);
+    vertical-align: top;
+  }
+  .a4-table td:last-child {
+    text-align: right;
+    padding-right: 0;
+    white-space: nowrap;
+  }
+  .a4-thumbs {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .a4-thumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(24, 24, 27, 0.18);
+    padding: 5px 8px 5px 5px;
+    font-size: 11.5px;
+    color: #3F3F46;
+  }
+  .a4-thumb-box {
+    width: 40px;
+    height: 40px;
+    background: #F4F4F5;
+    border: 1px solid rgba(24, 24, 27, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .a4-foot {
+    margin-top: 18px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(24, 24, 27, 0.16);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #52525B;
+  }
+
+  /* Quiet Pull Quote */
+  .quote-band {
+    padding: clamp(44px, 6vw, 68px) 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .quote-inner {
+    border-left: 2.5px solid var(--teal);
+    padding-left: clamp(20px, 3vw, 32px);
+    max-width: 58ch;
+  }
+  .quote-text {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(24px, 3vw, 34px);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .quote-cap {
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--mute);
+  }
+
+  /* NSW 2026 Grid */
+  .nsw-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 36px;
+  }
+  .nsw-row {
+    padding: 18px 0;
+    border-top: 1px solid var(--hair);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .nsw-badge {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--teal);
+    background: var(--teal-soft);
+    padding: 4px 9px;
+    border-radius: 6px;
+    margin-top: 2px;
+  }
+  .nsw-row h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .nsw-row p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink-2);
+    line-height: 1.54;
+  }
+
+  /* Install Section */
+  .install-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 36px;
+    align-items: center;
+    background: var(--paper);
+    border: 1px solid var(--hair-strong);
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 4vw, 40px);
+  }
+  .os-tabs {
+    display: inline-flex;
+    background: var(--track);
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+  }
+  .os-tabs button {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    padding: 7px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .os-tabs button.active {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(24, 24, 27, 0.08);
+  }
+  .install-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .install-steps li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .install-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .icon-preview, .qr-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    padding: 20px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hair);
+  }
+  .sumi-app-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 18px;
+    background: #18181B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 28px -8px rgba(24, 24, 27, 0.35);
+  }
+  .qr-box {
+    width: 112px;
+    height: 112px;
+    background: #FFFFFF;
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid var(--hair-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .qr-box svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .copy-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  /* Footer */
+  footer.site-footer {
+    border-top: 1px solid var(--hair);
+    padding: 32px 0 44px;
+    font-size: 13.5px;
+    color: var(--mute);
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+
+
+  /* Footer legal links & Hobonichi legal modal */
+  .footer-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .footer-link-btn {
+    border: none;
+    background: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--hair-strong);
+    cursor: pointer;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  }
+  .footer-link-btn:hover {
+    color: var(--ink);
+    text-decoration-color: var(--ink);
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 24, 27, 0.45);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 80;
+  }
+  .modal-backdrop.open {
+    display: flex;
+  }
+  .modal-card {
+    width: 100%;
+    max-width: 640px;
+    max-height: 85vh;
+    background: var(--paper);
+    border: 1px solid var(--hair-strong);
+    border-radius: 16px;
+    box-shadow: 0 28px 64px -16px rgba(24, 24, 27, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--hair);
+    background: var(--band);
+  }
+  .modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--hair-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-close:hover { background: var(--track); }
+  .modal-body {
+    padding: 22px 24px 26px;
+    overflow-y: auto;
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: var(--ink-2);
+  }
+  .modal-body h3 {
+    margin: 0 0 6px;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .modal-body h4 {
+    margin: 18px 0 6px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .modal-body p {
+    margin: 0 0 10px;
+  }
+  .modal-meta {
+    font-size: 12px;
+    color: var(--mute);
+    margin-bottom: 16px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 60;
+    box-shadow: 0 10px 30px rgba(24, 24, 27, 0.22);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+
+  /* ui-catalogue inspired tactile micro-motion */
+  @keyframes sheetIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .sheet-enter {
+    animation: sheetIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .btn-morphed {
+    background: var(--forest) !important;
+    color: #FFFFFF !important;
+    border-color: var(--forest) !important;
+  }
+  .p-cta.saved-morph {
+    background: var(--forest);
+    transition: background 0.2s ease, transform 0.12s ease;
+  }
+  .p-rollup-table tr.clickable td:first-child::after {
+    content: ' →';
+    opacity: 0;
+    color: var(--teal);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    display: inline-block;
+    transform: translateX(-3px);
+  }
+  .p-rollup-table tr.clickable:hover td:first-child::after {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .walk-card {
+    position: relative;
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+  }
+  .walk-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -12px rgba(24, 24, 27, 0.16);
+  }
+  .walk-card.active::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--teal);
+  }
+  .kbd-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--mute);
+  }
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border: 1px solid var(--hair-strong);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: var(--paper);
+    color: var(--ink-2);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sheet-enter { animation: none; }
+    .walk-card:hover { transform: none; }
+  }
+
+  @media (max-width: 920px) {
+    .hero-grid, .install-box, .paper-grid { grid-template-columns: 1fr; }
+    .promise-grid { grid-template-columns: 1fr; }
+    .walk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nsw-grid { grid-template-columns: 1fr; }
+    .shift-row { grid-template-columns: 1fr; gap: 4px; }
+    .shift-arrow { text-align: left; }
+    nav.site-nav { display: none; }
+  }
+  @media (max-width: 520px) {
+    .walk-grid, .install-right { grid-template-columns: 1fr; }
+    .edition-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="brand" aria-label="PharmLedger home">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="4" y="3.5" width="16" height="21" rx="3" stroke="#18181B" stroke-width="2.1"/>
+        <line x1="8.5" y1="3.5" x2="8.5" y2="24.5" stroke="#18181B" stroke-width="1.6"/>
+        <path d="M19.5 14V22M15.5 18H23.5" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span>PharmLedger</span>
+      <span class="edition-tag mono">NSW · 2026</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#inside">Inside the app</a>
+      <a href="#paper">A4 print</a>
+      <a href="#nsw">NSW rules</a>
+      <a href="#install">Install</a>
+    </nav>
+    <a class="btn btn-primary" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer">Open app</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span>For the owner's side of the counter</div>
+        <h1>A calm compliance register <em>for NSW pharmacy proprietors.</em></h1>
+        <p class="hero-lead">
+          Track quarterly S8 stocktakes, monthly script spot-checks, SOP updates, and inspection evidence on your phone—without staff logins, patient data, or desktop portal clutter.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer">Open PharmLedger</a>
+          <a class="btn btn-secondary btn-lg" href="#inside">Explore the 5 workflows</a>
+        </div>
+        <div class="trust-row">
+          <span class="trust-item">Offline-first PWA</span>
+          <span class="trust-item">Zero patient data</span>
+          <span class="trust-item">Proprietor-only</span>
+          <span class="trust-item">B&amp;W A4 inspection print</span>
+        </div>
+      </div>
+
+      <!-- LIVE INTERACTIVE PHONE PREVIEW -->
+      <div class="phone-stage" id="phone-stage">
+        <div class="phone-frame" role="region" aria-label="Interactive PharmLedger phone preview">
+          <div class="phone-screen">
+            <div class="p-statusbar">
+              <span class="tnum">9:41</span>
+              <span class="mono" style="font-size:11px;color:var(--teal);">Offline ready</span>
+            </div>
+            <div class="p-appbar">
+              <div class="p-brand">
+                <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <rect x="4" y="3.5" width="16" height="21" rx="3" stroke="#18181B" stroke-width="2.2"/>
+                  <line x1="8.5" y1="3.5" x2="8.5" y2="24.5" stroke="#18181B" stroke-width="1.6"/>
+                  <path d="M19.5 14V22M15.5 18H23.5" stroke="#0F766E" stroke-width="2.8" stroke-linecap="round"/>
+                </svg>
+                <span>PharmLedger</span>
+              </div>
+              <button type="button" class="p-log-btn" id="phone-quick-log-btn">+ Log</button>
+            </div>
+
+            <div class="p-body" id="phone-body"></div>
+
+            <div class="p-dock" role="tablist" aria-label="Phone preview tabs">
+              <button type="button" role="tab" data-screen="today" class="active" aria-selected="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Today
+              </button>
+              <button type="button" role="tab" data-screen="log" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Quick Log
+              </button>
+              <button type="button" role="tab" data-screen="spotcheck" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                Reviews
+              </button>
+              <button type="button" role="tab" data-screen="ask" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Ask
+              </button>
+              <button type="button" role="tab" data-screen="inspect" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Inspect
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="phone-hint kbd-hint">Tap the phone tabs or press <span class="kbd">1</span>–<span class="kbd">5</span> to switch screens.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THREE QUIET PROMISES + OLD WAY -> PHARMLEDGER -->
+  <section class="band-sec micro-grid">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Built like stationery, not an enterprise audit portal.</h2>
+        <p class="sec-sub">Most pharmacy compliance tools bolt on HR rosters, e-learning, and percentage scorecards. PharmLedger stays focused strictly on what a proprietor actually needs to see, check, and sign off.</p>
+      </div>
+      <div class="promise-grid">
+        <div class="promise-item">
+          <div class="promise-num mono">01 · PROPRIETOR-ONLY</div>
+          <h3>Zero staff logins or HR bloat</h3>
+          <p>No rostering, no payroll, no password resets for casuals. Tick off SOP team briefings and hand over a 1-page Locum Day-1 Sheet without creating a single staff account.</p>
+        </div>
+        <div class="promise-item">
+          <div class="promise-num mono">02 · PRIVACY BY DESIGN</div>
+          <h3>Offline-first &amp; zero patient data</h3>
+          <p>Runs locally on your phone even if dispensary Wi-Fi drops. Premises photos are compressed and stripped of EXIF data, and no identifiable patient details ever enter the ledger.</p>
+        </div>
+        <div class="promise-item">
+          <div class="promise-num mono">03 · HELPER, NOT POLICEMAN</div>
+          <h3>No percentage rings or auto-approvals</h3>
+          <p>Drafts save you typing—from meeting agendas to SOP change notes—but nothing is ever auto-closed or auto-signed. Every sign-off stays explicitly in the proprietor's hands.</p>
+        </div>
+      </div>
+
+      <div class="shift-wrap">
+        <div class="shift-kicker mono">WHAT IT ACTUALLY REPLACES</div>
+        <div class="shift-row">
+          <div class="shift-old">SafetyCulture PDFs, clipboards &amp; monthly meeting folders</div>
+          <div class="shift-arrow" aria-hidden="true">→</div>
+          <div class="shift-new">2-tap phone spot-checks + auto-built 30-day meeting agenda</div>
+        </div>
+        <div class="shift-row">
+          <div class="shift-old">Sunday locum texting for eTG/AMH logins &amp; fridge contacts</div>
+          <div class="shift-arrow" aria-hidden="true">→</div>
+          <div class="shift-new">1-page printable Locum Day-1 Sheet (NSW Reg 2025 s 13)</div>
+        </div>
+        <div class="shift-row">
+          <div class="shift-old">Calling three stores to check who missed an S8 stocktake</div>
+          <div class="shift-arrow" aria-hidden="true">→</div>
+          <div class="shift-new">1-row-per-store calm owner rollup under All pharmacies</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE WALKTHROUGH -->
+  <section class="open-sec" id="inside">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Five everyday workflows—all reachable in two taps.</h2>
+        <p class="sec-sub">Select any workflow below to load it straight into the interactive phone preview at the top.</p>
+      </div>
+      <div class="walk-grid" id="walk-grid">
+        <button type="button" class="walk-card active" data-target="today">
+          <span class="walk-tag mono">01 · TODAY</span>
+          <span class="walk-title">Calm daily brief &amp; multi-site rollup</span>
+          <span class="walk-desc">Capped at 3 priority items per store, plus a 1-line-per-pharmacy ledger when viewing All pharmacies.</span>
+        </button>
+        <button type="button" class="walk-card" data-target="log">
+          <span class="walk-tag mono">02 · QUICK LOG</span>
+          <span class="walk-title">3-second photo &amp; chip capture</span>
+          <span class="walk-desc">Tap Fridge log, S8 register, RUM bin, or Premises, snap a compressed proof photo, and save with zero typing.</span>
+        </button>
+        <button type="button" class="walk-card" data-target="spotcheck">
+          <span class="walk-tag mono">03 · REVIEWS</span>
+          <span class="walk-title">Monthly spot-check &amp; meeting agenda</span>
+          <span class="walk-desc">Service-gated S8, cannabis &amp; OTP checks plus a 1-tap offline meeting agenda built from your last 30 days.</span>
+        </button>
+        <button type="button" class="walk-card" data-target="ask">
+          <span class="walk-tag mono">04 · ASK</span>
+          <span class="walk-title">My pharmacy ↔ NSW rules</span>
+          <span class="walk-desc">Check your own open actions, S8 witness eligibility, or current NSW statutory rules in plain English.</span>
+        </button>
+        <button type="button" class="walk-card" data-target="inspect">
+          <span class="walk-tag mono">05 · INSPECT</span>
+          <span class="walk-title">Locum Day-1 Sheet &amp; Counter View</span>
+          <span class="walk-desc">Generate an A4 Reg 2025 s 13 locum access guide or switch to read-only Counter View when an inspector visits.</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHYSICAL A4 PAPER PAYOFF -->
+  <section class="band-sec micro-grid" id="paper">
+    <div class="wrap paper-grid">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span>From phone to clipboard</div>
+        <h2>What lands on the counter when an inspector visits.</h2>
+        <p class="sec-sub">
+          Everything you log on your phone compiles into crisp black-and-white A4 stationery—with your proprietor sign-off seal, versioned SOP briefing counts, and compact premises proof photos. Zero patient identifiers.
+        </p>
+        <div style="margin-top:22px;">
+          <div class="p-seg" role="tablist" aria-label="A4 print preview selector">
+            <button type="button" role="tab" class="active" data-a4="evidence" aria-selected="true">Evidence Pack (A4)</button>
+            <button type="button" role="tab" data-a4="locum" aria-selected="false">Locum Day-1 Sheet (A4)</button>
+          </div>
+        </div>
+        <div class="copy-row">
+          <button type="button" class="btn btn-secondary" id="a4-copy-btn">Copy WhatsApp summary</button>
+        </div>
+      </div>
+
+      <div class="paper-sheet" id="a4-preview" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- QUIET EDITORIAL PULL QUOTE -->
+  <section class="quote-band">
+    <div class="wrap">
+      <div class="quote-inner">
+        <p class="quote-text">“Built for the three minutes between finishing the last script and locking the dispensary door.”</p>
+        <div class="quote-cap">Designed with NSW community pharmacy proprietors—calm enough to use every week, thorough enough to hand straight to an inspector.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NSW 2026 RULES -->
+  <section class="band-sec micro-grid" id="nsw">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Grounded in current NSW community pharmacy rules.</h2>
+        <p class="sec-sub">Built specifically around NSW Poisons and Therapeutic Goods requirements rather than generic overseas checklists.</p>
+      </div>
+      <div class="nsw-grid">
+        <div class="nsw-row">
+          <span class="nsw-badge mono">S8 · 3 MO</span>
+          <div>
+            <h3>Quarterly S8 stocktake rhythm</h3>
+            <p>Tracks the 3-month Schedule 8 stocktake cycle with due dates in Australian format and offline `.ics` calendar exports.</p>
+          </div>
+        </div>
+        <div class="nsw-row">
+          <span class="nsw-badge mono">REG 2025 s 13</span>
+          <div>
+            <h3>Written locum access guide</h3>
+            <p>Auto-builds a 1-page printable Locum Day-1 Sheet covering eTG/AMH access steps, cold-chain PHU contacts, and active SOP versions.</p>
+          </div>
+        </div>
+        <div class="nsw-row">
+          <span class="nsw-badge mono">SPOT-CHECKS</span>
+          <div>
+            <h3>Monthly script &amp; OTP oversight</h3>
+            <p>Replaces paper and PDF monthly audit sheets with service-gated S8, stimulant, medicinal cannabis, and OTP spot-checks.</p>
+          </div>
+        </div>
+        <div class="nsw-row">
+          <span class="nsw-badge mono">A4 PRINT</span>
+          <div>
+            <h3>Inspection-ready Evidence Pack</h3>
+            <p>Compiles signed Site Visits, SOP versions + team briefing counts, before/after proof photos, and spot-checks into crisp B&amp;W A4 output.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL ON PHONE -->
+  <section class="open-sec" id="install">
+    <div class="wrap">
+      <div class="install-box">
+        <div>
+          <h2 style="margin-bottom:10px;">Add to your home screen in 10 seconds.</h2>
+          <p class="sec-sub" style="margin-top:0;margin-bottom:20px;">No app store downloads or logins required. Opens full-screen and works offline straight away.</p>
+          <div class="os-tabs" role="tablist" aria-label="Phone platform">
+            <button type="button" role="tab" class="active" data-os="ios" aria-selected="true">iPhone (Safari)</button>
+            <button type="button" role="tab" data-os="android" aria-selected="false">Android (Chrome)</button>
+          </div>
+          <ol class="install-steps" id="install-steps"></ol>
+          <div class="copy-row">
+            <a class="btn btn-primary" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer">Open PharmLedger</a>
+            <button type="button" class="btn btn-secondary" id="copy-link-btn">Copy app link</button>
+          </div>
+        </div>
+
+        <div class="install-right">
+          <div class="icon-preview micro-grid">
+            <div class="sumi-app-icon" aria-label="PharmLedger home screen icon">
+              <svg width="46" height="46" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="4" y="3.5" width="16" height="21" rx="3" stroke="#FFFFFF" stroke-width="2.1"/>
+                <line x1="8.5" y1="3.5" x2="8.5" y2="24.5" stroke="#FFFFFF" stroke-width="1.6"/>
+                <path d="M19.5 14V22M15.5 18H23.5" stroke="#14B8A6" stroke-width="2.7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:14.5px;">PharmLedger</div>
+              <div class="mono" style="font-size:11.5px;color:var(--mute);margin-top:2px;">Home screen icon</div>
+            </div>
+          </div>
+
+          <div class="qr-card micro-grid">
+            <div class="qr-box" id="qr-box" aria-label="QR code to open PharmLedger on your phone"></div>
+            <div>
+              <div style="font-weight:700;font-size:14.5px;">Scan on phone</div>
+              <div class="mono" style="font-size:11.5px;color:var(--mute);margin-top:2px;">Camera → Open</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div style="display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;">
+      <svg width="18" height="18" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="4" y="3.5" width="16" height="21" rx="3" stroke="#18181B" stroke-width="2.2"/>
+        <line x1="8.5" y1="3.5" x2="8.5" y2="24.5" stroke="#18181B" stroke-width="1.6"/>
+        <path d="M19.5 14V22M15.5 18H23.5" stroke="#0F766E" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <span>PharmLedger</span>
+    </div>
+    <div>Built for NSW community pharmacy proprietors · Not a dispensing system, drug register, or clinical record.</div>
+    <div class="footer-links">
+      <button type="button" class="footer-link-btn" data-open-legal="terms">Terms &amp; Disclaimer</button>
+      <button type="button" class="footer-link-btn" data-open-legal="privacy">Privacy</button>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+  <div class="modal-card sheet-enter">
+    <div class="modal-head">
+      <div class="p-seg" role="tablist" aria-label="Legal notices">
+        <button type="button" role="tab" data-legal-tab="terms" class="active" aria-selected="true">Terms &amp; Disclaimer</button>
+        <button type="button" role="tab" data-legal-tab="privacy" aria-selected="false">Privacy Notice</button>
+      </div>
+      <button type="button" class="modal-close" id="legal-modal-close" aria-label="Close legal notice">&times;</button>
+    </div>
+    <div class="modal-body" id="legal-modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const APP_URL = 'https://app.pharmledger.com.au/';
+
+  const state = {
+    screen: 'today',
+    todayScope: 'all',
+    todayTab: 'now',
+    selectedStore: 'Rockdale Pharmacy',
+    selectedChip: '',
+    logText: '',
+    logSaved: false,
+    agendaOpen: false,
+    askMode: 'pharmacy',
+    inspectMode: 'locum',
+    a4Mode: 'evidence',
+    os: 'ios'
+  };
+
+  const chipPresets = {
+    'Fridge log': 'Fridge min/max log missed or needs follow-up',
+    'S8 register': 'S8 register entry or balance check needs follow-up',
+    'RUM bin': 'RUM bin full or collection/label check needed',
+    'Premises': 'Premises or equipment item needs attention'
+  };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(successMsg);
+    } catch (err) {
+      showToast('Copied text ready.');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function renderPhone() {
+    const body = document.getElementById('phone-body');
+    document.querySelectorAll('.p-dock button').forEach(b => {
+      const active = b.dataset.screen === state.screen;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    document.querySelectorAll('.walk-card').forEach(c => {
+      c.classList.toggle('active', c.dataset.target === state.screen);
+    });
+
+    if (state.screen === 'today') {
+      const stores = [
+        { name: 'Rockdale', open: '2', overdue: true, s8: '14 Jan', visit: '28 Nov' },
+        { name: 'Bexley', open: '0', overdue: false, s8: '2 Feb', visit: '19 Nov' },
+        { name: 'Chapel St', open: '1', overdue: false, s8: '20 Jan', visit: '12 Nov' }
+      ];
+      const rollupHtml = state.todayScope === 'all' ? `
+        <table class="p-rollup-table" aria-label="All pharmacies rollup">
+          <thead><tr><th>Pharmacy</th><th>Open</th><th>S8 due</th><th>Last visit</th></tr></thead>
+          <tbody>
+            ${stores.map(s => `
+              <tr class="clickable" data-jump-store="${s.name} Pharmacy">
+                <td>${s.name}</td>
+                <td class="tnum" style="font-weight:700;color:${s.overdue ? 'var(--vermilion)' : 'var(--ink)'};">${s.open}</td>
+                <td class="tnum">${s.s8}</td>
+                <td class="tnum">${s.visit}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      ` : `<div style="margin-top:8px;font-size:13px;color:var(--ink-2);"><strong>${state.selectedStore}</strong> · 2 open actions · S8 due 14 Jan</div>`;
+
+      const rows = state.todayTab === 'now' ? [
+        { title: 'Fridge door seal re-check', sub: '14-day follow-up · Due 4 Dec 2026', pill: 'Open', cls: 'pill-open' },
+        { title: 'Monthly script & OTP spot-check', sub: 'December review · 4 checks', pill: 'Due', cls: 'pill-teal' },
+        { title: 'Cold Chain SOP v1.1', sub: 'Team briefed: 3 of 4', pill: 'Active', cls: 'pill-ok' }
+      ] : [
+        { title: 'Sublocade® final order cutoff', sub: 'NSW Health · 11 Dec 2026', pill: 'NSW', cls: 'pill-teal' },
+        { title: 'Quarterly S8 stocktake', sub: '3-month cycle · Due 14 Jan 2027', pill: 'Statutory', cls: 'pill-mute' },
+        { title: 'Quarterly proprietor site visit', sub: 'Next window · Feb 2027', pill: 'Planned', cls: 'pill-mute' }
+      ];
+
+      body.innerHTML = `
+        <div class="p-band micro-grid">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="mono" style="font-size:11.5px;color:var(--mute);">TUE 2 DEC 2026</span>
+            <div class="p-seg">
+              <button type="button" data-scope="all" class="${state.todayScope === 'all' ? 'active' : ''}">All pharmacies</button>
+              <button type="button" data-scope="single" class="${state.todayScope === 'single' ? 'active' : ''}">Single</button>
+            </div>
+          </div>
+          ${rollupHtml}
+        </div>
+        <div class="p-flush-tabs">
+          <button type="button" class="p-flush-tab ${state.todayTab === 'now' ? 'active' : ''}" data-today-tab="now">Now (3)</button>
+          <button type="button" class="p-flush-tab ${state.todayTab === 'upcoming' ? 'active' : ''}" data-today-tab="upcoming">Upcoming (3)</button>
+        </div>
+        <div class="p-list">
+          ${rows.map(r => `
+            <div class="p-row">
+              <div>
+                <div class="p-row-title">${r.title}</div>
+                <div class="p-row-sub">${r.sub}</div>
+              </div>
+              <span class="p-pill ${r.cls}">${r.pill}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else if (state.screen === 'log') {
+      body.innerHTML = `
+        <div class="p-band micro-grid">
+          <div class="mono" style="font-size:11.5px;color:var(--teal);">NEW ACTION · ZERO-TYPING CAPTURE</div>
+          <div style="font-size:15px;font-weight:700;margin-top:3px;">Log issue + photo</div>
+          <div style="font-size:12.5px;color:var(--mute);margin-top:2px;">Tap a preset chip, attach a premises photo, and save.</div>
+        </div>
+        <div class="p-list">
+          <div style="font-size:12px;font-weight:600;color:var(--mute);margin-top:6px;">Quick-fill presets</div>
+          <div class="p-chip-row">
+            ${Object.keys(chipPresets).map(k => `
+              <button type="button" class="p-chip ${state.selectedChip === k ? 'active' : ''}" data-chip="${k}">${k}</button>
+            `).join('')}
+          </div>
+          <textarea class="p-textarea" id="phone-log-input" placeholder="Or type a short note (no patient names or identifiers)...">${state.logText}</textarea>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:9px 11px;border:1px dashed var(--hair-strong);border-radius:9px;font-size:12.5px;color:var(--ink-2);">
+            <span>Premises photo · EXIF stripped (&lt;150 KB)</span>
+            <span class="p-pill pill-ok">Ready</span>
+          </div>
+          <button type="button" class="p-cta ${state.logSaved ? 'saved-morph' : ''}" id="phone-save-log">${state.logSaved ? '✓ Saved to Open Actions' : 'Save action'}</button>
+        </div>
+      `;
+    } else if (state.screen === 'spotcheck') {
+      body.innerHTML = `
+        <div class="p-band micro-grid">
+          <div class="mono" style="font-size:11.5px;color:var(--teal);">MONTHLY SPOT-CHECK &amp; MEETING</div>
+          <div style="font-size:15px;font-weight:700;margin-top:3px;">Dec 2026 · Script &amp; OTP review</div>
+          <div style="font-size:12.5px;color:var(--mute);margin-top:2px;">Service-gated · Proprietor sign-off required</div>
+        </div>
+        <div class="p-list">
+          <div class="p-row">
+            <div><div class="p-row-title">Random S8 &amp; stimulant scripts</div><div class="p-row-sub">Balances &amp; endorsements sighted</div></div>
+            <span class="p-pill pill-ok">Satisfactory</span>
+          </div>
+          <div class="p-row">
+            <div><div class="p-row-title">Daily OTP / Suboxone recon</div><div class="p-row-sub">Signed register sighted</div></div>
+            <span class="p-pill pill-ok">Satisfactory</span>
+          </div>
+          <button type="button" class="p-cta-sec" id="phone-agenda-btn">${state.agendaOpen ? 'Hide meeting agenda draft' : 'Build meeting agenda (last 30 days)'}</button>
+          ${state.agendaOpen ? `
+            <div style="margin-top:10px;padding:10px 12px;border:1px solid var(--hair-strong);border-radius:10px;background:var(--band);font-size:12.5px;line-height:1.48;color:var(--ink-2);">
+              <div class="mono" style="font-size:11px;color:var(--teal);margin-bottom:5px;">DRAFT — REVIEW BEFORE SHARING (0 PHI)</div>
+              • 2 open actions (Fridge door seal due 4 Dec)<br/>
+              • 3 actions closed in last 30 days<br/>
+              • Cold Chain SOP bumped to v1.1 (3 of 4 briefed)<br/>
+              • Sublocade® final orders due 11 Dec 2026
+            </div>
+          ` : ''}
+        </div>
+      `;
+    } else if (state.screen === 'ask') {
+      const items = state.askMode === 'pharmacy' ? [
+        { q: 'Who can witness an S8 destruction?', a: 'Checks your active Staff list for an eligible registered pharmacist on duty (excluding the dispensing proprietor where required).' },
+        { q: 'What is overdue right now?', a: '0 overdue actions · 1 upcoming 14-day re-check (Fridge door seal, 4 Dec 2026).' }
+      ] : [
+        { q: 'Electronic publications for locums', a: 'NSW Reg 2025 s 13 requires current eTG & AMH access plus a written access guide on premises for locums.' },
+        { q: 'S8 stocktake frequency (Nov 2026)', a: 'Schedule 8 stocktakes are required every 3 months under the 5 Nov 2026 NSW Poisons & Therapeutic Goods updates.' }
+      ];
+      body.innerHTML = `
+        <div class="p-band micro-grid">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span style="font-size:14.5px;font-weight:700;">Ask PharmLedger</span>
+            <div class="p-seg">
+              <button type="button" data-ask="pharmacy" class="${state.askMode === 'pharmacy' ? 'active' : ''}">My pharmacy</button>
+              <button type="button" data-ask="nsw" class="${state.askMode === 'nsw' ? 'active' : ''}">NSW rules</button>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--mute);margin-top:6px;">Deterministic offline lookup · Zero cloud AI required</div>
+        </div>
+        <div class="p-list">
+          ${items.map(it => `
+            <div class="p-row" style="flex-direction:column;align-items:flex-start;gap:4px;">
+              <div class="p-row-title">${it.q}</div>
+              <div class="p-row-sub" style="color:var(--ink-2);">${it.a}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else if (state.screen === 'inspect') {
+      const content = state.inspectMode === 'locum' ? `
+        <div class="p-row">
+          <div><div class="p-row-title">eTG &amp; AMH Access Guide</div><div class="p-row-sub">Desktop bookmarks on Dispensary PC 1 &amp; 2 (Reg 2025 s 13)</div></div>
+          <span class="p-pill pill-teal">s 13</span>
+        </div>
+        <div class="p-row">
+          <div><div class="p-row-title">Cold-chain PHU &amp; Proprietor</div><div class="p-row-sub">SESLHD PHU 1300 066 055 · No PINs or passwords stored</div></div>
+        </div>
+        <div class="p-row">
+          <div><div class="p-row-title">Active Services &amp; SOPs</div><div class="p-row-sub">S8, DAA, OTP, Vaccination · Cold Chain v1.1 (3/4 briefed)</div></div>
+        </div>
+        <button type="button" class="p-cta-sec" id="phone-print-sheet">Copy for WhatsApp / Print 1-page A4</button>
+      ` : `
+        <div class="p-row">
+          <div><div class="p-row-title">Read-only Counter View</div><div class="p-row-sub">Hand your phone to an inspector without exposing edits</div></div>
+          <span class="p-pill pill-ok">Locked</span>
+        </div>
+        <div class="p-row">
+          <div><div class="p-row-title">Proprietor Sign-Off Seal</div><div class="p-row-sub">Signed 1 Dec 2026, 10:03 am · Seal PL-0699D4819A</div></div>
+          <span class="p-pill pill-ok">Verified</span>
+        </div>
+        <div class="p-row">
+          <div><div class="p-row-title">Evidence Pack Summary</div><div class="p-row-sub">Site Visit · 4 Spot-Checks · 2 Proof Photos · 0 PHI</div></div>
+        </div>
+      `;
+      body.innerHTML = `
+        <div class="p-band micro-grid">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span style="font-size:14.5px;font-weight:700;">Inspection &amp; Print</span>
+            <div class="p-seg">
+              <button type="button" data-inspect="locum" class="${state.inspectMode === 'locum' ? 'active' : ''}">Locum Sheet</button>
+              <button type="button" data-inspect="counter" class="${state.inspectMode === 'counter' ? 'active' : ''}">Counter View</button>
+            </div>
+          </div>
+        </div>
+        <div class="p-list">${content}</div>
+      `;
+    }
+  }
+
+  function triggerSheetMotion(el) {
+    if (!el) return;
+    el.classList.remove('sheet-enter');
+    void el.offsetWidth;
+    el.classList.add('sheet-enter');
+  }
+
+  function morphButton(btn, label) {
+    if (!btn) return;
+    if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
+    btn.textContent = label;
+    btn.classList.add('btn-morphed');
+    clearTimeout(btn._morphTimer);
+    btn._morphTimer = setTimeout(() => {
+      btn.textContent = btn.dataset.origLabel;
+      btn.classList.remove('btn-morphed');
+    }, 2200);
+  }
+
+  function renderA4() {
+    const el = document.getElementById('a4-preview');
+    document.querySelectorAll('[data-a4]').forEach(btn => {
+      const active = btn.dataset.a4 === state.a4Mode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    if (state.a4Mode === 'evidence') {
+      el.innerHTML = `
+        <div class="a4-top">
+          <div>
+            <div style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;">
+              <svg width="16" height="16" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="4" y="3.5" width="16" height="21" rx="3" stroke="#18181B" stroke-width="2.4"/>
+                <line x1="8.5" y1="3.5" x2="8.5" y2="24.5" stroke="#18181B" stroke-width="1.8"/>
+                <path d="M19.5 14V22M15.5 18H23.5" stroke="#18181B" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+              <span>PHARMLEDGER · EVIDENCE PACK</span>
+            </div>
+            <div class="a4-title">Sample NSW Community Pharmacy</div>
+            <div class="a4-meta mono">Generated 2 Dec 2026 · Australian dates · 0 patient identifiers</div>
+          </div>
+          <div class="a4-seal mono">
+            <strong>PROPRIETOR SIGN-OFF</strong><br/>
+            1 Dec 2026, 10:03 am<br/>
+            Seal PL-0699D4819A
+          </div>
+        </div>
+
+        <div class="a4-sec">
+          <div class="a4-sec-title mono">Monthly Script &amp; OTP Spot-Checks</div>
+          <table class="a4-table">
+            <tr><td><strong>1 Dec 2026</strong> · Random S8 &amp; stimulant scripts</td><td class="mono">Satisfactory</td></tr>
+            <tr><td><strong>1 Dec 2026</strong> · Daily Suboxone / OTP balance recon</td><td class="mono">Satisfactory</td></tr>
+            <tr><td><strong>1 Dec 2026</strong> · Medicinal cannabis endorsement check</td><td class="mono">Satisfactory</td></tr>
+          </table>
+        </div>
+
+        <div class="a4-sec">
+          <div class="a4-sec-title mono">Adopted Procedures &amp; Team Briefings</div>
+          <table class="a4-table">
+            <tr><td>Cold Chain &amp; Vaccine Management <strong>v1.1</strong></td><td class="mono">Briefed: 3 of 4</td></tr>
+            <tr><td>Schedule 8 Quarterly Stocktake <strong>v1.0</strong></td><td class="mono">Briefed: 4 of 4</td></tr>
+          </table>
+        </div>
+
+        <div class="a4-sec">
+          <div class="a4-sec-title mono">Premises Proof Photos (EXIF Stripped)</div>
+          <div class="a4-thumbs">
+            <div class="a4-thumb">
+              <div class="a4-thumb-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="8" y1="6" x2="8" y2="7"/><line x1="8" y1="14" x2="8" y2="17"/></svg>
+              </div>
+              <div><strong>Fridge seal fixed</strong><br/><span class="mono">28 Nov 2026</span></div>
+            </div>
+            <div class="a4-thumb">
+              <div class="a4-thumb-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <div><strong>S8 safe lock</strong><br/><span class="mono">1 Dec 2026</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="a4-foot mono">
+          <span>B&amp;W A4 Print Ready</span>
+          <span>Page 1 of 1 · Zero PHI</span>
+        </div>
+      `;
+    } else {
+      el.innerHTML = `
+        <div class="a4-top">
+          <div>
+            <div style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;">
+              <svg width="16" height="16" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="4" y="3.5" width="16" height="21" rx="3" stroke="#18181B" stroke-width="2.4"/>
+                <line x1="8.5" y1="3.5" x2="8.5" y2="24.5" stroke="#18181B" stroke-width="1.8"/>
+                <path d="M19.5 14V22M15.5 18H23.5" stroke="#18181B" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+              <span>PHARMLEDGER · LOCUM DAY-1 SHEET</span>
+            </div>
+            <div class="a4-title">Written Access Guide &amp; Shift Handover</div>
+            <div class="a4-meta mono">NSW Reg 2025 s 13 · Mandatory electronic publications guide</div>
+          </div>
+          <div class="a4-seal mono">
+            <strong>PRINT &amp; PIN</strong><br/>
+            Updated 2 Dec 2026<br/>
+            No logins needed
+          </div>
+        </div>
+
+        <div class="a4-sec">
+          <div class="a4-sec-title mono">Electronic Publications Access (Reg 2025 s 13)</div>
+          <table class="a4-table">
+            <tr><td><strong>eTG Complete &amp; AMH</strong> · Bookmarked on Dispensary PC 1 &amp; PC 2. Contact proprietor if session prompts sign-in.</td><td class="mono">Mandatory</td></tr>
+          </table>
+        </div>
+
+        <div class="a4-sec">
+          <div class="a4-sec-title mono">Key Contacts &amp; Cold Chain</div>
+          <table class="a4-table">
+            <tr><td><strong>Proprietor on call</strong> · Confirm key &amp; S8 safe handover before shift</td><td class="mono">04XX XXX XXX</td></tr>
+            <tr><td><strong>Local Public Health Unit</strong> · Cold-chain breach advice</td><td class="mono">1300 066 055</td></tr>
+          </table>
+        </div>
+
+        <div class="a4-sec">
+          <div class="a4-sec-title mono">Active Services &amp; Current SOPs</div>
+          <table class="a4-table">
+            <tr><td>Enabled services: <strong>S8 · DAA · OTP · Vaccination</strong></td><td class="mono">4 active</td></tr>
+            <tr><td>Cold Chain &amp; Vaccine SOP (v1.1) · S8 Stocktake SOP (v1.0)</td><td class="mono">Current</td></tr>
+          </table>
+        </div>
+
+        <div class="a4-foot mono">
+          <span>Security note: Never write PINs, passwords, or alarm codes on this sheet.</span>
+          <span>1-Page A4</span>
+        </div>
+      `;
+    }
+  }
+
+  function renderInstallSteps() {
+    const list = document.getElementById('install-steps');
+    const steps = state.os === 'ios' ? [
+      'Open <strong>app.pharmledger.com.au</strong> in Safari on your iPhone (or scan the QR code).',
+      'Tap the <strong>Share</strong> icon at the bottom of Safari and choose <strong>Add to Home Screen</strong>.',
+      'Tap <strong>Add</strong>—PharmLedger appears with the Sumi home icon and works offline immediately.'
+    ] : [
+      'Open <strong>app.pharmledger.com.au</strong> in Chrome on your Android phone (or scan the QR code).',
+      'Tap the <strong>⋮ menu</strong> in the top-right corner and tap <strong>Add to Home screen</strong> (or <strong>Install app</strong>).',
+      'Confirm <strong>Install</strong>—PharmLedger launches full-screen and runs offline with zero login.'
+    ];
+    list.innerHTML = steps.map((s, i) => `<li><span class="step-num">${i + 1}</span><span>${s}</span></li>`).join('');
+  }
+
+  function renderQR() {
+    const box = document.getElementById('qr-box');
+    try {
+      if (typeof window.qrcode === 'function') {
+        const qr = window.qrcode(0, 'M');
+        qr.addData(APP_URL);
+        qr.make();
+        box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+        return;
+      }
+    } catch (err) {
+      // Fallback below if offline
+    }
+    box.innerHTML = `<div class="mono" style="font-size:10.5px;color:var(--ink-2);line-height:1.35;text-align:center;">app.pharmledger<br/>.com.au</div>`;
+  }
+
+  // Phone event delegation
+  document.getElementById('phone-body').addEventListener('click', (e) => {
+    const scopeBtn = e.target.closest('[data-scope]');
+    if (scopeBtn) { state.todayScope = scopeBtn.dataset.scope; renderPhone(); return; }
+
+    const jumpRow = e.target.closest('[data-jump-store]');
+    if (jumpRow) {
+      state.selectedStore = jumpRow.dataset.jumpStore;
+      state.todayScope = 'single';
+    
+  let legalTab = 'terms';
+  function renderLegalModal() {
+    const body = document.getElementById('legal-modal-body');
+    document.querySelectorAll('[data-legal-tab]').forEach(btn => {
+      const act = btn.dataset.legalTab === legalTab;
+      btn.classList.toggle('active', act);
+      btn.setAttribute('aria-selected', String(act));
+    });
+
+    if (legalTab === 'terms') {
+      body.innerHTML = `
+        <h3 id="legal-modal-title">Terms of Use &amp; Regulatory Disclaimer</h3>
+        <div class="modal-meta mono">Effective 2 December 2026 · Pilot Edition (NSW, Australia)</div>
+        <h4>1. Organisational helper only</h4>
+        <p>PharmLedger is a record-keeping and workflow helper built for NSW community pharmacy proprietors. It does not provide legal, regulatory, or clinical advice, and it is not a dispensing system, statutory Schedule 8 drug register, clinical record, or QSPP accreditation substitute.</p>
+        <h4>2. Proprietor responsibility</h4>
+        <p>Pharmacy legislation and Pharmacy Council of NSW expectations change over time. You remain solely responsible for verifying current statutory obligations (including the Poisons and Therapeutic Goods Act and Regulation and the Health Practitioner Regulation (New South Wales) Regulation 2025) and for reviewing and explicitly signing off every SOP, stocktake, spot-check, or action.</p>
+        <h4>3. Zero patient data &amp; zero credentials</h4>
+        <p>Do not enter identifiable patient details, Medicare numbers, prescriptions, clinical notes, safe PINs, alarm codes, or account passwords anywhere in PharmLedger or its photo attachments.</p>
+        <h4>4. Pilot availability &amp; Australian Consumer Law</h4>
+        <p>PharmLedger is provided as an evolving pilot tool without uptime guarantees. Keep periodic JSON backups of your records. Nothing in these terms excludes, restricts, or modifies any non-excludable consumer guarantee or right under the Australian Consumer Law.</p>
+      `;
+    } else {
+      body.innerHTML = `
+        <h3 id="legal-modal-title">Privacy Notice</h3>
+        <div class="modal-meta mono">Effective 2 December 2026 · Pilot Edition (Sydney, Australia)</div>
+        <h4>1. Offline-first local storage</h4>
+        <p>By default, your pharmacy registers, SOP notes, and compressed premises photos (automatically stripped of EXIF location metadata) stay strictly in your browser's local storage on your own device.</p>
+        <h4>2. Optional cloud sync (Sydney)</h4>
+        <p>If you choose to sign in to sync across your own devices or co-proprietors, your proprietor email address and synced pharmacy compliance records are transmitted over HTTPS and stored on infrastructure hosted in Sydney (ap-southeast-2) solely to provide device sync and email sign-in.</p>
+        <h4>3. No patient health information</h4>
+        <p>PharmLedger is designed exclusively for premises and proprietor governance—no identifiable patient health information is collected or permitted.</p>
+        <h4>4. No ads or third-party tracking</h4>
+        <p>PharmLedger does not run advertising trackers, sell user data, or share pharmacy records with third-party marketers.</p>
+        <h4>5. Export &amp; deletion</h4>
+        <p>You can export a complete format-1 JSON backup or clear local device data at any time from Settings inside the app.</p>
+      `;
+    }
+    triggerSheetMotion(body);
+  }
+
+  function openLegalModal(tab) {
+    legalTab = tab || 'terms';
+    renderLegalModal();
+    document.getElementById('legal-modal').classList.add('open');
+  }
+
+  function closeLegalModal() {
+    document.getElementById('legal-modal').classList.remove('open');
+  }
+
+  document.querySelectorAll('[data-open-legal]').forEach(btn => {
+    btn.addEventListener('click', () => openLegalModal(btn.dataset.openLegal));
+  });
+  document.querySelectorAll('[data-legal-tab]').forEach(btn => {
+    btn.addEventListener('click', () => { legalTab = btn.dataset.legalTab; renderLegalModal(); });
+  });
+  document.getElementById('legal-modal-close').addEventListener('click', closeLegalModal);
+  document.getElementById('legal-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'legal-modal') closeLegalModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.getElementById('legal-modal').classList.contains('open')) {
+      closeLegalModal();
+    }
+  });
+
+  renderPhone();
+      showToast(`Switched to ${state.selectedStore}`);
+      return;
+    }
+
+    const tabBtn = e.target.closest('[data-today-tab]');
+    if (tabBtn) { state.todayTab = tabBtn.dataset.todayTab; renderPhone(); return; }
+
+    const chipBtn = e.target.closest('[data-chip]');
+    if (chipBtn) {
+      const name = chipBtn.dataset.chip;
+      state.selectedChip = name;
+      state.logText = chipPresets[name];
+      state.logSaved = false;
+      renderPhone();
+      return;
+    }
+
+    if (e.target.id === 'phone-save-log') {
+      const inp = document.getElementById('phone-log-input');
+      const val = inp ? inp.value.trim() : state.logText.trim();
+      if (!val) { showToast('Tap a preset chip or enter a short note first.'); return; }
+      state.logText = val;
+      state.logSaved = true;
+      renderPhone();
+      showToast('Demo action logged — 0 PHI, offline ready.');
+      return;
+    }
+
+    if (e.target.id === 'phone-agenda-btn') {
+      state.agendaOpen = !state.agendaOpen;
+      renderPhone();
+      return;
+    }
+
+    const askBtn = e.target.closest('[data-ask]');
+    if (askBtn) { state.askMode = askBtn.dataset.ask; renderPhone(); return; }
+
+    const insBtn = e.target.closest('[data-inspect]');
+    if (insBtn) { state.inspectMode = insBtn.dataset.inspect; renderPhone(); return; }
+
+    if (e.target.id === 'phone-print-sheet') {
+      state.a4Mode = 'locum';
+      renderA4();
+      document.getElementById('paper').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('Showing printable Locum Day-1 Sheet below.');
+    }
+  });
+
+  document.getElementById('phone-body').addEventListener('input', (e) => {
+    if (e.target.id === 'phone-log-input') {
+      state.logText = e.target.value;
+      state.logSaved = false;
+    }
+  });
+
+  document.getElementById('phone-quick-log-btn').addEventListener('click', () => {
+    state.screen = 'log';
+    renderPhone();
+  });
+
+  document.querySelectorAll('.p-dock button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.screen = btn.dataset.screen;
+      renderPhone();
+      triggerSheetMotion(document.getElementById('phone-body'));
+    });
+  });
+
+  document.querySelectorAll('.walk-card').forEach(card => {
+    card.addEventListener('click', () => {
+      state.screen = card.dataset.target;
+      renderPhone();
+      triggerSheetMotion(document.getElementById('phone-body'));
+      document.getElementById('phone-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  document.querySelectorAll('[data-a4]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.a4Mode = btn.dataset.a4;
+      renderA4();
+      triggerSheetMotion(document.getElementById('a4-preview'));
+    });
+  });
+
+  document.getElementById('a4-copy-btn').addEventListener('click', (e) => {
+    const txt = state.a4Mode === 'evidence'
+      ? 'PharmLedger Evidence Pack (2 Dec 2026) — Proprietor signed (Seal PL-0699D4819A). 3 spot-checks satisfactory, Cold Chain SOP v1.1 (3/4 briefed). 0 PHI.'
+      : 'PharmLedger Locum Day-1 Sheet (NSW Reg 2025 s 13) — eTG/AMH on Dispensary PC 1 & 2, PHU 1300 066 055, active services: S8, DAA, OTP, Vaccination. No PINs/passwords included.';
+    copyText(txt, '0-PHI WhatsApp summary copied.');
+    morphButton(e.currentTarget, '✓ Copied summary');
+  });
+
+  document.querySelectorAll('.os-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.os = btn.dataset.os;
+      document.querySelectorAll('.os-tabs button').forEach(b => {
+        const act = b.dataset.os === state.os;
+        b.classList.toggle('active', act);
+        b.setAttribute('aria-selected', String(act));
+      });
+      renderInstallSteps();
+    });
+  });
+
+  document.getElementById('copy-link-btn').addEventListener('click', (e) => {
+    copyText(APP_URL, 'App link copied to clipboard.');
+    morphButton(e.currentTarget, '✓ Link copied');
+  });
+
+  // Keyboard shortcuts 1-5 (Developer Tools pattern from ui-catalogue)
+  const screenOrder = ['today', 'log', 'spotcheck', 'ask', 'inspect'];
+  document.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+    const idx = Number(e.key) - 1;
+    if (idx >= 0 && idx < screenOrder.length) {
+      state.screen = screenOrder[idx];
+      renderPhone();
+      triggerSheetMotion(document.getElementById('phone-body'));
+    }
+  });
+
+  renderPhone();
+  renderA4();
+  renderInstallSteps();
+  renderQR();
+</script>
+</body>
+</html>
