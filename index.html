@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>PharmLedger — For the owner's side of the counter.</title>
 <meta name="theme-color" content="#FFFFFF" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
   :root {
@@ -29,8 +32,8 @@
     --lift: 0 2px 8px rgba(24, 24, 27, 0.06);
     --shadow-phone: var(--lift);
     --shadow-paper: var(--lift);
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 
   * { box-sizing: border-box; }
@@ -1332,7 +1335,7 @@
   .signoff-btn[aria-pressed="true"] { border-color: var(--teal); color: var(--teal); }
   .copy-row { flex-wrap: wrap; }
 
-  /* 4. Phone micro-tilt (desktop pointer only) + 200ms fade-glide */
+  /* 4. 200ms fade-glide (the phone frame stays still: no tilt) */
   .sheet-enter { animation: fadeGlide 200ms var(--ease-out) both; }
   @keyframes fadeGlide {
     from { opacity: 0; transform: translateY(4px); }
@@ -1340,12 +1343,8 @@
   }
   .p-mark.mark-pop { animation: fadeGlide 200ms var(--ease-out) both; }
   @media (hover: hover) and (pointer: fine) {
-    .phone-stage { perspective: 1200px; }
     .phone-frame {
-      transition: transform 420ms var(--ease-out), box-shadow 300ms ease, border-color 300ms ease;
-    }
-    .phone-frame.is-tilting {
-      transition: transform 120ms linear, box-shadow 300ms ease, border-color 300ms ease;
+      transition: box-shadow 300ms ease, border-color 300ms ease;
     }
     .phone-frame:hover {
       border-color: rgba(15, 118, 110, 0.32);
@@ -1360,7 +1359,39 @@
   .btn:active, .p-cta:active, .p-cta-sec:active, .p-chip:active, .p-mark:active,
   .p-dock button:active, .p-seg button:active { transform: scale(0.975); }
 
+  /* ---------- Type + quiet motion layer (3 Dec 2026): DM Sans + IBM Plex Mono ---------- */
+  h1, h2 { font-family: var(--sans); font-weight: 800; letter-spacing: -0.035em; }
+  h1 em { font-style: normal; font-weight: 800; color: var(--teal); }
+  .mono, .kbd, .step-num, .eyebrow, .kicker, .promise-num, .shift-kicker, .p-pill, .nsw-badge, .edition-tag,
+  .a4-seal, .a4-foot, .p-statusbar .tnum { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  /* a. Slow-breathing teal dot beside OFFLINE READY */
+  .p-live { gap: 6px; }
+  .live-dot {
+    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--teal); flex-shrink: 0;
+    animation: breathe 2.8s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
+  }
+
+  /* b. Phone rows cascade in 45ms apart */
+  .row-in { animation: rowCascade 260ms var(--ease-out) both; animation-delay: calc(var(--ci, 0) * 45ms); }
+  @keyframes rowCascade {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* c. Self-drawing checkmark on a spot-check */
+  .p-mark .p-tick { display: inline-block; vertical-align: -2px; margin-left: 5px; }
+  .p-mark .p-tick path { stroke-dasharray: 14; stroke-dashoffset: 0; }
+  .p-mark.mark-pop .p-tick path { animation: tickDraw 260ms var(--ease-out) both; }
+  @keyframes tickDraw { from { stroke-dashoffset: 14; } to { stroke-dashoffset: 0; } }
+
   @media (prefers-reduced-motion: reduce) {
+    .live-dot, .row-in, .p-mark.mark-pop .p-tick path { animation: none !important; }
     .rv, .js-reveal .rv:not(.in) { opacity: 1 !important; transform: none !important; transition: none !important; }
     .scroll-progress span { transition: none; }
     .sheet-enter, .p-mark.mark-pop, .a4-seal.stamp-in, .a4-seal.unstamp, .paper-sheet.stamped { animation: none; }
@@ -1422,7 +1453,7 @@
           <div class="phone-screen">
             <div class="p-statusbar">
               <span class="tnum">9:41</span>
-              <span class="p-pill pill-teal">Offline ready</span>
+              <span class="p-pill pill-teal p-live"><i class="live-dot" aria-hidden="true"></i>Offline ready</span>
             </div>
             <div class="p-appbar">
               <div class="p-brand">
@@ -1599,7 +1630,7 @@
       <div class="install-box">
         <div>
           <h2 style="margin-bottom:10px;">Add to your home screen in 10 seconds.</h2>
-          <p class="sec-sub" style="margin-top:0;margin-bottom:20px;">Works offline on your phone with zero account required—optional Sydney sync if you want to share across devices or co-proprietors.</p>
+          <p class="sec-sub" style="margin-top:0;margin-bottom:20px;">Free during the NSW pilot—no credit card, no lock-in, and full JSON backup export anytime. Works offline with zero account required, plus optional Sydney sync across devices or co-proprietors.</p>
           <div class="os-tabs" role="tablist" aria-label="Phone platform">
             <button type="button" role="tab" class="active" data-os="ios" aria-selected="true">iPhone (Safari)</button>
             <button type="button" role="tab" data-os="android" aria-selected="false">Android (Chrome)</button>
@@ -1826,7 +1857,7 @@
           ${checks.map(c => `
             <div class="p-row">
               <div><div class="p-row-title">${c.title}</div><div class="p-row-sub">${c.sub}</div></div>
-              <button type="button" class="p-mark ${state.spot[c.key] ? 'done' : ''}" data-spot="${c.key}" aria-pressed="${state.spot[c.key]}">${state.spot[c.key] ? 'Satisfactory ✓' : 'Mark checked'}</button>
+              <button type="button" class="p-mark ${state.spot[c.key] ? 'done' : ''}" data-spot="${c.key}" aria-pressed="${state.spot[c.key]}">${state.spot[c.key] ? 'Satisfactory<svg class="p-tick" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.4l3 3L11.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : 'Mark checked'}</button>
             </div>
           `).join('')}
           <button type="button" class="p-cta-sec" id="phone-agenda-btn">${state.agendaOpen ? 'Hide meeting agenda draft' : 'Build meeting agenda (last 30 days)'}</button>
@@ -1980,6 +2011,17 @@
         </div>
       `;
     }
+  }
+
+  // Rows cascade in 45ms apart on a tab or Now/Upcoming switch
+  function cascadeRows(el) {
+    if (!el || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    el.querySelectorAll('.p-list > .p-row, .p-list > .p-row-btn').forEach((row, i) => {
+      if (i > 9) return;
+      row.style.setProperty('--ci', i);
+      row.classList.add('row-in');
+      row.addEventListener('animationend', () => row.classList.remove('row-in'), { once: true });
+    });
   }
 
   function triggerSheetMotion(el) {
@@ -2187,6 +2229,7 @@
     const body = document.getElementById('phone-body');
     body.scrollTop = 0;
     triggerSheetMotion(body);
+    cascadeRows(body);
   }
 
   // Phone event delegation
@@ -2204,10 +2247,10 @@
     }
 
     const tabBtn = e.target.closest('[data-today-tab]');
-    if (tabBtn) { state.todayTab = tabBtn.dataset.todayTab; renderPhone(); return; }
+    if (tabBtn) { state.todayTab = tabBtn.dataset.todayTab; renderPhone(); cascadeRows(document.getElementById('phone-body')); return; }
 
     const actTab = e.target.closest('[data-actions-tab]');
-    if (actTab) { state.actionsTab = actTab.dataset.actionsTab; renderPhone(); return; }
+    if (actTab) { state.actionsTab = actTab.dataset.actionsTab; renderPhone(); cascadeRows(document.getElementById('phone-body')); return; }
 
     const spotBtn = e.target.closest('[data-spot]');
     if (spotBtn) {
@@ -2343,26 +2386,6 @@
     }));
     // Anything still hidden after a hash jump or print gets shown
     window.addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach(el => el.classList.add('in')));
-  })();
-
-  // Phone micro-tilt on desktop pointers
-  (function () {
-    const frame = document.querySelector('.phone-frame');
-    if (!frame || !window.matchMedia) return;
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const MAX = 2.4;
-    frame.addEventListener('mousemove', (e) => {
-      const r = frame.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      frame.classList.add('is-tilting');
-      frame.style.transform = `rotateX(${(-y * 2 * MAX).toFixed(2)}deg) rotateY(${(x * 2 * MAX).toFixed(2)}deg)`;
-    });
-    frame.addEventListener('mouseleave', () => {
-      frame.classList.remove('is-tilting');
-      frame.style.transform = '';
-    });
   })();
 
   document.getElementById('a4-copy-btn').addEventListener('click', (e) => {
