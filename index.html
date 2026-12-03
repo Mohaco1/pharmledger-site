@@ -621,48 +621,6 @@
     color: var(--ink);
   }
 
-  /* Walkthrough Grid */
-  .walk-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .walk-card {
-    text-align: left;
-    background: var(--paper);
-    border: 1px solid var(--hair-strong);
-    border-radius: var(--radius-md);
-    padding: 16px;
-    cursor: pointer;
-    font-family: inherit;
-    transition: border-color 0.15s ease, background 0.15s ease;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .walk-card:hover { background: var(--band); }
-  .walk-card.active {
-    border-color: var(--ink);
-    background: var(--band);
-    box-shadow: inset 0 0 0 1px var(--ink);
-  }
-  .walk-tag {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--teal);
-  }
-  .walk-title {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.3;
-  }
-  .walk-desc {
-    font-size: 13.5px;
-    color: var(--ink-2);
-    line-height: 1.45;
-  }
-
   /* Physical A4 Paper Artifact Section */
   .paper-grid {
     display: grid;
@@ -1122,24 +1080,6 @@
     opacity: 1;
     transform: translateX(0);
   }
-  .walk-card {
-    position: relative;
-    transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
-  }
-  .walk-card:hover {
-    transform: none;
-    box-shadow: none;
-  }
-  .walk-card.active::after {
-    content: '';
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    width: 7px;
-    height: 7px;
-    border-radius: 2px;
-    background: var(--teal);
-  }
   .kbd-hint {
     display: inline-flex;
     align-items: center;
@@ -1237,7 +1177,7 @@
     line-height: 1.4;
   }
   .eyebrow-dot { display: none; }
-  .kicker, .promise-num, .walk-tag, .shift-kicker {
+  .kicker, .promise-num, .shift-kicker {
     font-family: var(--mono);
     font-size: 11px;
     font-weight: 600;
@@ -1271,9 +1211,9 @@
   .edition-tag { color: var(--ink-2); border-color: var(--hair-strong); }
 
   /* Hairline geometry */
-  .btn, .p-cta, .p-cta-sec, .p-chip, .p-textarea, .p-mark, .walk-card, .install-box,
+  .btn, .p-cta, .p-cta-sec, .p-chip, .p-textarea, .p-mark, .install-box,
   .icon-preview, .qr-card, .qr-box, .modal-card, .modal-close, .p-log-pill, .p-icon-btn span.p-icon-ring, .toast, .kbd { border-radius: 2px; }
-  .btn-secondary, .p-cta-sec, .p-chip, .p-textarea, .p-mark, .walk-card, .install-box,
+  .btn-secondary, .p-cta-sec, .p-chip, .p-textarea, .p-mark, .install-box,
   .icon-preview, .qr-card, .qr-box, .modal-card, .modal-close, .p-icon-btn span.p-icon-ring { border: var(--rule); }
   .btn-primary { border-color: var(--ink); }
   .p-chip.active { border-color: var(--ink); }
@@ -1311,10 +1251,6 @@
   /* Active tab edges in teal */
   .p-flush-tab.active { border-bottom-color: var(--teal); }
   .p-dock button.active { box-shadow: inset 0 2px 0 var(--teal); }
-  .walk-card.active { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--teal); }
-  .walk-card.active::after { display: none; }
-  .walk-card:hover { transform: none; box-shadow: none; }
-  .walk-card.active:hover { box-shadow: inset 3px 0 0 var(--teal); }
   .p-rollup-table tr.clickable:hover td { background: var(--band); }
   .p-rollup-table tr.clickable td:first-child::after { color: var(--ink-2); }
 
@@ -1325,20 +1261,18 @@
 
   @media (prefers-reduced-motion: reduce) {
     .sheet-enter { animation: none; }
-    .walk-card:hover { transform: none; }
   }
 
   @media (max-width: 920px) {
     .hero-grid, .install-box, .paper-grid { grid-template-columns: 1fr; }
     .promise-grid { grid-template-columns: 1fr; }
-    .walk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .nsw-grid { grid-template-columns: 1fr; }
     .shift-row { grid-template-columns: 1fr; gap: 4px; }
     .shift-arrow { text-align: left; }
     nav.site-nav { display: none; }
   }
   @media (max-width: 520px) {
-    .walk-grid, .install-right { grid-template-columns: 1fr; }
+    .install-right { grid-template-columns: 1fr; }
     .edition-tag { display: none; }
     .phone-screen { min-height: 0; }
     .a4-top { flex-direction: column; align-items: stretch; }
@@ -1347,6 +1281,93 @@
     .a4-thumbs, .a4-foot { flex-wrap: wrap; gap: 6px 10px; }
     .os-tabs { display: flex; }
     .os-tabs button { flex: 1; padding: 0 8px; }
+  }
+  /* Phone readability floor: nothing in the phone preview under 12.5px (the app's 50+ bar) */
+  .phone-frame .p-statusbar,
+  .phone-frame .p-dock button,
+  .phone-frame .p-pill,
+  .phone-frame .kicker,
+  .phone-frame .p-rollup-table th { font-size: 12.5px; }
+  .phone-frame .p-group-title { font-size: 13px; }
+  .phone-frame .p-pill, .phone-frame .kicker { letter-spacing: 0.04em; }
+
+  /* ---------- Micro-motion layer (crisp, tactile; all off under reduced motion) ---------- */
+  :root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
+
+  /* 1. 2px teal scroll-progress hairline on the sticky header */
+  .scroll-progress {
+    position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    pointer-events: none; overflow: hidden;
+  }
+  .scroll-progress span {
+    display: block; height: 100%; width: 100%;
+    background: var(--teal);
+    transform: scaleX(0); transform-origin: 0 50%;
+    transition: transform 0.12s linear;
+    will-change: transform;
+  }
+
+  /* 2. Staggered hero entrance + section reveals (only hidden once JS opts in) */
+  .rv { transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out); transition-delay: var(--rv-delay, 0ms); }
+  .js-reveal .rv:not(.in) { opacity: 0; transform: translateY(10px); }
+
+  /* 3. Proprietor sign-off stamp on the A4 sheet */
+  .a4-seal.is-draft {
+    border: 1.5px dashed #A1A1AA; color: #62626A;
+  }
+  .a4-seal.is-signed {
+    border: 2px solid var(--teal); color: var(--teal);
+    border-radius: 2px; transform: rotate(-2deg);
+  }
+  .a4-seal.stamp-in { animation: stampDrop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .a4-seal.unstamp { animation: fadeGlide 200ms var(--ease-out) both; }
+  @keyframes stampDrop {
+    0%   { opacity: 0; transform: translateY(-14px) scale(1.45) rotate(-9deg); }
+    55%  { opacity: 1; transform: translateY(0) scale(0.94) rotate(-1deg); }
+    78%  { transform: scale(1.03) rotate(-2.5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-2deg); }
+  }
+  .paper-sheet.stamped { animation: paperThud 260ms var(--ease-out); }
+  @keyframes paperThud { 0%, 100% { transform: none; } 40% { transform: translateY(1.5px); } }
+  .signoff-btn[aria-pressed="true"] { border-color: var(--teal); color: var(--teal); }
+  .copy-row { flex-wrap: wrap; }
+
+  /* 4. Phone micro-tilt (desktop pointer only) + 200ms fade-glide */
+  .sheet-enter { animation: fadeGlide 200ms var(--ease-out) both; }
+  @keyframes fadeGlide {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .p-mark.mark-pop { animation: fadeGlide 200ms var(--ease-out) both; }
+  @media (hover: hover) and (pointer: fine) {
+    .phone-stage { perspective: 1200px; }
+    .phone-frame {
+      transition: transform 420ms var(--ease-out), box-shadow 300ms ease, border-color 300ms ease;
+    }
+    .phone-frame.is-tilting {
+      transition: transform 120ms linear, box-shadow 300ms ease, border-color 300ms ease;
+    }
+    .phone-frame:hover {
+      border-color: rgba(15, 118, 110, 0.32);
+      box-shadow: var(--lift), 0 0 0 4px rgba(15, 118, 110, 0.06), 0 22px 56px -24px rgba(15, 118, 110, 0.30);
+    }
+  }
+
+  /* 5. Inline morph to Forest + tactile press */
+  .btn, .p-cta, .p-cta-sec, .p-chip, .p-mark, .p-dock button, .p-seg button {
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+  }
+  .btn:active, .p-cta:active, .p-cta-sec:active, .p-chip:active, .p-mark:active,
+  .p-dock button:active, .p-seg button:active { transform: scale(0.975); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rv, .js-reveal .rv:not(.in) { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .scroll-progress span { transition: none; }
+    .sheet-enter, .p-mark.mark-pop, .a4-seal.stamp-in, .a4-seal.unstamp, .paper-sheet.stamped { animation: none; }
+    .phone-frame { transform: none !important; transition: none !important; }
+    .btn, .p-cta, .p-cta-sec, .p-chip, .p-mark, .p-dock button, .p-seg button { transition: none; }
+    .btn:active, .p-cta:active, .p-cta-sec:active, .p-chip:active, .p-mark:active,
+    .p-dock button:active, .p-seg button:active { transform: none; }
   }
 </style>
 </head>
@@ -1364,13 +1385,13 @@
       <span class="edition-tag mono">NSW · 2026</span>
     </a>
     <nav class="site-nav" aria-label="Primary">
-      <a href="#inside">Inside the app</a>
       <a href="#paper">A4 print</a>
       <a href="#nsw">NSW rules</a>
       <a href="#install">Install</a>
     </nav>
     <a class="btn btn-primary" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer">Open app</a>
   </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 </header>
 
 <main id="top">
@@ -1378,16 +1399,16 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow"><span class="eyebrow-dot"></span>For the owner's side of the counter</div>
-        <h1>A calm compliance register <em>for NSW pharmacy proprietors.</em></h1>
-        <p class="hero-lead">
+        <div class="rv eyebrow" style="--rv-delay:0ms"><span class="eyebrow-dot"></span>For the owner's side of the counter</div>
+        <h1 class="rv" style="--rv-delay:60ms">A calm compliance register <em>for NSW pharmacy proprietors.</em></h1>
+        <p class="hero-lead rv" style="--rv-delay:120ms">
           Track quarterly S8 stocktakes, monthly script spot-checks, SOP updates, and inspection evidence on your phone—without staff logins, patient data, or desktop portal clutter.
         </p>
-        <div class="hero-actions">
+        <div class="rv hero-actions" style="--rv-delay:180ms">
           <a class="btn btn-primary btn-lg" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer">Open PharmLedger</a>
           <a class="btn btn-secondary btn-lg" href="#install">Add to Home Screen</a>
         </div>
-        <div class="trust-row">
+        <div class="rv trust-row" style="--rv-delay:240ms">
           <span class="trust-item">Works without Wi-Fi</span>
           <span class="trust-item">Zero patient data</span>
           <span class="trust-item">Proprietor-only</span>
@@ -1396,7 +1417,7 @@
       </div>
 
       <!-- LIVE INTERACTIVE PHONE PREVIEW -->
-      <div class="phone-stage" id="phone-stage">
+      <div class="rv phone-stage" id="phone-stage" style="--rv-delay:140ms">
         <div class="phone-frame" role="region" aria-label="Interactive PharmLedger phone preview">
           <div class="phone-screen">
             <div class="p-statusbar">
@@ -1497,45 +1518,8 @@
     </div>
   </section>
 
-  <!-- INTERACTIVE WALKTHROUGH -->
-  <section class="open-sec" id="inside">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Five everyday workflows—all reachable in two taps.</h2>
-        <p class="sec-sub">Select any workflow below to load it straight into the interactive phone preview at the top.</p>
-      </div>
-      <div class="walk-grid" id="walk-grid">
-        <button type="button" class="walk-card active" data-target="today">
-          <span class="walk-tag mono">01 · TODAY</span>
-          <span class="walk-title">Calm daily brief &amp; multi-site rollup</span>
-          <span class="walk-desc">Now and Upcoming tabs for one pharmacy, plus a 1-line-per-pharmacy ledger when viewing All pharmacies.</span>
-        </button>
-        <button type="button" class="walk-card" data-target="reviews">
-          <span class="walk-tag mono">02 · REVIEWS</span>
-          <span class="walk-title">Monthly spot-check &amp; meeting agenda</span>
-          <span class="walk-desc">Service-gated S8, cannabis &amp; OTP checks you mark yourself, plus a 1-tap offline meeting agenda draft.</span>
-        </button>
-        <button type="button" class="walk-card" data-target="actions">
-          <span class="walk-tag mono">03 · ACTIONS</span>
-          <span class="walk-title">3-second chip capture</span>
-          <span class="walk-desc">Tap + Log, pick Fridge log, S8 register, RUM bin or Premises, add a proof photo, and save. Closed items get a 14-day re-check.</span>
-        </button>
-        <button type="button" class="walk-card" data-target="inspect">
-          <span class="walk-tag mono">04 · INSPECT</span>
-          <span class="walk-title">Locum Day-1 Sheet &amp; Counter View</span>
-          <span class="walk-desc">Print an A4 Reg 2025 s 13 locum access guide, or hand an inspector the read-only Counter View.</span>
-        </button>
-        <button type="button" class="walk-card" data-target="more">
-          <span class="walk-tag mono">05 · MORE</span>
-          <span class="walk-title">Staff, SOP briefings &amp; Ask</span>
-          <span class="walk-desc">See who is briefed on each SOP version, and ask about your pharmacy or NSW rules with the search button.</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
   <!-- PHYSICAL A4 PAPER PAYOFF -->
-  <section class="band-sec micro-grid" id="paper">
+  <section class="open-sec" id="paper">
     <div class="wrap paper-grid">
       <div>
         <div class="eyebrow"><span class="eyebrow-dot"></span>From phone to clipboard</div>
@@ -1550,6 +1534,7 @@
           </div>
         </div>
         <div class="copy-row">
+          <button type="button" class="btn btn-secondary signoff-btn" id="a4-signoff-btn" aria-pressed="false">Test proprietor sign-off</button>
           <button type="button" class="btn btn-secondary" id="a4-copy-btn">Copy WhatsApp summary</button>
         </div>
       </div>
@@ -1698,6 +1683,7 @@
     selectedChip: '',
     logText: '',
     logSaved: false,
+    signed: false,
     loggedAction: '',
     actionsTab: 'open',
     spot: { s8: false, otp: false },
@@ -1710,7 +1696,6 @@
 
   // Which dock tab stays lit for screens opened one tap deeper
   const DOCK_FOR = { today: 'today', reviews: 'reviews', actions: 'actions', log: 'actions', inspect: 'inspect', more: 'more', ask: 'more' };
-  const WALK_FOR = { today: 'today', reviews: 'reviews', actions: 'actions', log: 'actions', inspect: 'inspect', more: 'more', ask: 'more' };
 
   const chipPresets = {
     'Fridge log': 'Fridge min/max log missed or needs follow-up',
@@ -1765,9 +1750,6 @@
       b.setAttribute('aria-selected', String(active));
     });
     document.getElementById('phone-ask-btn').classList.toggle('active', state.screen === 'ask');
-    document.querySelectorAll('.walk-card').forEach(c => {
-      c.classList.toggle('active', c.dataset.target === WALK_FOR[state.screen]);
-    });
 
     if (state.screen === 'today') {
       const stores = [
@@ -1804,7 +1786,7 @@
       body.innerHTML = `
         <div class="p-band micro-grid">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span class="mono" style="font-size:11.5px;color:var(--mute);">THU 3 DEC 2026</span>
+            <span class="mono" style="font-size:12.5px;color:var(--mute);">THU 3 DEC 2026</span>
             <div class="p-seg">
               <button type="button" data-scope="all" class="${state.todayScope === 'all' ? 'active' : ''}">All pharmacies</button>
               <button type="button" data-scope="single" class="${state.todayScope === 'single' ? 'active' : ''}">Single</button>
@@ -1890,7 +1872,7 @@
           <div style="font-size:12.5px;color:var(--mute);margin-top:2px;">Tap a preset chip, attach a premises photo, and save.</div>
         </div>
         <div class="p-list">
-          <div style="font-size:12px;font-weight:600;color:var(--mute);margin-top:6px;">Quick-fill presets</div>
+          <div style="font-size:13px;font-weight:600;color:var(--mute);margin-top:6px;">Quick-fill presets</div>
           <div class="p-chip-row">
             ${Object.keys(chipPresets).map(k => `
               <button type="button" class="p-chip ${state.selectedChip === k ? 'active' : ''}" data-chip="${k}">${k}</button>
@@ -1901,7 +1883,7 @@
             <span>Premises photo · EXIF stripped (&lt;150 KB)</span>
             <span class="p-pill pill-ok">Ready</span>
           </div>
-          <button type="button" class="p-cta ${state.logSaved ? 'saved-morph' : ''}" id="phone-save-log">${state.logSaved ? '✓ Saved to Open Actions' : 'Save action'}</button>
+          <button type="button" class="p-cta ${state.logSaved ? 'saved-morph' : ''}" id="phone-save-log">${state.logSaved ? '✓ Saved' : 'Save action'}</button>
         </div>
       `;
     } else if (state.screen === 'ask') {
@@ -1921,7 +1903,7 @@
               <button type="button" data-ask="nsw" class="${state.askMode === 'nsw' ? 'active' : ''}">NSW rules</button>
             </div>
           </div>
-          <div style="font-size:12px;color:var(--mute);margin-top:6px;">Answered on this phone from the NSW rules · works offline</div>
+          <div style="font-size:13px;color:var(--mute);margin-top:6px;">Answered on this phone from the NSW rules · works offline</div>
         </div>
         <div class="p-list">
           ${items.map(it => `
@@ -2016,7 +1998,38 @@
     btn._morphTimer = setTimeout(() => {
       btn.textContent = btn.dataset.origLabel;
       btn.classList.remove('btn-morphed');
-    }, 2200);
+    }, 2000);
+  }
+
+  function sealHtml() {
+    return state.signed
+      ? '<strong>✓ PROPRIETOR SIGNED</strong><br/>3 Dec 2026 · your tap<br/>Seal PL-0699D4819A'
+      : '<strong>DRAFT · UNSIGNED</strong><br/>Awaiting proprietor<br/>sign-off';
+  }
+
+  function renderSignoff(animate) {
+    const btn = document.getElementById('a4-signoff-btn');
+    if (btn) {
+      btn.hidden = state.a4Mode !== 'evidence';
+      btn.setAttribute('aria-pressed', String(state.signed));
+      btn.textContent = state.signed ? 'Undo sign-off (back to draft)' : 'Test proprietor sign-off';
+    }
+    const seal = document.getElementById('a4-seal');
+    if (!seal) return;
+    seal.innerHTML = sealHtml();
+    seal.classList.toggle('is-signed', state.signed);
+    seal.classList.toggle('is-draft', !state.signed);
+    if (!animate) return;
+    const cls = state.signed ? 'stamp-in' : 'unstamp';
+    seal.classList.remove('stamp-in', 'unstamp');
+    void seal.offsetWidth;
+    seal.classList.add(cls);
+    if (state.signed) {
+      const sheet = document.getElementById('a4-preview');
+      sheet.classList.remove('stamped');
+      void sheet.offsetWidth;
+      sheet.classList.add('stamped');
+    }
   }
 
   function renderA4() {
@@ -2042,11 +2055,7 @@
             <div class="a4-title">Sample NSW Community Pharmacy</div>
             <div class="a4-meta mono">Generated 2 Dec 2026 · Australian dates · 0 patient identifiers</div>
           </div>
-          <div class="a4-seal mono">
-            <strong>PROPRIETOR SIGN-OFF</strong><br/>
-            1 Dec 2026, 10:03 am<br/>
-            Seal PL-0699D4819A
-          </div>
+          <div class="a4-seal mono ${state.signed ? 'is-signed' : 'is-draft'}" id="a4-seal">${sealHtml()}</div>
         </div>
 
         <div class="a4-sec">
@@ -2205,6 +2214,8 @@
       const key = spotBtn.dataset.spot;
       state.spot[key] = !state.spot[key];
       renderPhone();
+      const mark = document.querySelector(`.p-mark[data-spot="${key}"]`);
+      if (mark) mark.classList.add('mark-pop');
       return;
     }
 
@@ -2236,6 +2247,12 @@
       state.logSaved = true;
       renderPhone();
       showToast('Demo action logged on this phone.');
+      clearTimeout(window._saveMorphTimer);
+      window._saveMorphTimer = setTimeout(() => {
+        state.logSaved = false;
+        const b = document.getElementById('phone-save-log');
+        if (b) { b.classList.remove('saved-morph'); b.textContent = 'Save action'; }
+      }, 2000);
       return;
     }
 
@@ -2253,7 +2270,7 @@
 
     if (e.target.closest('#phone-print-sheet')) {
       state.a4Mode = 'locum';
-      renderA4();
+      renderA4(); renderSignoff(false);
       document.getElementById('paper').scrollIntoView({ behavior: 'smooth', block: 'center' });
       showToast('Showing printable Locum Day-1 Sheet below.');
     }
@@ -2277,27 +2294,83 @@
     btn.addEventListener('click', () => goScreen(btn.dataset.screen));
   });
 
-  document.querySelectorAll('.walk-card').forEach(card => {
-    card.addEventListener('click', () => {
-      goScreen(card.dataset.target);
-      document.getElementById('phone-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-  });
-
   document.querySelectorAll('[data-a4]').forEach(btn => {
     btn.addEventListener('click', () => {
       state.a4Mode = btn.dataset.a4;
       renderA4();
+      renderSignoff(false);
       triggerSheetMotion(document.getElementById('a4-preview'));
     });
   });
 
+  document.getElementById('a4-signoff-btn').addEventListener('click', () => {
+    state.signed = !state.signed;
+    renderSignoff(true);
+    showToast(state.signed ? 'Signed by your tap. PharmLedger never signs for you.' : 'Back to an unsigned draft.');
+  });
+  renderSignoff(false);
+
+  // Scroll-progress hairline
+  (function () {
+    const bar = document.getElementById('scroll-progress-bar');
+    if (!bar) return;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  })();
+
+  // Hero entrance + section reveals (fail-open: content stays visible without IntersectionObserver)
+  (function () {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    const secs = document.querySelectorAll('main > section:not(.hero) > .wrap');
+    secs.forEach(el => el.classList.add('rv'));
+    document.documentElement.classList.add('js-reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    secs.forEach(el => io.observe(el));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.querySelectorAll('.hero .rv').forEach(el => el.classList.add('in'));
+    }));
+    // Anything still hidden after a hash jump or print gets shown
+    window.addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach(el => el.classList.add('in')));
+  })();
+
+  // Phone micro-tilt on desktop pointers
+  (function () {
+    const frame = document.querySelector('.phone-frame');
+    if (!frame || !window.matchMedia) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const MAX = 2.4;
+    frame.addEventListener('mousemove', (e) => {
+      const r = frame.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      frame.classList.add('is-tilting');
+      frame.style.transform = `rotateX(${(-y * 2 * MAX).toFixed(2)}deg) rotateY(${(x * 2 * MAX).toFixed(2)}deg)`;
+    });
+    frame.addEventListener('mouseleave', () => {
+      frame.classList.remove('is-tilting');
+      frame.style.transform = '';
+    });
+  })();
+
   document.getElementById('a4-copy-btn').addEventListener('click', (e) => {
     const txt = state.a4Mode === 'evidence'
-      ? 'PharmLedger Evidence Pack (2 Dec 2026) — Proprietor signed (Seal PL-0699D4819A). 3 spot-checks satisfactory, Cold Chain SOP v1.1 (3 of 4 briefed). No patient details.'
+      ? 'PharmLedger Evidence Pack (2 Dec 2026) — ' + (state.signed ? 'Proprietor signed (Seal PL-0699D4819A).' : 'Draft, not yet signed by the proprietor.') + ' 3 spot-checks satisfactory, Cold Chain SOP v1.1 (3 of 4 briefed). No patient details.'
       : 'PharmLedger Locum Day-1 Sheet (NSW Reg 2025 s 13) — eTG/AMH on Dispensary PC 1 & 2, PHU 1300 066 055, active services: S8, DAA, OTP, Vaccination. No PINs/passwords included.';
     copyText(txt, 'WhatsApp summary copied. Check it before you send it.');
-    morphButton(e.currentTarget, '✓ Copied summary');
+    morphButton(e.currentTarget, '✓ Copied');
   });
 
   document.querySelectorAll('.os-tabs button').forEach(btn => {
@@ -2314,7 +2387,7 @@
 
   document.getElementById('copy-link-btn').addEventListener('click', (e) => {
     copyText(APP_URL, 'App link copied to clipboard.');
-    morphButton(e.currentTarget, '✓ Link copied');
+    morphButton(e.currentTarget, '✓ Copied');
   });
 
   // Keyboard shortcuts 1-5 follow the dock: Today · Reviews · Actions · Inspect · More
@@ -2399,7 +2472,7 @@
   });
 
   renderPhone();
-  renderA4();
+  renderA4(); renderSignoff(false);
   renderInstallSteps();
   renderQR();
 </script>
