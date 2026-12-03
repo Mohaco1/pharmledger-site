@@ -621,48 +621,6 @@
     color: var(--ink);
   }
 
-  /* Walkthrough Grid */
-  .walk-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .walk-card {
-    text-align: left;
-    background: var(--paper);
-    border: 1px solid var(--hair-strong);
-    border-radius: var(--radius-md);
-    padding: 16px;
-    cursor: pointer;
-    font-family: inherit;
-    transition: border-color 0.15s ease, background 0.15s ease;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .walk-card:hover { background: var(--band); }
-  .walk-card.active {
-    border-color: var(--ink);
-    background: var(--band);
-    box-shadow: inset 0 0 0 1px var(--ink);
-  }
-  .walk-tag {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--teal);
-  }
-  .walk-title {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.3;
-  }
-  .walk-desc {
-    font-size: 13.5px;
-    color: var(--ink-2);
-    line-height: 1.45;
-  }
-
   /* Physical A4 Paper Artifact Section */
   .paper-grid {
     display: grid;
@@ -1122,24 +1080,6 @@
     opacity: 1;
     transform: translateX(0);
   }
-  .walk-card {
-    position: relative;
-    transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
-  }
-  .walk-card:hover {
-    transform: none;
-    box-shadow: none;
-  }
-  .walk-card.active::after {
-    content: '';
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    width: 7px;
-    height: 7px;
-    border-radius: 2px;
-    background: var(--teal);
-  }
   .kbd-hint {
     display: inline-flex;
     align-items: center;
@@ -1237,7 +1177,7 @@
     line-height: 1.4;
   }
   .eyebrow-dot { display: none; }
-  .kicker, .promise-num, .walk-tag, .shift-kicker {
+  .kicker, .promise-num, .shift-kicker {
     font-family: var(--mono);
     font-size: 11px;
     font-weight: 600;
@@ -1271,9 +1211,9 @@
   .edition-tag { color: var(--ink-2); border-color: var(--hair-strong); }
 
   /* Hairline geometry */
-  .btn, .p-cta, .p-cta-sec, .p-chip, .p-textarea, .p-mark, .walk-card, .install-box,
+  .btn, .p-cta, .p-cta-sec, .p-chip, .p-textarea, .p-mark, .install-box,
   .icon-preview, .qr-card, .qr-box, .modal-card, .modal-close, .p-log-pill, .p-icon-btn span.p-icon-ring, .toast, .kbd { border-radius: 2px; }
-  .btn-secondary, .p-cta-sec, .p-chip, .p-textarea, .p-mark, .walk-card, .install-box,
+  .btn-secondary, .p-cta-sec, .p-chip, .p-textarea, .p-mark, .install-box,
   .icon-preview, .qr-card, .qr-box, .modal-card, .modal-close, .p-icon-btn span.p-icon-ring { border: var(--rule); }
   .btn-primary { border-color: var(--ink); }
   .p-chip.active { border-color: var(--ink); }
@@ -1311,10 +1251,6 @@
   /* Active tab edges in teal */
   .p-flush-tab.active { border-bottom-color: var(--teal); }
   .p-dock button.active { box-shadow: inset 0 2px 0 var(--teal); }
-  .walk-card.active { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--teal); }
-  .walk-card.active::after { display: none; }
-  .walk-card:hover { transform: none; box-shadow: none; }
-  .walk-card.active:hover { box-shadow: inset 3px 0 0 var(--teal); }
   .p-rollup-table tr.clickable:hover td { background: var(--band); }
   .p-rollup-table tr.clickable td:first-child::after { color: var(--ink-2); }
 
@@ -1325,20 +1261,18 @@
 
   @media (prefers-reduced-motion: reduce) {
     .sheet-enter { animation: none; }
-    .walk-card:hover { transform: none; }
   }
 
   @media (max-width: 920px) {
     .hero-grid, .install-box, .paper-grid { grid-template-columns: 1fr; }
     .promise-grid { grid-template-columns: 1fr; }
-    .walk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .nsw-grid { grid-template-columns: 1fr; }
     .shift-row { grid-template-columns: 1fr; gap: 4px; }
     .shift-arrow { text-align: left; }
     nav.site-nav { display: none; }
   }
   @media (max-width: 520px) {
-    .walk-grid, .install-right { grid-template-columns: 1fr; }
+    .install-right { grid-template-columns: 1fr; }
     .edition-tag { display: none; }
     .phone-screen { min-height: 0; }
     .a4-top { flex-direction: column; align-items: stretch; }
@@ -1348,6 +1282,14 @@
     .os-tabs { display: flex; }
     .os-tabs button { flex: 1; padding: 0 8px; }
   }
+  /* Phone readability floor: nothing in the phone preview under 12.5px (the app's 50+ bar) */
+  .phone-frame .p-statusbar,
+  .phone-frame .p-dock button,
+  .phone-frame .p-pill,
+  .phone-frame .kicker,
+  .phone-frame .p-rollup-table th { font-size: 12.5px; }
+  .phone-frame .p-group-title { font-size: 13px; }
+  .phone-frame .p-pill, .phone-frame .kicker { letter-spacing: 0.04em; }
 </style>
 </head>
 <body>
@@ -1364,7 +1306,6 @@
       <span class="edition-tag mono">NSW · 2026</span>
     </a>
     <nav class="site-nav" aria-label="Primary">
-      <a href="#inside">Inside the app</a>
       <a href="#paper">A4 print</a>
       <a href="#nsw">NSW rules</a>
       <a href="#install">Install</a>
@@ -1497,45 +1438,8 @@
     </div>
   </section>
 
-  <!-- INTERACTIVE WALKTHROUGH -->
-  <section class="open-sec" id="inside">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Five everyday workflows—all reachable in two taps.</h2>
-        <p class="sec-sub">Select any workflow below to load it straight into the interactive phone preview at the top.</p>
-      </div>
-      <div class="walk-grid" id="walk-grid">
-        <button type="button" class="walk-card active" data-target="today">
-          <span class="walk-tag mono">01 · TODAY</span>
-          <span class="walk-title">Calm daily brief &amp; multi-site rollup</span>
-          <span class="walk-desc">Now and Upcoming tabs for one pharmacy, plus a 1-line-per-pharmacy ledger when viewing All pharmacies.</span>
-        </button>
-        <button type="button" class="walk-card" data-target="reviews">
-          <span class="walk-tag mono">02 · REVIEWS</span>
-          <span class="walk-title">Monthly spot-check &amp; meeting agenda</span>
-          <span class="walk-desc">Service-gated S8, cannabis &amp; OTP checks you mark yourself, plus a 1-tap offline meeting agenda draft.</span>
-        </button>
-        <button type="button" class="walk-card" data-target="actions">
-          <span class="walk-tag mono">03 · ACTIONS</span>
-          <span class="walk-title">3-second chip capture</span>
-          <span class="walk-desc">Tap + Log, pick Fridge log, S8 register, RUM bin or Premises, add a proof photo, and save. Closed items get a 14-day re-check.</span>
-        </button>
-        <button type="button" class="walk-card" data-target="inspect">
-          <span class="walk-tag mono">04 · INSPECT</span>
-          <span class="walk-title">Locum Day-1 Sheet &amp; Counter View</span>
-          <span class="walk-desc">Print an A4 Reg 2025 s 13 locum access guide, or hand an inspector the read-only Counter View.</span>
-        </button>
-        <button type="button" class="walk-card" data-target="more">
-          <span class="walk-tag mono">05 · MORE</span>
-          <span class="walk-title">Staff, SOP briefings &amp; Ask</span>
-          <span class="walk-desc">See who is briefed on each SOP version, and ask about your pharmacy or NSW rules with the search button.</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
   <!-- PHYSICAL A4 PAPER PAYOFF -->
-  <section class="band-sec micro-grid" id="paper">
+  <section class="open-sec" id="paper">
     <div class="wrap paper-grid">
       <div>
         <div class="eyebrow"><span class="eyebrow-dot"></span>From phone to clipboard</div>
@@ -1710,7 +1614,6 @@
 
   // Which dock tab stays lit for screens opened one tap deeper
   const DOCK_FOR = { today: 'today', reviews: 'reviews', actions: 'actions', log: 'actions', inspect: 'inspect', more: 'more', ask: 'more' };
-  const WALK_FOR = { today: 'today', reviews: 'reviews', actions: 'actions', log: 'actions', inspect: 'inspect', more: 'more', ask: 'more' };
 
   const chipPresets = {
     'Fridge log': 'Fridge min/max log missed or needs follow-up',
@@ -1765,9 +1668,6 @@
       b.setAttribute('aria-selected', String(active));
     });
     document.getElementById('phone-ask-btn').classList.toggle('active', state.screen === 'ask');
-    document.querySelectorAll('.walk-card').forEach(c => {
-      c.classList.toggle('active', c.dataset.target === WALK_FOR[state.screen]);
-    });
 
     if (state.screen === 'today') {
       const stores = [
@@ -1804,7 +1704,7 @@
       body.innerHTML = `
         <div class="p-band micro-grid">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span class="mono" style="font-size:11.5px;color:var(--mute);">THU 3 DEC 2026</span>
+            <span class="mono" style="font-size:12.5px;color:var(--mute);">THU 3 DEC 2026</span>
             <div class="p-seg">
               <button type="button" data-scope="all" class="${state.todayScope === 'all' ? 'active' : ''}">All pharmacies</button>
               <button type="button" data-scope="single" class="${state.todayScope === 'single' ? 'active' : ''}">Single</button>
@@ -1890,7 +1790,7 @@
           <div style="font-size:12.5px;color:var(--mute);margin-top:2px;">Tap a preset chip, attach a premises photo, and save.</div>
         </div>
         <div class="p-list">
-          <div style="font-size:12px;font-weight:600;color:var(--mute);margin-top:6px;">Quick-fill presets</div>
+          <div style="font-size:13px;font-weight:600;color:var(--mute);margin-top:6px;">Quick-fill presets</div>
           <div class="p-chip-row">
             ${Object.keys(chipPresets).map(k => `
               <button type="button" class="p-chip ${state.selectedChip === k ? 'active' : ''}" data-chip="${k}">${k}</button>
@@ -1921,7 +1821,7 @@
               <button type="button" data-ask="nsw" class="${state.askMode === 'nsw' ? 'active' : ''}">NSW rules</button>
             </div>
           </div>
-          <div style="font-size:12px;color:var(--mute);margin-top:6px;">Answered on this phone from the NSW rules · works offline</div>
+          <div style="font-size:13px;color:var(--mute);margin-top:6px;">Answered on this phone from the NSW rules · works offline</div>
         </div>
         <div class="p-list">
           ${items.map(it => `
@@ -2275,13 +2175,6 @@
 
   document.querySelectorAll('.p-dock button').forEach(btn => {
     btn.addEventListener('click', () => goScreen(btn.dataset.screen));
-  });
-
-  document.querySelectorAll('.walk-card').forEach(card => {
-    card.addEventListener('click', () => {
-      goScreen(card.dataset.target);
-      document.getElementById('phone-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
   });
 
   document.querySelectorAll('[data-a4]').forEach(btn => {
