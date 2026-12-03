@@ -1804,7 +1804,7 @@
       body.innerHTML = `
         <div class="p-band micro-grid">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span class="mono" style="font-size:11.5px;color:var(--mute);">WED 3 DEC 2026</span>
+            <span class="mono" style="font-size:11.5px;color:var(--mute);">THU 3 DEC 2026</span>
             <div class="p-seg">
               <button type="button" data-scope="all" class="${state.todayScope === 'all' ? 'active' : ''}">All pharmacies</button>
               <button type="button" data-scope="single" class="${state.todayScope === 'single' ? 'active' : ''}">Single</button>
@@ -1850,7 +1850,7 @@
           <button type="button" class="p-cta-sec" id="phone-agenda-btn">${state.agendaOpen ? 'Hide meeting agenda draft' : 'Build meeting agenda (last 30 days)'}</button>
           ${state.agendaOpen ? `
             <div style="margin-top:10px;padding:10px 12px;border:1px solid var(--hair-strong);border-radius:2px;background:var(--band);font-size:12.5px;line-height:1.48;color:var(--ink-2);">
-              <div style="margin-bottom:8px;"><span class="p-pill pill-teal">Draft · review before sharing (0 PHI)</span></div>
+              <div style="margin-bottom:8px;"><span class="p-pill pill-teal">Draft · review before sharing</span></div>
               • 2 open actions (Fridge door seal due 4 Dec)<br/>
               • 3 actions closed in last 30 days<br/>
               • Cold Chain SOP bumped to v1.1 (3 of 4 briefed)<br/>
@@ -1885,7 +1885,7 @@
     } else if (state.screen === 'log') {
       body.innerHTML = `
         <div class="p-band micro-grid">
-          <div class="mono kicker">NEW ACTION · ZERO-TYPING CAPTURE</div>
+          <div class="mono kicker">NEW ACTION</div>
           <div style="font-size:15px;font-weight:600;margin-top:3px;">Log issue + photo</div>
           <div style="font-size:12.5px;color:var(--mute);margin-top:2px;">Tap a preset chip, attach a premises photo, and save.</div>
         </div>
@@ -1921,7 +1921,7 @@
               <button type="button" data-ask="nsw" class="${state.askMode === 'nsw' ? 'active' : ''}">NSW rules</button>
             </div>
           </div>
-          <div style="font-size:12px;color:var(--mute);margin-top:6px;">Deterministic offline lookup · Zero cloud AI required</div>
+          <div style="font-size:12px;color:var(--mute);margin-top:6px;">Answered on this phone from the NSW rules · works offline</div>
         </div>
         <div class="p-list">
           ${items.map(it => `
@@ -1955,7 +1955,7 @@
           <span class="p-pill pill-ok">Verified</span>
         </div>
         <div class="p-row">
-          <div><div class="p-row-title">Evidence Pack Summary</div><div class="p-row-sub">Site Visit · 4 Spot-Checks · 2 Proof Photos · 0 PHI</div></div>
+          <div><div class="p-row-title">Evidence Pack Summary</div><div class="p-row-sub">Site Visit · 4 Spot-Checks · 2 Proof Photos</div></div>
         </div>
       `;
       body.innerHTML = `
@@ -2086,7 +2086,7 @@
 
         <div class="a4-foot mono">
           <span>B&amp;W A4 Print Ready</span>
-          <span>Page 1 of 1 · Zero PHI</span>
+          <span>Page 1 of 1 · No patient details</span>
         </div>
       `;
     } else {
@@ -2235,7 +2235,7 @@
       state.loggedAction = val;
       state.logSaved = true;
       renderPhone();
-      showToast('Demo action logged — 0 PHI, offline ready.');
+      showToast('Demo action logged on this phone.');
       return;
     }
 
@@ -2294,9 +2294,9 @@
 
   document.getElementById('a4-copy-btn').addEventListener('click', (e) => {
     const txt = state.a4Mode === 'evidence'
-      ? 'PharmLedger Evidence Pack (2 Dec 2026) — Proprietor signed (Seal PL-0699D4819A). 3 spot-checks satisfactory, Cold Chain SOP v1.1 (3/4 briefed). 0 PHI.'
+      ? 'PharmLedger Evidence Pack (2 Dec 2026) — Proprietor signed (Seal PL-0699D4819A). 3 spot-checks satisfactory, Cold Chain SOP v1.1 (3 of 4 briefed). No patient details.'
       : 'PharmLedger Locum Day-1 Sheet (NSW Reg 2025 s 13) — eTG/AMH on Dispensary PC 1 & 2, PHU 1300 066 055, active services: S8, DAA, OTP, Vaccination. No PINs/passwords included.';
-    copyText(txt, '0-PHI WhatsApp summary copied.');
+    copyText(txt, 'WhatsApp summary copied. Check it before you send it.');
     morphButton(e.currentTarget, '✓ Copied summary');
   });
 
