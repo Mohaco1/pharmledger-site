@@ -272,21 +272,51 @@
     font-weight: 700;
     letter-spacing: -0.02em;
   }
-  .p-log-btn {
+  .p-appbar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-right: -6px;
+  }
+  .p-log-btn, .p-icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border: none;
+    background: transparent;
+    padding: 0 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .p-log-pill {
     background: var(--ink);
     color: #FFFFFF;
-    border: none;
     border-radius: 999px;
     padding: 5px 11px;
-    font-family: inherit;
     font-size: 12.5px;
     font-weight: 600;
-    cursor: pointer;
+    line-height: 1.3;
   }
-  .p-log-btn:hover { background: #27272A; }
+  .p-log-btn:hover .p-log-pill { background: #27272A; }
+  .p-icon-btn svg { width: 20px; height: 20px; }
+  .p-icon-btn span.p-icon-ring {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--hair-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .p-icon-btn:hover span.p-icon-ring, .p-icon-btn.active span.p-icon-ring { background: var(--band); border-color: var(--ink); }
 
   .p-body {
     flex: 1;
+    min-height: 0;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     background: var(--paper);
@@ -452,7 +482,7 @@
   }
   .p-cta-sec {
     width: 100%;
-    min-height: 40px;
+    min-height: 44px;
     border: 1px solid var(--hair-strong);
     border-radius: 10px;
     background: var(--paper);
@@ -477,7 +507,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 3px;
+    min-height: 44px;
     padding: 4px 2px;
     font-family: inherit;
     font-size: 10.5px;
@@ -486,7 +518,7 @@
     cursor: pointer;
   }
   .p-dock button.active { color: var(--ink); }
-  .p-dock button svg { width: 18px; height: 18px; }
+  .p-dock button svg { width: 20px; height: 20px; }
 
   .phone-hint {
     font-size: 13px;
@@ -827,7 +859,8 @@
     font-size: 13.5px;
     font-weight: 600;
     color: var(--ink-2);
-    padding: 7px 14px;
+    min-height: 44px;
+    padding: 0 14px;
     border-radius: 7px;
     cursor: pointer;
   }
@@ -934,12 +967,13 @@
   .footer-links {
     display: inline-flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
   }
   .footer-link-btn {
     border: none;
     background: none;
-    padding: 0;
+    min-height: 44px;
+    padding: 0 4px;
     font-family: inherit;
     font-size: 13.5px;
     font-weight: 500;
@@ -990,8 +1024,9 @@
     background: var(--band);
   }
   .modal-close {
-    width: 34px;
-    height: 34px;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
     border-radius: 8px;
     border: 1px solid var(--hair-strong);
     background: var(--paper);
@@ -1127,6 +1162,60 @@
     font-size: 11px;
     font-weight: 600;
   }
+  /* Spot-check mark toggle (never pre-ticked) */
+  .p-mark {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--hair-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .p-mark.done {
+    background: var(--forest-soft);
+    border-color: transparent;
+    color: var(--forest);
+  }
+  .p-group-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mute);
+    margin: 12px 0 2px;
+  }
+  .p-row-btn {
+    width: 100%;
+    min-height: 44px;
+    border: none;
+    border-bottom: 1px solid var(--hair);
+    background: none;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .p-row-btn:hover { background: var(--band); }
+  .p-brief-list {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .p-brief-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+  }
+
+  /* Touch devices: no QR or keyboard hints */
+  @media (hover: none), (pointer: coarse) {
+    .hide-touch { display: none !important; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .sheet-enter { animation: none; }
     .walk-card:hover { transform: none; }
@@ -1144,6 +1233,13 @@
   @media (max-width: 520px) {
     .walk-grid, .install-right { grid-template-columns: 1fr; }
     .edition-tag { display: none; }
+    .phone-screen { min-height: 0; }
+    .a4-top { flex-direction: column; align-items: stretch; }
+    .a4-seal { text-align: left; align-self: flex-start; }
+    .a4-table td:last-child { white-space: normal; text-align: left; }
+    .a4-thumbs, .a4-foot { flex-wrap: wrap; gap: 6px 10px; }
+    .os-tabs { display: flex; }
+    .os-tabs button { flex: 1; padding: 0 8px; }
   }
 </style>
 </head>
@@ -1182,10 +1278,10 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer">Open PharmLedger</a>
-          <a class="btn btn-secondary btn-lg" href="#inside">Explore the 5 workflows</a>
+          <a class="btn btn-secondary btn-lg" href="#install">Add to Home Screen</a>
         </div>
         <div class="trust-row">
-          <span class="trust-item">Offline-first PWA</span>
+          <span class="trust-item">Works without Wi-Fi</span>
           <span class="trust-item">Zero patient data</span>
           <span class="trust-item">Proprietor-only</span>
           <span class="trust-item">B&amp;W A4 inspection print</span>
@@ -1209,36 +1305,41 @@
                 </svg>
                 <span>PharmLedger</span>
               </div>
-              <button type="button" class="p-log-btn" id="phone-quick-log-btn">+ Log</button>
+              <div class="p-appbar-actions">
+                <button type="button" class="p-icon-btn" id="phone-ask-btn" aria-label="Ask: My pharmacy or NSW rules" title="Ask">
+                  <span class="p-icon-ring"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.5"/><path d="M12.75 12.75l4 4"/></svg></span>
+                </button>
+                <button type="button" class="p-log-btn" id="phone-quick-log-btn"><span class="p-log-pill">+ Log</span></button>
+              </div>
             </div>
 
             <div class="p-body" id="phone-body"></div>
 
             <div class="p-dock" role="tablist" aria-label="Phone preview tabs">
               <button type="button" role="tab" data-screen="today" class="active" aria-selected="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.75" y="3.5" width="14.5" height="13.75" rx="2.25"/><path d="M2.75 8h14.5M6.75 1.75v3.5M13.25 1.75v3.5"/></svg>
                 Today
               </button>
-              <button type="button" role="tab" data-screen="log" aria-selected="false">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                Quick Log
-              </button>
-              <button type="button" role="tab" data-screen="spotcheck" aria-selected="false">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <button type="button" role="tab" data-screen="reviews" aria-selected="false">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="2.5"/><path d="M6.5 10.25l2.4 2.4 4.6-4.9"/></svg>
                 Reviews
               </button>
-              <button type="button" role="tab" data-screen="ask" aria-selected="false">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                Ask
+              <button type="button" role="tab" data-screen="actions" aria-selected="false">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M6.75 10.25l2.25 2.25 4.4-4.6"/></svg>
+                Actions
               </button>
               <button type="button" role="tab" data-screen="inspect" aria-selected="false">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.25H5.75a1.5 1.5 0 0 0-1.5 1.5v12.5a1.5 1.5 0 0 0 1.5 1.5h8.5a1.5 1.5 0 0 0 1.5-1.5V6.5z"/><path d="M11.5 2.25V6.5h4.25M7.25 10.5h5.5M7.25 13.5h5.5M7.25 7.5h1.5"/></svg>
                 Inspect
+              </button>
+              <button type="button" role="tab" data-screen="more" aria-selected="false">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="10" r="1.05"/><circle cx="10" cy="10" r="1.05"/><circle cx="15.5" cy="10" r="1.05"/></svg>
+                More
               </button>
             </div>
           </div>
         </div>
-        <div class="phone-hint kbd-hint">Tap the phone tabs or press <span class="kbd">1</span>–<span class="kbd">5</span> to switch screens.</div>
+        <div class="phone-hint kbd-hint">Tap the phone tabs<span class="hide-touch">&nbsp;or press <span class="kbd">1</span>–<span class="kbd">5</span></span> to switch screens.</div>
       </div>
     </div>
   </section>
@@ -1300,27 +1401,27 @@
         <button type="button" class="walk-card active" data-target="today">
           <span class="walk-tag mono">01 · TODAY</span>
           <span class="walk-title">Calm daily brief &amp; multi-site rollup</span>
-          <span class="walk-desc">Capped at 3 priority items per store, plus a 1-line-per-pharmacy ledger when viewing All pharmacies.</span>
+          <span class="walk-desc">Now and Upcoming tabs for one pharmacy, plus a 1-line-per-pharmacy ledger when viewing All pharmacies.</span>
         </button>
-        <button type="button" class="walk-card" data-target="log">
-          <span class="walk-tag mono">02 · QUICK LOG</span>
-          <span class="walk-title">3-second photo &amp; chip capture</span>
-          <span class="walk-desc">Tap Fridge log, S8 register, RUM bin, or Premises, snap a compressed proof photo, and save with zero typing.</span>
-        </button>
-        <button type="button" class="walk-card" data-target="spotcheck">
-          <span class="walk-tag mono">03 · REVIEWS</span>
+        <button type="button" class="walk-card" data-target="reviews">
+          <span class="walk-tag mono">02 · REVIEWS</span>
           <span class="walk-title">Monthly spot-check &amp; meeting agenda</span>
-          <span class="walk-desc">Service-gated S8, cannabis &amp; OTP checks plus a 1-tap offline meeting agenda built from your last 30 days.</span>
+          <span class="walk-desc">Service-gated S8, cannabis &amp; OTP checks you mark yourself, plus a 1-tap offline meeting agenda draft.</span>
         </button>
-        <button type="button" class="walk-card" data-target="ask">
-          <span class="walk-tag mono">04 · ASK</span>
-          <span class="walk-title">My pharmacy ↔ NSW rules</span>
-          <span class="walk-desc">Check your own open actions, S8 witness eligibility, or current NSW statutory rules in plain English.</span>
+        <button type="button" class="walk-card" data-target="actions">
+          <span class="walk-tag mono">03 · ACTIONS</span>
+          <span class="walk-title">3-second chip capture</span>
+          <span class="walk-desc">Tap + Log, pick Fridge log, S8 register, RUM bin or Premises, add a proof photo, and save. Closed items get a 14-day re-check.</span>
         </button>
         <button type="button" class="walk-card" data-target="inspect">
-          <span class="walk-tag mono">05 · INSPECT</span>
+          <span class="walk-tag mono">04 · INSPECT</span>
           <span class="walk-title">Locum Day-1 Sheet &amp; Counter View</span>
-          <span class="walk-desc">Generate an A4 Reg 2025 s 13 locum access guide or switch to read-only Counter View when an inspector visits.</span>
+          <span class="walk-desc">Print an A4 Reg 2025 s 13 locum access guide, or hand an inspector the read-only Counter View.</span>
+        </button>
+        <button type="button" class="walk-card" data-target="more">
+          <span class="walk-tag mono">05 · MORE</span>
+          <span class="walk-title">Staff, SOP briefings &amp; Ask</span>
+          <span class="walk-desc">See who is briefed on each SOP version, and ask about your pharmacy or NSW rules with the search button.</span>
         </button>
       </div>
     </div>
@@ -1406,7 +1507,7 @@
       <div class="install-box">
         <div>
           <h2 style="margin-bottom:10px;">Add to your home screen in 10 seconds.</h2>
-          <p class="sec-sub" style="margin-top:0;margin-bottom:20px;">No app store downloads or logins required. Opens full-screen and works offline straight away.</p>
+          <p class="sec-sub" style="margin-top:0;margin-bottom:20px;">Works offline on your phone with zero account required—optional Sydney sync if you want to share across devices or co-proprietors.</p>
           <div class="os-tabs" role="tablist" aria-label="Phone platform">
             <button type="button" role="tab" class="active" data-os="ios" aria-selected="true">iPhone (Safari)</button>
             <button type="button" role="tab" data-os="android" aria-selected="false">Android (Chrome)</button>
@@ -1486,10 +1587,13 @@
     screen: 'today',
     todayScope: 'all',
     todayTab: 'now',
-    selectedStore: 'Rockdale Pharmacy',
+    selectedStore: 'Wattle Grove Pharmacy',
     selectedChip: '',
     logText: '',
     logSaved: false,
+    loggedAction: '',
+    actionsTab: 'open',
+    spot: { s8: false, otp: false },
     agendaOpen: false,
     askMode: 'pharmacy',
     inspectMode: 'locum',
@@ -1497,12 +1601,20 @@
     os: 'ios'
   };
 
+  // Which dock tab stays lit for screens opened one tap deeper
+  const DOCK_FOR = { today: 'today', reviews: 'reviews', actions: 'actions', log: 'actions', inspect: 'inspect', more: 'more', ask: 'more' };
+  const WALK_FOR = { today: 'today', reviews: 'reviews', actions: 'actions', log: 'actions', inspect: 'inspect', more: 'more', ask: 'more' };
+
   const chipPresets = {
     'Fridge log': 'Fridge min/max log missed or needs follow-up',
     'S8 register': 'S8 register entry or balance check needs follow-up',
     'RUM bin': 'RUM bin full or collection/label check needed',
     'Premises': 'Premises or equipment item needs attention'
   };
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
 
   let toastTimer = null;
   function showToast(msg) {
@@ -1539,20 +1651,22 @@
 
   function renderPhone() {
     const body = document.getElementById('phone-body');
+    const dockKey = DOCK_FOR[state.screen];
     document.querySelectorAll('.p-dock button').forEach(b => {
-      const active = b.dataset.screen === state.screen;
+      const active = b.dataset.screen === dockKey;
       b.classList.toggle('active', active);
       b.setAttribute('aria-selected', String(active));
     });
+    document.getElementById('phone-ask-btn').classList.toggle('active', state.screen === 'ask');
     document.querySelectorAll('.walk-card').forEach(c => {
-      c.classList.toggle('active', c.dataset.target === state.screen);
+      c.classList.toggle('active', c.dataset.target === WALK_FOR[state.screen]);
     });
 
     if (state.screen === 'today') {
       const stores = [
-        { name: 'Rockdale', open: '2', overdue: true, s8: '14 Jan', visit: '28 Nov' },
-        { name: 'Bexley', open: '0', overdue: false, s8: '2 Feb', visit: '19 Nov' },
-        { name: 'Chapel St', open: '1', overdue: false, s8: '20 Jan', visit: '12 Nov' }
+        { name: 'Wattle Grove', open: '2', overdue: true, s8: '14 Jan', visit: '28 Nov' },
+        { name: 'Harbour View', open: '0', overdue: false, s8: '2 Feb', visit: '19 Nov' },
+        { name: 'Bayside', open: '1', overdue: false, s8: '20 Jan', visit: '12 Nov' }
       ];
       const rollupHtml = state.todayScope === 'all' ? `
         <table class="p-rollup-table" aria-label="All pharmacies rollup">
@@ -1571,11 +1685,11 @@
       ` : `<div style="margin-top:8px;font-size:13px;color:var(--ink-2);"><strong>${state.selectedStore}</strong> · 2 open actions · S8 due 14 Jan</div>`;
 
       const rows = state.todayTab === 'now' ? [
-        { title: 'Fridge door seal re-check', sub: '14-day follow-up · Due 4 Dec 2026', pill: 'Open', cls: 'pill-open' },
-        { title: 'Monthly script & OTP spot-check', sub: 'December review · 4 checks', pill: 'Due', cls: 'pill-teal' },
+        { title: 'Fridge door seal re-check', sub: '14-day follow-up · Due 4 Dec', pill: 'Open', cls: 'pill-open' },
+        { title: 'Monthly script & OTP spot-check', sub: 'December review · 2 checks', pill: 'Due', cls: 'pill-teal' },
         { title: 'Cold Chain SOP v1.1', sub: 'Team briefed: 3 of 4', pill: 'Active', cls: 'pill-ok' }
       ] : [
-        { title: 'Sublocade® final order cutoff', sub: 'NSW Health · 11 Dec 2026', pill: 'NSW', cls: 'pill-teal' },
+        { title: 'Sublocade® final order cutoff', sub: 'NSW Health · 11 Dec', pill: 'NSW', cls: 'pill-teal' },
         { title: 'Quarterly S8 stocktake', sub: '3-month cycle · Due 14 Jan 2027', pill: 'Statutory', cls: 'pill-mute' },
         { title: 'Quarterly proprietor site visit', sub: 'Next window · Feb 2027', pill: 'Planned', cls: 'pill-mute' }
       ];
@@ -1583,7 +1697,7 @@
       body.innerHTML = `
         <div class="p-band micro-grid">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span class="mono" style="font-size:11.5px;color:var(--mute);">TUE 2 DEC 2026</span>
+            <span class="mono" style="font-size:11.5px;color:var(--mute);">WED 3 DEC 2026</span>
             <div class="p-seg">
               <button type="button" data-scope="all" class="${state.todayScope === 'all' ? 'active' : ''}">All pharmacies</button>
               <button type="button" data-scope="single" class="${state.todayScope === 'single' ? 'active' : ''}">Single</button>
@@ -1607,6 +1721,60 @@
           `).join('')}
         </div>
       `;
+    } else if (state.screen === 'reviews') {
+      const checks = [
+        { key: 's8', title: 'Random S8 &amp; stimulant scripts', sub: 'Balances &amp; endorsements sighted' },
+        { key: 'otp', title: 'Daily OTP / Suboxone recon', sub: 'Signed register sighted' }
+      ];
+      const done = checks.filter(c => state.spot[c.key]).length;
+      body.innerHTML = `
+        <div class="p-band micro-grid">
+          <div class="mono" style="font-size:11.5px;color:var(--teal);">MONTHLY SPOT-CHECK &amp; MEETING</div>
+          <div style="font-size:15px;font-weight:700;margin-top:3px;">Dec 2026 · Script &amp; OTP review</div>
+          <div style="font-size:12.5px;color:var(--mute);margin-top:2px;">${done} of ${checks.length} checked · You mark each one yourself</div>
+        </div>
+        <div class="p-list">
+          ${checks.map(c => `
+            <div class="p-row">
+              <div><div class="p-row-title">${c.title}</div><div class="p-row-sub">${c.sub}</div></div>
+              <button type="button" class="p-mark ${state.spot[c.key] ? 'done' : ''}" data-spot="${c.key}" aria-pressed="${state.spot[c.key]}">${state.spot[c.key] ? 'Satisfactory ✓' : 'Mark checked'}</button>
+            </div>
+          `).join('')}
+          <button type="button" class="p-cta-sec" id="phone-agenda-btn">${state.agendaOpen ? 'Hide meeting agenda draft' : 'Build meeting agenda (last 30 days)'}</button>
+          ${state.agendaOpen ? `
+            <div style="margin-top:10px;padding:10px 12px;border:1px solid var(--hair-strong);border-radius:10px;background:var(--band);font-size:12.5px;line-height:1.48;color:var(--ink-2);">
+              <div class="mono" style="font-size:11px;color:var(--teal);margin-bottom:5px;">DRAFT — REVIEW BEFORE SHARING (0 PHI)</div>
+              • 2 open actions (Fridge door seal due 4 Dec)<br/>
+              • 3 actions closed in last 30 days<br/>
+              • Cold Chain SOP bumped to v1.1 (3 of 4 briefed)<br/>
+              • Sublocade® final orders due 11 Dec
+            </div>
+          ` : ''}
+        </div>
+      `;
+    } else if (state.screen === 'actions') {
+      const open = [{ title: 'Fridge door seal re-check', sub: '14-day re-check · Due 4 Dec', pill: 'Open', cls: 'pill-open' }];
+      if (state.loggedAction) open.unshift({ title: escapeHtml(state.loggedAction), sub: 'Logged just now · demo only', pill: 'Open', cls: 'pill-open' });
+      const closed = [
+        { title: 'Expired stock removed from shelf', sub: 'Closed 20 Nov · re-check 4 Dec', pill: 'Closed', cls: 'pill-ok' },
+        { title: 'RUM bin collected', sub: 'Closed 14 Nov', pill: 'Closed', cls: 'pill-ok' }
+      ];
+      const rows = state.actionsTab === 'open' ? open : closed;
+      body.innerHTML = `
+        <div class="p-flush-tabs">
+          <button type="button" class="p-flush-tab ${state.actionsTab === 'open' ? 'active' : ''}" data-actions-tab="open">Open (${open.length})</button>
+          <button type="button" class="p-flush-tab ${state.actionsTab === 'closed' ? 'active' : ''}" data-actions-tab="closed">Closed (${closed.length})</button>
+        </div>
+        <div class="p-list">
+          ${rows.map(r => `
+            <div class="p-row">
+              <div><div class="p-row-title">${r.title}</div><div class="p-row-sub">${r.sub}</div></div>
+              <span class="p-pill ${r.cls}">${r.pill}</span>
+            </div>
+          `).join('')}
+          <button type="button" class="p-cta-sec" id="phone-new-action">+ Log a new action</button>
+        </div>
+      `;
     } else if (state.screen === 'log') {
       body.innerHTML = `
         <div class="p-band micro-grid">
@@ -1621,7 +1789,7 @@
               <button type="button" class="p-chip ${state.selectedChip === k ? 'active' : ''}" data-chip="${k}">${k}</button>
             `).join('')}
           </div>
-          <textarea class="p-textarea" id="phone-log-input" placeholder="Or type a short note (no patient names or identifiers)...">${state.logText}</textarea>
+          <textarea class="p-textarea" id="phone-log-input" placeholder="Or type a short note (no patient names or identifiers)...">${escapeHtml(state.logText)}</textarea>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:9px 11px;border:1px dashed var(--hair-strong);border-radius:9px;font-size:12.5px;color:var(--ink-2);">
             <span>Premises photo · EXIF stripped (&lt;150 KB)</span>
             <span class="p-pill pill-ok">Ready</span>
@@ -1629,38 +1797,10 @@
           <button type="button" class="p-cta ${state.logSaved ? 'saved-morph' : ''}" id="phone-save-log">${state.logSaved ? '✓ Saved to Open Actions' : 'Save action'}</button>
         </div>
       `;
-    } else if (state.screen === 'spotcheck') {
-      body.innerHTML = `
-        <div class="p-band micro-grid">
-          <div class="mono" style="font-size:11.5px;color:var(--teal);">MONTHLY SPOT-CHECK &amp; MEETING</div>
-          <div style="font-size:15px;font-weight:700;margin-top:3px;">Dec 2026 · Script &amp; OTP review</div>
-          <div style="font-size:12.5px;color:var(--mute);margin-top:2px;">Service-gated · Proprietor sign-off required</div>
-        </div>
-        <div class="p-list">
-          <div class="p-row">
-            <div><div class="p-row-title">Random S8 &amp; stimulant scripts</div><div class="p-row-sub">Balances &amp; endorsements sighted</div></div>
-            <span class="p-pill pill-ok">Satisfactory</span>
-          </div>
-          <div class="p-row">
-            <div><div class="p-row-title">Daily OTP / Suboxone recon</div><div class="p-row-sub">Signed register sighted</div></div>
-            <span class="p-pill pill-ok">Satisfactory</span>
-          </div>
-          <button type="button" class="p-cta-sec" id="phone-agenda-btn">${state.agendaOpen ? 'Hide meeting agenda draft' : 'Build meeting agenda (last 30 days)'}</button>
-          ${state.agendaOpen ? `
-            <div style="margin-top:10px;padding:10px 12px;border:1px solid var(--hair-strong);border-radius:10px;background:var(--band);font-size:12.5px;line-height:1.48;color:var(--ink-2);">
-              <div class="mono" style="font-size:11px;color:var(--teal);margin-bottom:5px;">DRAFT — REVIEW BEFORE SHARING (0 PHI)</div>
-              • 2 open actions (Fridge door seal due 4 Dec)<br/>
-              • 3 actions closed in last 30 days<br/>
-              • Cold Chain SOP bumped to v1.1 (3 of 4 briefed)<br/>
-              • Sublocade® final orders due 11 Dec 2026
-            </div>
-          ` : ''}
-        </div>
-      `;
     } else if (state.screen === 'ask') {
       const items = state.askMode === 'pharmacy' ? [
         { q: 'Who can witness an S8 destruction?', a: 'Checks your active Staff list for an eligible registered pharmacist on duty (excluding the dispensing proprietor where required).' },
-        { q: 'What is overdue right now?', a: '0 overdue actions · 1 upcoming 14-day re-check (Fridge door seal, 4 Dec 2026).' }
+        { q: 'What is overdue right now?', a: '0 overdue actions · 1 upcoming 14-day re-check (Fridge door seal, 4 Dec).' }
       ] : [
         { q: 'Electronic publications for locums', a: 'NSW Reg 2025 s 13 requires current eTG & AMH access plus a written access guide on premises for locums.' },
         { q: 'S8 stocktake frequency (Nov 2026)', a: 'Schedule 8 stocktakes are required every 3 months under the 5 Nov 2026 NSW Poisons & Therapeutic Goods updates.' }
@@ -1668,7 +1808,7 @@
       body.innerHTML = `
         <div class="p-band micro-grid">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span style="font-size:14.5px;font-weight:700;">Ask PharmLedger</span>
+            <span style="font-size:14.5px;font-weight:700;">Ask</span>
             <div class="p-seg">
               <button type="button" data-ask="pharmacy" class="${state.askMode === 'pharmacy' ? 'active' : ''}">My pharmacy</button>
               <button type="button" data-ask="nsw" class="${state.askMode === 'nsw' ? 'active' : ''}">NSW rules</button>
@@ -1704,7 +1844,7 @@
           <span class="p-pill pill-ok">Locked</span>
         </div>
         <div class="p-row">
-          <div><div class="p-row-title">Proprietor Sign-Off Seal</div><div class="p-row-sub">Signed 1 Dec 2026, 10:03 am · Seal PL-0699D4819A</div></div>
+          <div><div class="p-row-title">Proprietor Sign-Off Seal</div><div class="p-row-sub">Signed 1 Dec, 10:03 am · Seal PL-0699D4819A</div></div>
           <span class="p-pill pill-ok">Verified</span>
         </div>
         <div class="p-row">
@@ -1714,7 +1854,7 @@
       body.innerHTML = `
         <div class="p-band micro-grid">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span style="font-size:14.5px;font-weight:700;">Inspection &amp; Print</span>
+            <span style="font-size:14.5px;font-weight:700;">Inspect</span>
             <div class="p-seg">
               <button type="button" data-inspect="locum" class="${state.inspectMode === 'locum' ? 'active' : ''}">Locum Sheet</button>
               <button type="button" data-inspect="counter" class="${state.inspectMode === 'counter' ? 'active' : ''}">Counter View</button>
@@ -1722,6 +1862,33 @@
           </div>
         </div>
         <div class="p-list">${content}</div>
+      `;
+    } else if (state.screen === 'more') {
+      body.innerHTML = `
+        <div class="p-list">
+          <div class="p-group-title">Pharmacy &amp; team</div>
+          <div class="p-row">
+            <div><div class="p-row-title">Staff</div><div class="p-row-sub">4 people · 1 registration renews 30 Jan</div></div>
+            <span class="p-pill pill-ok">Current</span>
+          </div>
+          <div class="p-row" style="flex-direction:column;align-items:stretch;gap:2px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <div><div class="p-row-title">Cold Chain SOP v1.1</div><div class="p-row-sub">Team briefed on v1.1 · 3 of 4</div></div>
+              <span class="p-pill pill-teal">v1.1</span>
+            </div>
+            <ul class="p-brief-list" aria-label="SOP v1.1 briefing">
+              <li><span>Pharmacist A</span><span style="color:var(--forest);">Briefed ✓</span></li>
+              <li><span>Pharmacist B</span><span style="color:var(--forest);">Briefed ✓</span></li>
+              <li><span>Pharmacy assistant C</span><span style="color:var(--forest);">Briefed ✓</span></li>
+              <li><span>Pharmacy assistant D</span><span style="color:var(--mute);">Not yet</span></li>
+            </ul>
+          </div>
+          <div class="p-group-title">Reference</div>
+          <button type="button" class="p-row p-row-btn" data-goto="ask">
+            <div><div class="p-row-title">Ask</div><div class="p-row-sub">My pharmacy ↔ NSW rules</div></div>
+            <span aria-hidden="true" style="color:var(--teal);font-weight:700;">→</span>
+          </button>
+        </div>
       `;
     }
   }
@@ -1871,11 +2038,11 @@
   function renderInstallSteps() {
     const list = document.getElementById('install-steps');
     const steps = state.os === 'ios' ? [
-      'Open <strong>app.pharmledger.com.au</strong> in Safari on your iPhone (or scan the QR code).',
+      'Open <strong>app.pharmledger.com.au</strong> in Safari on your iPhone<span class="hide-touch"> (or scan the QR code)</span>.',
       'Tap the <strong>Share</strong> icon at the bottom of Safari and choose <strong>Add to Home Screen</strong>.',
       'Tap <strong>Add</strong>—PharmLedger appears with the Sumi home icon and works offline immediately.'
     ] : [
-      'Open <strong>app.pharmledger.com.au</strong> in Chrome on your Android phone (or scan the QR code).',
+      'Open <strong>app.pharmledger.com.au</strong> in Chrome on your Android phone<span class="hide-touch"> (or scan the QR code)</span>.',
       'Tap the <strong>⋮ menu</strong> in the top-right corner and tap <strong>Add to Home screen</strong> (or <strong>Install app</strong>).',
       'Confirm <strong>Install</strong>—PharmLedger launches full-screen and runs offline with zero login.'
     ];
@@ -1898,6 +2065,14 @@
     box.innerHTML = `<div class="mono" style="font-size:10.5px;color:var(--ink-2);line-height:1.35;text-align:center;">app.pharmledger<br/>.com.au</div>`;
   }
 
+  function goScreen(screen) {
+    state.screen = screen;
+    renderPhone();
+    const body = document.getElementById('phone-body');
+    body.scrollTop = 0;
+    triggerSheetMotion(body);
+  }
+
   // Phone event delegation
   document.getElementById('phone-body').addEventListener('click', (e) => {
     const scopeBtn = e.target.closest('[data-scope]');
@@ -1907,7 +2082,147 @@
     if (jumpRow) {
       state.selectedStore = jumpRow.dataset.jumpStore;
       state.todayScope = 'single';
-    
+      renderPhone();
+      showToast(`Switched to ${state.selectedStore}`);
+      return;
+    }
+
+    const tabBtn = e.target.closest('[data-today-tab]');
+    if (tabBtn) { state.todayTab = tabBtn.dataset.todayTab; renderPhone(); return; }
+
+    const actTab = e.target.closest('[data-actions-tab]');
+    if (actTab) { state.actionsTab = actTab.dataset.actionsTab; renderPhone(); return; }
+
+    const spotBtn = e.target.closest('[data-spot]');
+    if (spotBtn) {
+      const key = spotBtn.dataset.spot;
+      state.spot[key] = !state.spot[key];
+      renderPhone();
+      return;
+    }
+
+    const gotoBtn = e.target.closest('[data-goto]');
+    if (gotoBtn) { goScreen(gotoBtn.dataset.goto); return; }
+
+    const chipBtn = e.target.closest('[data-chip]');
+    if (chipBtn) {
+      const name = chipBtn.dataset.chip;
+      state.selectedChip = name;
+      state.logText = chipPresets[name];
+      state.logSaved = false;
+      renderPhone();
+      return;
+    }
+
+    if (e.target.closest('#phone-new-action')) {
+      state.logSaved = false;
+      goScreen('log');
+      return;
+    }
+
+    if (e.target.closest('#phone-save-log')) {
+      const inp = document.getElementById('phone-log-input');
+      const val = inp ? inp.value.trim() : state.logText.trim();
+      if (!val) { showToast('Tap a preset chip or enter a short note first.'); return; }
+      state.logText = val;
+      state.loggedAction = val;
+      state.logSaved = true;
+      renderPhone();
+      showToast('Demo action logged — 0 PHI, offline ready.');
+      return;
+    }
+
+    if (e.target.closest('#phone-agenda-btn')) {
+      state.agendaOpen = !state.agendaOpen;
+      renderPhone();
+      return;
+    }
+
+    const askBtn = e.target.closest('[data-ask]');
+    if (askBtn) { state.askMode = askBtn.dataset.ask; renderPhone(); return; }
+
+    const insBtn = e.target.closest('[data-inspect]');
+    if (insBtn) { state.inspectMode = insBtn.dataset.inspect; renderPhone(); return; }
+
+    if (e.target.closest('#phone-print-sheet')) {
+      state.a4Mode = 'locum';
+      renderA4();
+      document.getElementById('paper').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('Showing printable Locum Day-1 Sheet below.');
+    }
+  });
+
+  document.getElementById('phone-body').addEventListener('input', (e) => {
+    if (e.target.id === 'phone-log-input') {
+      state.logText = e.target.value;
+      state.logSaved = false;
+    }
+  });
+
+  document.getElementById('phone-quick-log-btn').addEventListener('click', () => {
+    state.logSaved = false;
+    goScreen('log');
+  });
+
+  document.getElementById('phone-ask-btn').addEventListener('click', () => goScreen('ask'));
+
+  document.querySelectorAll('.p-dock button').forEach(btn => {
+    btn.addEventListener('click', () => goScreen(btn.dataset.screen));
+  });
+
+  document.querySelectorAll('.walk-card').forEach(card => {
+    card.addEventListener('click', () => {
+      goScreen(card.dataset.target);
+      document.getElementById('phone-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  document.querySelectorAll('[data-a4]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.a4Mode = btn.dataset.a4;
+      renderA4();
+      triggerSheetMotion(document.getElementById('a4-preview'));
+    });
+  });
+
+  document.getElementById('a4-copy-btn').addEventListener('click', (e) => {
+    const txt = state.a4Mode === 'evidence'
+      ? 'PharmLedger Evidence Pack (2 Dec 2026) — Proprietor signed (Seal PL-0699D4819A). 3 spot-checks satisfactory, Cold Chain SOP v1.1 (3/4 briefed). 0 PHI.'
+      : 'PharmLedger Locum Day-1 Sheet (NSW Reg 2025 s 13) — eTG/AMH on Dispensary PC 1 & 2, PHU 1300 066 055, active services: S8, DAA, OTP, Vaccination. No PINs/passwords included.';
+    copyText(txt, '0-PHI WhatsApp summary copied.');
+    morphButton(e.currentTarget, '✓ Copied summary');
+  });
+
+  document.querySelectorAll('.os-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.os = btn.dataset.os;
+      document.querySelectorAll('.os-tabs button').forEach(b => {
+        const act = b.dataset.os === state.os;
+        b.classList.toggle('active', act);
+        b.setAttribute('aria-selected', String(act));
+      });
+      renderInstallSteps();
+    });
+  });
+
+  document.getElementById('copy-link-btn').addEventListener('click', (e) => {
+    copyText(APP_URL, 'App link copied to clipboard.');
+    morphButton(e.currentTarget, '✓ Link copied');
+  });
+
+  // Keyboard shortcuts 1-5 follow the dock: Today · Reviews · Actions · Inspect · More
+  const screenOrder = ['today', 'reviews', 'actions', 'inspect', 'more'];
+  document.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (document.getElementById('legal-modal').classList.contains('open')) return;
+    const idx = Number(e.key) - 1;
+    if (e.key.length === 1 && idx >= 0 && idx < screenOrder.length) {
+      goScreen(screenOrder[idx]);
+    }
+  });
+
+  // Terms & Privacy modal (top level so the footer buttons work on page load)
   let legalTab = 'terms';
   function renderLegalModal() {
     const body = document.getElementById('legal-modal-body');
@@ -1953,6 +2268,7 @@
     legalTab = tab || 'terms';
     renderLegalModal();
     document.getElementById('legal-modal').classList.add('open');
+    document.getElementById('legal-modal-close').focus();
   }
 
   function closeLegalModal() {
@@ -1972,129 +2288,6 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && document.getElementById('legal-modal').classList.contains('open')) {
       closeLegalModal();
-    }
-  });
-
-  renderPhone();
-      showToast(`Switched to ${state.selectedStore}`);
-      return;
-    }
-
-    const tabBtn = e.target.closest('[data-today-tab]');
-    if (tabBtn) { state.todayTab = tabBtn.dataset.todayTab; renderPhone(); return; }
-
-    const chipBtn = e.target.closest('[data-chip]');
-    if (chipBtn) {
-      const name = chipBtn.dataset.chip;
-      state.selectedChip = name;
-      state.logText = chipPresets[name];
-      state.logSaved = false;
-      renderPhone();
-      return;
-    }
-
-    if (e.target.id === 'phone-save-log') {
-      const inp = document.getElementById('phone-log-input');
-      const val = inp ? inp.value.trim() : state.logText.trim();
-      if (!val) { showToast('Tap a preset chip or enter a short note first.'); return; }
-      state.logText = val;
-      state.logSaved = true;
-      renderPhone();
-      showToast('Demo action logged — 0 PHI, offline ready.');
-      return;
-    }
-
-    if (e.target.id === 'phone-agenda-btn') {
-      state.agendaOpen = !state.agendaOpen;
-      renderPhone();
-      return;
-    }
-
-    const askBtn = e.target.closest('[data-ask]');
-    if (askBtn) { state.askMode = askBtn.dataset.ask; renderPhone(); return; }
-
-    const insBtn = e.target.closest('[data-inspect]');
-    if (insBtn) { state.inspectMode = insBtn.dataset.inspect; renderPhone(); return; }
-
-    if (e.target.id === 'phone-print-sheet') {
-      state.a4Mode = 'locum';
-      renderA4();
-      document.getElementById('paper').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      showToast('Showing printable Locum Day-1 Sheet below.');
-    }
-  });
-
-  document.getElementById('phone-body').addEventListener('input', (e) => {
-    if (e.target.id === 'phone-log-input') {
-      state.logText = e.target.value;
-      state.logSaved = false;
-    }
-  });
-
-  document.getElementById('phone-quick-log-btn').addEventListener('click', () => {
-    state.screen = 'log';
-    renderPhone();
-  });
-
-  document.querySelectorAll('.p-dock button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.screen = btn.dataset.screen;
-      renderPhone();
-      triggerSheetMotion(document.getElementById('phone-body'));
-    });
-  });
-
-  document.querySelectorAll('.walk-card').forEach(card => {
-    card.addEventListener('click', () => {
-      state.screen = card.dataset.target;
-      renderPhone();
-      triggerSheetMotion(document.getElementById('phone-body'));
-      document.getElementById('phone-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-  });
-
-  document.querySelectorAll('[data-a4]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.a4Mode = btn.dataset.a4;
-      renderA4();
-      triggerSheetMotion(document.getElementById('a4-preview'));
-    });
-  });
-
-  document.getElementById('a4-copy-btn').addEventListener('click', (e) => {
-    const txt = state.a4Mode === 'evidence'
-      ? 'PharmLedger Evidence Pack (2 Dec 2026) — Proprietor signed (Seal PL-0699D4819A). 3 spot-checks satisfactory, Cold Chain SOP v1.1 (3/4 briefed). 0 PHI.'
-      : 'PharmLedger Locum Day-1 Sheet (NSW Reg 2025 s 13) — eTG/AMH on Dispensary PC 1 & 2, PHU 1300 066 055, active services: S8, DAA, OTP, Vaccination. No PINs/passwords included.';
-    copyText(txt, '0-PHI WhatsApp summary copied.');
-    morphButton(e.currentTarget, '✓ Copied summary');
-  });
-
-  document.querySelectorAll('.os-tabs button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.os = btn.dataset.os;
-      document.querySelectorAll('.os-tabs button').forEach(b => {
-        const act = b.dataset.os === state.os;
-        b.classList.toggle('active', act);
-        b.setAttribute('aria-selected', String(act));
-      });
-      renderInstallSteps();
-    });
-  });
-
-  document.getElementById('copy-link-btn').addEventListener('click', (e) => {
-    copyText(APP_URL, 'App link copied to clipboard.');
-    morphButton(e.currentTarget, '✓ Link copied');
-  });
-
-  // Keyboard shortcuts 1-5 (Developer Tools pattern from ui-catalogue)
-  const screenOrder = ['today', 'log', 'spotcheck', 'ask', 'inspect'];
-  document.addEventListener('keydown', (e) => {
-    if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
-    const idx = Number(e.key) - 1;
-    if (idx >= 0 && idx < screenOrder.length) {
-      state.screen = screenOrder[idx];
-      renderPhone();
-      triggerSheetMotion(document.getElementById('phone-body'));
     }
   });
 
