@@ -110,15 +110,22 @@
     display: flex;
     align-items: center;
     gap: 24px;
+    margin-left: auto;
+    margin-right: 8px;
   }
   nav.site-nav a {
     color: var(--ink-2);
     text-decoration: none;
+    white-space: nowrap;
     font-size: 14.5px;
     font-weight: 400;
     transition: color 0.15s ease;
   }
   nav.site-nav a:hover { color: var(--ink); }
+  .header-inner > .btn { white-space: nowrap; flex-shrink: 0; }
+  @media (max-width: 1080px) {
+    nav.site-nav { gap: 18px; }
+  }
 
   .btn {
     display: inline-flex;
@@ -1416,9 +1423,10 @@
       <span class="edition-tag mono">NSW · 2026</span>
     </a>
     <nav class="site-nav" aria-label="Primary">
-      <a href="#paper">A4 print</a>
-      <a href="#nsw">NSW rules</a>
-      <a href="#install">Install</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#paper">Inspection pack</a>
+      <a href="#nsw">NSW compliance</a>
+      <a href="#install">Get the app</a>
     </nav>
     <a class="btn btn-primary" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer">Open app</a>
   </div>
@@ -1504,7 +1512,7 @@
   </section>
 
   <!-- THREE QUIET PROMISES + OLD WAY -> PHARMLEDGER -->
-  <section class="band-sec micro-grid">
+  <section class="band-sec micro-grid" id="how-it-works">
     <div class="wrap">
       <div class="sec-head">
         <h2>Built like stationery, not an enterprise audit portal.</h2>
