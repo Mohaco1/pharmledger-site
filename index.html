@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>PharmLedger — S8 stocktakes, SOPs and inspection records, on your phone</title>
 <meta name="theme-color" content="#FFFFFF" />
-<meta name="description" content="S8 stocktakes, SOPs and inspection records on your phone, for NSW pharmacy owners. Monthly script checks and a B&amp;W A4 inspection pack. Works without Wi-Fi, zero patient data." />
+<meta name="description" content="S8 stocktakes, SOPs and inspection records on your phone, for NSW pharmacy owners. Monthly script checks and a B&amp;W A4 inspection pack. Works without Wi-Fi. No patient details needed." />
 <link rel="canonical" href="https://pharmledger.com.au/" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Crect x='4' y='3.5' width='16' height='21' rx='3' stroke='%2318181B' stroke-width='2.1'/%3E%3Cline x1='8.5' y1='3.5' x2='8.5' y2='24.5' stroke='%2318181B' stroke-width='1.6'/%3E%3Cpath d='M19.5 14V22M15.5 18H23.5' stroke='%230F766E' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="PharmLedger" />
 <meta property="og:locale" content="en_AU" />
 <meta property="og:title" content="PharmLedger — S8 stocktakes, SOPs and inspection records, on your phone" />
-<meta property="og:description" content="S8 stocktakes, SOPs and inspection records on your phone, for NSW pharmacy owners. Monthly script checks and a B&amp;W A4 inspection pack. Works without Wi-Fi, zero patient data." />
+<meta property="og:description" content="S8 stocktakes, SOPs and inspection records on your phone, for NSW pharmacy owners. Monthly script checks and a B&amp;W A4 inspection pack. Works without Wi-Fi. No patient details needed." />
 <meta property="og:image" content="https://pharmledger.com.au/og-card.png" />
 <meta property="og:image:secure_url" content="https://pharmledger.com.au/og-card.png" />
 <meta property="og:image:type" content="image/png" />
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="PharmLedger: S8 stocktakes, SOPs and inspection records, on your phone. For NSW pharmacy owners." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="PharmLedger — S8 stocktakes, SOPs and inspection records, on your phone" />
-<meta name="twitter:description" content="S8 stocktakes, SOPs and inspection records on your phone, for NSW pharmacy owners. Monthly script checks and a B&amp;W A4 inspection pack. Works without Wi-Fi, zero patient data." />
+<meta name="twitter:description" content="S8 stocktakes, SOPs and inspection records on your phone, for NSW pharmacy owners. Monthly script checks and a B&amp;W A4 inspection pack. Works without Wi-Fi. No patient details needed." />
 <meta name="twitter:image" content="https://pharmledger.com.au/og-card.png" />
 <meta name="twitter:image:alt" content="PharmLedger: S8 stocktakes, SOPs and inspection records, on your phone." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -332,6 +332,9 @@
     flex-wrap: wrap;
     gap: 12px;
   }
+  .hero-actions { align-items: flex-start; }
+  .cta-stack { display: flex; flex-direction: column; gap: 8px; }
+  .cta-note { font-size: 13px; line-height: 1.4; color: var(--mute); }
   .trust-row {
     margin-top: 28px;
     padding-top: 18px;
@@ -1625,15 +1628,18 @@
         <div class="rv eyebrow" style="--rv-delay:0ms"><span class="eyebrow-dot"></span>For the owner's side of the counter</div>
         <h1 class="rv" style="--rv-delay:60ms">S8 stocktakes, SOPs, and inspection records<em>—on your phone.</em></h1>
         <p class="hero-lead rv" style="--rv-delay:120ms">
-          Track quarterly S8 stocktakes, monthly script spot-checks, SOP updates, and inspection evidence on your phone—without staff logins, patient data, or desktop portal clutter.
+          See what's due at your pharmacy, record what you checked, and pull it up when someone asks.
         </p>
         <div class="rv hero-actions" style="--rv-delay:180ms">
-          <a class="btn btn-primary btn-lg" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer">Open PharmLedger</a>
-          <a class="btn btn-secondary btn-lg" href="#install">Add to Home Screen</a>
+          <div class="cta-stack">
+            <a class="btn btn-primary btn-lg" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer">Open PharmLedger</a>
+            <span class="cta-note">Free during the NSW pilot · No account needed</span>
+          </div>
+          <a class="btn btn-secondary btn-lg" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer" title="Opens PharmLedger. Tap Try example on the first screen to explore Wattle Grove Pharmacy.">Try an example pharmacy</a>
         </div>
         <div class="rv trust-row" style="--rv-delay:240ms">
           <span class="trust-item">Works without Wi-Fi</span>
-          <span class="trust-item">Zero patient data</span>
+          <span class="trust-item">No patient details needed</span>
           <span class="trust-item">Proprietor-only</span>
           <span class="trust-item">B&amp;W A4 inspection print</span>
         </div>
@@ -1699,31 +1705,31 @@
   <section class="band-sec micro-grid" id="how-it-works">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Built like stationery, not an enterprise audit portal.</h2>
-        <p class="sec-sub">Most pharmacy compliance tools bolt on HR rosters, e-learning, and percentage scorecards. PharmLedger stays focused strictly on what a proprietor actually needs to see, check, and sign off.</p>
+        <h2>Log it, fix it, show it.</h2>
+        <p class="sec-sub">Spot a problem, record what you actually saw once it was fixed, and have the proof ready when an inspector asks at the counter.</p>
       </div>
       <div class="promise-grid">
         <div class="promise-item">
-          <div class="promise-num mono">Just for the owner</div>
-          <h3>Zero staff logins or HR bloat</h3>
-          <p>No rostering, no payroll, no password resets for casuals. Tick off SOP team briefings and hand over a 1-page Locum Day-1 Sheet without creating a single staff account.</p>
+          <div class="promise-num mono">Log the issue</div>
+          <h3>Note it the moment you see it</h3>
+          <p>A torn fridge door seal or an S8 balance that looks off? Tap + Log, add a dated photo, and it becomes a follow-up with a re-check date. No staff accounts to set up.</p>
         </div>
         <div class="promise-item">
-          <div class="promise-num mono">Stays on your phone</div>
-          <h3>Works without Wi-Fi &amp; zero patient data</h3>
-          <p>Runs locally on your phone even if dispensary Wi-Fi drops. PharmLedger compresses premises photos and strips hidden photo data, and no identifiable patient details ever enter the ledger.</p>
+          <div class="promise-num mono">Record the fix</div>
+          <h3>Write down what you actually saw</h3>
+          <p>When it's sorted, close it in your own words: what you checked and when. Nothing closes or signs itself. No patient details needed. Record premises, checks and follow-ups only.</p>
         </div>
         <div class="promise-item">
-          <div class="promise-num mono">You stay in charge</div>
-          <h3>No percentage rings or auto-approvals</h3>
-          <p>Drafts save you typing—from meeting agendas to SOP change notes—but nothing is ever auto-closed or auto-signed. Every sign-off stays explicitly in the proprietor's hands.</p>
+          <div class="promise-num mono">Show the proof</div>
+          <h3>Pull it up at the counter</h3>
+          <p>Open the read-only Counter view on your phone, or print a black-and-white A4 pack with your sign-off, briefed SOP versions and dated photos. Works without Wi-Fi.</p>
         </div>
       </div>
 
       <div class="shift-wrap">
         <div class="shift-kicker mono">What it replaces</div>
         <div class="shift-row">
-          <div class="shift-old">SafetyCulture PDFs, clipboards &amp; monthly meeting folders</div>
+          <div class="shift-old">PDF checklists, clipboards &amp; monthly meeting folders</div>
           <div class="shift-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></div>
           <div class="shift-new">2-tap phone spot-checks + a draft agenda you can edit</div>
         </div>
@@ -1774,7 +1780,7 @@
         <div class="eyebrow"><span class="eyebrow-dot"></span>From phone to clipboard</div>
         <h2>What lands on the counter when an inspector visits.</h2>
         <p class="sec-sub">
-          Everything you log on your phone compiles into crisp black-and-white A4 stationery—with your proprietor sign-off seal, versioned SOP briefing counts, and compact premises proof photos. Zero patient identifiers.
+          Everything you log on your phone prints as a black-and-white A4 pack, with your proprietor sign-off seal, SOP briefing counts and dated premises photos. No patient details needed.
         </p>
         <div style="margin-top:22px;">
           <div class="p-seg" role="tablist" aria-label="A4 print preview selector">
@@ -1929,7 +1935,7 @@
 
   const state = {
     screen: 'today',
-    todayScope: 'all',
+    todayScope: 'single',
     todayTab: 'now',
     selectedStore: 'Wattle Grove Pharmacy',
     selectedChip: '',
@@ -2023,7 +2029,7 @@
             `).join('')}
           </tbody>
         </table>
-      ` : `<div style="margin-top:8px;font-size:13px;color:var(--ink-2);"><strong>${state.selectedStore}</strong> · 2 open actions · S8 due 14 Jan</div>`;
+      ` : `<div style="margin-top:8px;font-size:13px;color:var(--ink-2);"><strong>${state.selectedStore}</strong></div><div style="margin-top:2px;font-size:13px;color:var(--ink-2);">Fridge seal re-check · Due 4 Dec<br>S8 stocktake · Next due 14 Jan</div>`;
 
       const rows = state.todayTab === 'now' ? [
         { title: 'Fridge door seal re-check', sub: '14-day follow-up · Due 4 Dec', pill: 'Open', cls: 'pill-open' },
@@ -2806,7 +2812,7 @@
         <p>PharmLedger is a record-keeping and workflow helper built for NSW community pharmacy proprietors. It does not provide legal, regulatory, or clinical advice, and it is not a dispensing system, statutory Schedule 8 drug register, clinical record, or QSPP accreditation substitute.</p>
         <h4>2. Proprietor responsibility</h4>
         <p>Pharmacy legislation and Pharmacy Council of NSW expectations change over time. You remain solely responsible for verifying current statutory obligations (including the Poisons and Therapeutic Goods Act and Regulation and the Health Practitioner Regulation (New South Wales) Regulation 2025) and for reviewing and explicitly signing off every SOP, stocktake, spot-check, or action.</p>
-        <h4>3. Zero patient data &amp; zero credentials</h4>
+        <h4>3. No patient details or credentials</h4>
         <p>Do not enter identifiable patient details, Medicare numbers, prescriptions, clinical notes, safe PINs, alarm codes, or account passwords anywhere in PharmLedger or its photo attachments.</p>
         <h4>4. Pilot availability &amp; Australian Consumer Law</h4>
         <p>PharmLedger is provided as an evolving pilot tool without uptime guarantees. Keep periodic JSON backups of your records. Nothing in these terms excludes, restricts, or modifies any non-excludable consumer guarantee or right under the Australian Consumer Law.</p>
@@ -2820,7 +2826,7 @@
         <h4>2. Optional cloud sync (Sydney)</h4>
         <p>If you choose to sign in to sync across your own devices or co-proprietors, your proprietor email address and synced pharmacy compliance records are transmitted over HTTPS and stored on infrastructure hosted in Sydney (ap-southeast-2) solely to provide device sync and email sign-in.</p>
         <h4>3. No patient health information</h4>
-        <p>PharmLedger is designed exclusively for premises and proprietor governance—no identifiable patient health information is collected or permitted.</p>
+        <p>PharmLedger is designed for premises and proprietor governance. No patient details needed. Record premises, checks and follow-ups only.</p>
         <h4>4. No ads or third-party tracking</h4>
         <p>PharmLedger does not run advertising trackers, sell user data, or share pharmacy records with third-party marketers.</p>
         <h4>5. Export &amp; deletion</h4>
