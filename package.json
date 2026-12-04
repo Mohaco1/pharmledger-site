@@ -1,0 +1,13 @@
+{
+  "name": "pharmledger-site",
+  "private": true,
+  "description": "Static landing page. Dev-only tooling for visual QA; nothing here ships to the site.",
+  "type": "module",
+  "scripts": {
+    "qa": "node scripts/scrollshot.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "qrcode-generator": "1.4.4"
+  }
+}

@@ -1500,6 +1500,23 @@
     .btn:active, .p-cta:active, .p-cta-sec:active, .p-chip:active, .p-mark:active,
     .p-dock button:active, .p-seg button:active { transform: none; }
   }
+  /* ---------- Self-drawing step path (Install guide) ----------
+     A 1.5px teal hairline joins the step stamps and draws itself as the
+     section scrolls through. Full line by default; JS opts in to drawing. */
+  .step-path { position: relative; }
+  .step-path-svg {
+    position: absolute; left: 0; top: 0; width: 24px; height: 100%;
+    overflow: visible; pointer-events: none; z-index: 0;
+  }
+  .step-path-svg path {
+    fill: none; stroke: #0F766E; stroke-width: 1.5px; stroke-linecap: round;
+    stroke-dasharray: 1; stroke-dashoffset: 0;
+  }
+  .step-path.is-drawing .step-path-svg path { will-change: stroke-dashoffset; }
+  .step-path .step-num { position: relative; z-index: 1; background: var(--paper); }
+  @media (prefers-reduced-motion: reduce) {
+    .step-path .step-path-svg path { stroke-dashoffset: 0 !important; }
+  }
 </style>
 </head>
 <body>
@@ -1751,7 +1768,10 @@
             <button type="button" role="tab" class="active" data-os="ios" aria-selected="true">iPhone (Safari)</button>
             <button type="button" role="tab" data-os="android" aria-selected="false">Android (Chrome)</button>
           </div>
-          <ol class="install-steps" id="install-steps"></ol>
+          <div class="step-path" id="step-path">
+            <svg class="step-path-svg" aria-hidden="true" focusable="false"><path id="step-path-line" pathLength="1" d="M12 12V12"/></svg>
+            <ol class="install-steps" id="install-steps"></ol>
+          </div>
           <div class="copy-row">
             <a class="btn btn-primary" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer">Open PharmLedger</a>
             <button type="button" class="btn btn-secondary" id="copy-link-btn">Copy app link</button>
@@ -2484,6 +2504,48 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     update();
+  })();
+
+  // Self-drawing step path: one passive rAF-throttled scroll handler
+  (function () {
+    const wrap = document.getElementById('step-path');
+    const line = document.getElementById('step-path-line');
+    const list = document.getElementById('install-steps');
+    if (!wrap || !line || !list) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    let ticking = false;
+    const layout = () => {
+      // Run from the centre of the first stamp to the centre of the last.
+      const nums = list.querySelectorAll('.step-num');
+      if (nums.length < 2) { line.setAttribute('d', 'M12 12V12'); return; }
+      const top = wrap.getBoundingClientRect().top;
+      const first = nums[0].getBoundingClientRect();
+      const last = nums[nums.length - 1].getBoundingClientRect();
+      const y1 = first.top - top + first.height / 2;
+      const y2 = last.top - top + last.height / 2;
+      line.setAttribute('d', 'M12 ' + y1.toFixed(1) + 'V' + y2.toFixed(1));
+    };
+    const draw = () => {
+      ticking = false;
+      if (reduce && reduce.matches) { wrap.classList.remove('is-drawing'); line.style.strokeDashoffset = ''; return; }
+      wrap.classList.add('is-drawing');
+      const vh = window.innerHeight;
+      const r = wrap.getBoundingClientRect();
+      const start = vh * 0.85, end = vh * 0.6;
+      let p = (start - r.top) / (start - end + r.height);
+      const max = document.documentElement.scrollHeight - vh;
+      if (window.scrollY >= max - 2) p = 1;
+      p = Math.min(1, Math.max(0, p));
+      line.style.strokeDashoffset = (1 - p).toFixed(4);
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
+    const relayout = () => { layout(); onScroll(); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', relayout);
+    if (window.MutationObserver) new MutationObserver(relayout).observe(list, { childList: true });
+    if (reduce && reduce.addEventListener) reduce.addEventListener('change', onScroll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+    relayout();
   })();
 
   // Segmented Track header: sliding thumb, scroll-spy, mobile drawer
