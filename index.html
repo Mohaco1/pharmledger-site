@@ -1538,6 +1538,43 @@
   @media (prefers-reduced-motion: reduce) {
     .step-path .step-path-svg path { stroke-dashoffset: 0 !important; }
   }
+  /* ── Inside the register (4 Dec 2026): static 2×2 feature cards + phone Inspect chips / .ics pill ── */
+  .reg-wrap { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--hair-strong); }
+  .reg-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  @media (min-width: 768px) { .reg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+  .reg-card { background: #FFFFFF; border: 1px solid rgba(20, 22, 25, 0.14); border-radius: 3px; padding: 20px 22px; min-width: 0; }
+  .reg-num { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--teal); margin-bottom: 12px; text-transform: uppercase; }
+  .reg-card p { margin: 12px 0 0; font-size: 14.5px; line-height: 1.56; color: var(--ink-2); }
+  .reg-strip { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .reg-chip, .reg-badge {
+    font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; line-height: 1;
+    padding: 6px 9px; border: 1px solid var(--hair-strong); border-radius: 2px; color: var(--ink); background: #FFFFFF;
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 420px) { .reg-strip { gap: 5px; } .reg-chip { padding: 6px 6px; } }
+  .reg-chip.on { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+  .reg-badge.teal { color: var(--teal); border-color: rgba(15, 118, 110, 0.32); background: var(--teal-soft); }
+  .reg-seg { display: inline-flex; gap: 2px; padding: 3px; background: #E8EBEF; border-radius: 2px; box-shadow: inset 0 1px 2px rgba(24, 24, 27, 0.08); }
+  .reg-seg span { font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 2px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .reg-seg span.on { background: #FFFFFF; color: var(--ink); box-shadow: 0 0 0 1px var(--hair-strong); }
+  .reg-stamp { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; padding: 6px 9px; border-radius: 2px; background: #18181B; color: #FFFFFF; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .p-cv-chips { display: flex; flex-wrap: nowrap; gap: 4px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
+  .p-cv-chips::-webkit-scrollbar { display: none; }
+  .phone-frame .p-cv-chips .p-chip { flex: 0 0 auto; padding: 5px 8px; white-space: nowrap; }
+  .p-ics {
+    flex-shrink: 0; font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em;
+    color: var(--teal); background: var(--teal-soft); border: 1px solid rgba(15, 118, 110, 0.28); border-radius: 2px;
+    padding: 4px 8px; min-height: 28px; cursor: pointer; white-space: nowrap; position: relative;
+  }
+  .p-ics::after { content: ''; position: absolute; inset: -8px -4px; }
+  .p-ics:hover { background: rgba(15, 118, 110, 0.15); }
+  .p-quiet-link {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 44px;
+    margin-top: 4px; padding: 0; border: none; background: none; font-family: inherit; cursor: pointer; text-align: left;
+    font-size: 13px; font-weight: 600; color: var(--ink-2);
+  }
+  .p-quiet-link span:last-child { font-weight: 400; color: var(--mute); font-size: 12.5px; }
+  .p-quiet-link:hover span:first-child { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -1698,6 +1735,32 @@
           <div class="shift-old">Calling three stores to check who missed an S8 stocktake</div>
           <div class="shift-arrow" aria-hidden="true">→</div>
           <div class="shift-new">1-row-per-store calm owner rollup under All pharmacies</div>
+        </div>
+      </div>
+
+      <div class="reg-wrap">
+        <div class="shift-kicker mono">INSIDE THE REGISTER</div>
+        <div class="reg-grid">
+          <article class="reg-card">
+            <div class="reg-num">01 · Counter View filters</div>
+            <div class="reg-strip" aria-label="Counter view topics"><span class="reg-chip on">All</span><span class="reg-chip">S8</span><span class="reg-chip">Scripts</span><span class="reg-chip">Cold Chain</span><span class="reg-chip">SOPs</span></div>
+            <p>When an inspector asks for one thing, one tap on the read-only Counter view shows just that category.</p>
+          </article>
+          <article class="reg-card">
+            <div class="reg-num">02 · Scoped A4 packs &amp; stamped photos</div>
+            <div class="reg-strip"><span class="reg-seg" aria-label="Evidence pack period"><span>3m</span><span>6m</span><span class="on">12m</span><span>All</span></span><span class="reg-stamp">04 DEC 2026 · WATTLE GROVE</span></div>
+            <p>Print only the period you need, with every premises photo date-stamped on your phone as it is taken.</p>
+          </article>
+          <article class="reg-card">
+            <div class="reg-num">03 · Calendar &amp; WhatsApp handover</div>
+            <div class="reg-strip"><span class="reg-badge teal">.ics · 7d alert</span><span class="reg-badge">Copy handover · 0 PHI</span></div>
+            <p>Add S8 stocktake dates to iPhone or Google Calendar, or paste a 4-line summary to your co-proprietor.</p>
+          </article>
+          <article class="reg-card">
+            <div class="reg-num">04 · Optional Monday digest</div>
+            <div class="reg-strip"><span class="reg-badge">OFF BY DEFAULT · MON 7:30 AM</span></div>
+            <p>Opt in for one calm weekly email of what is due in the next 14 days, with no scores and a 1-click unsubscribe.</p>
+          </article>
         </div>
       </div>
     </div>
@@ -1877,7 +1940,7 @@
     spot: { s8: false, otp: false },
     agendaOpen: false,
     askMode: 'pharmacy',
-    inspectMode: 'locum',
+    cvTopic: 'All',
     a4Mode: 'evidence',
     os: 'ios'
   };
@@ -2017,6 +2080,11 @@
               <button type="button" class="p-mark ${state.spot[c.key] ? 'done' : ''}" data-spot="${c.key}" aria-pressed="${state.spot[c.key]}">${state.spot[c.key] ? 'Satisfactory<svg class="p-tick" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.4l3 3L11.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : 'Mark checked'}</button>
             </div>
           `).join('')}
+          <div class="p-group-title">Upcoming</div>
+          <div class="p-row">
+            <div><div class="p-row-title">Quarterly S8 stocktake</div><div class="p-row-sub">Due 14 Jan 2027 · every 3 months</div></div>
+            <button type="button" class="p-ics" id="phone-ics-btn" aria-label="Add Quarterly S8 stocktake to calendar (.ics)">+ Calendar .ics</button>
+          </div>
           <button type="button" class="p-cta-sec" id="phone-agenda-btn">${state.agendaOpen ? 'Hide meeting agenda draft' : 'Build meeting agenda (last 30 days)'}</button>
           ${state.agendaOpen ? `
             <div style="margin-top:10px;padding:10px 12px;border:1px solid var(--hair-strong);border-radius:2px;background:var(--band);font-size:12.5px;line-height:1.48;color:var(--ink-2);">
@@ -2103,42 +2171,35 @@
         </div>
       `;
     } else if (state.screen === 'inspect') {
-      const content = state.inspectMode === 'locum' ? `
-        <div class="p-row">
-          <div><div class="p-row-title">eTG &amp; AMH Access Guide</div><div class="p-row-sub">Desktop bookmarks on Dispensary PC 1 &amp; 2 (Reg 2025 s 13)</div></div>
-          <span class="p-pill pill-teal">s 13</span>
-        </div>
-        <div class="p-row">
-          <div><div class="p-row-title">Cold-chain PHU &amp; Proprietor</div><div class="p-row-sub">SESLHD PHU 1300 066 055 · No PINs or passwords stored</div></div>
-        </div>
-        <div class="p-row">
-          <div><div class="p-row-title">Active Services &amp; SOPs</div><div class="p-row-sub">S8, DAA, OTP, Vaccination · Cold Chain v1.1 (3/4 briefed)</div></div>
-        </div>
-        <button type="button" class="p-cta-sec" id="phone-print-sheet">Copy for WhatsApp / Print 1-page A4</button>
-      ` : `
-        <div class="p-row">
-          <div><div class="p-row-title">Read-only Counter View</div><div class="p-row-sub">Hand your phone to an inspector without exposing edits</div></div>
-          <span class="p-pill pill-ok">Locked</span>
-        </div>
-        <div class="p-row">
-          <div><div class="p-row-title">Proprietor Sign-Off Seal</div><div class="p-row-sub">Signed 1 Dec, 10:03 am · Seal PL-0699D4819A</div></div>
-          <span class="p-pill pill-ok">Verified</span>
-        </div>
-        <div class="p-row">
-          <div><div class="p-row-title">Evidence Pack Summary</div><div class="p-row-sub">Site Visit · 4 Spot-Checks · 2 Proof Photos</div></div>
-        </div>
-      `;
+      const cvSub = {
+        'All': 'Site visit, spot-checks, S8 &amp; SOPs · read-only',
+        'S8': 'Last S8 stocktake 14 Oct · next due 14 Jan 2027',
+        'Scripts': 'Dec script &amp; OTP spot-check · 2 checks',
+        'Cold Chain': 'Fridge log 2–8 °C · door seal re-check 4 Dec',
+        'SOPs': 'Cold Chain v1.1 · S8 Stocktake v1.0'
+      };
       body.innerHTML = `
         <div class="p-band micro-grid">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span style="font-size:14.5px;font-weight:600;">Inspect</span>
-            <div class="p-seg">
-              <button type="button" data-inspect="locum" class="${state.inspectMode === 'locum' ? 'active' : ''}">Locum Sheet</button>
-              <button type="button" data-inspect="counter" class="${state.inspectMode === 'counter' ? 'active' : ''}">Counter View</button>
-            </div>
+          <span style="font-size:14.5px;font-weight:600;">Inspect</span>
+          <div class="p-cv-chips" role="group" aria-label="Counter view topic">
+            ${Object.keys(cvSub).map(t => `<button type="button" class="p-chip ${state.cvTopic === t ? 'active' : ''}" data-cvtopic="${t}" aria-pressed="${state.cvTopic === t}">${t}</button>`).join('')}
           </div>
         </div>
-        <div class="p-list">${content}</div>
+        <div class="p-list">
+          <button type="button" class="p-row p-row-btn" data-inspect-open="counter">
+            <div><div class="p-row-title">Counter View${state.cvTopic === 'All' ? '' : ' · ' + state.cvTopic}</div><div class="p-row-sub">${cvSub[state.cvTopic]}</div></div>
+            <span class="p-pill pill-ok">Read-only</span>
+          </button>
+          <button type="button" class="p-row p-row-btn" data-inspect-open="evidence">
+            <div><div class="p-row-title">Evidence Pack</div><div class="p-row-sub">Last 12 months · B&amp;W A4 · no patient data</div></div>
+            <span aria-hidden="true" style="color:var(--ink-2);font-weight:600;">→</span>
+          </button>
+          <button type="button" class="p-row p-row-btn" data-inspect-open="locum">
+            <div><div class="p-row-title">Locum Day-1 Sheet</div><div class="p-row-sub">eTG &amp; AMH access guide (Reg 2025 s 13) · 1 page</div></div>
+            <span aria-hidden="true" style="color:var(--ink-2);font-weight:600;">→</span>
+          </button>
+          <button type="button" class="p-quiet-link" id="phone-handover-btn"><span>Copy handover</span><span>4 lines · no patient data</span></button>
+        </div>
       `;
     } else if (state.screen === 'more') {
       body.innerHTML = `
@@ -2465,14 +2526,36 @@
     const askBtn = e.target.closest('[data-ask]');
     if (askBtn) { state.askMode = askBtn.dataset.ask; renderPhone(); return; }
 
-    const insBtn = e.target.closest('[data-inspect]');
-    if (insBtn) { state.inspectMode = insBtn.dataset.inspect; renderPhone(); return; }
+    const cvBtn = e.target.closest('[data-cvtopic]');
+    if (cvBtn) { state.cvTopic = cvBtn.dataset.cvtopic; renderPhone(); return; }
 
-    if (e.target.closest('#phone-print-sheet')) {
-      state.a4Mode = 'locum';
+    const openBtn = e.target.closest('[data-inspect-open]');
+    if (openBtn) {
+      const what = openBtn.dataset.inspectOpen;
+      if (what === 'counter') {
+        showToast(state.cvTopic === 'All' ? 'Counter view: read-only, nothing can be edited.' : 'Counter view narrowed to ' + state.cvTopic + '. Read-only.');
+        return;
+      }
+      state.a4Mode = what;
       renderA4(); renderSignoff(false);
       document.getElementById('paper').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      showToast('Showing printable Locum Day-1 Sheet below.');
+      showToast(what === 'locum' ? 'Showing printable Locum Day-1 Sheet below.' : 'Showing the A4 Evidence Pack below.');
+      return;
+    }
+
+    if (e.target.closest('#phone-handover-btn')) {
+      copyText([
+        'PharmLedger handover · Wattle Grove · Thu 3 Dec',
+        'Open actions: 2 (fridge door seal re-check due 4 Dec)',
+        'Next S8 stocktake: 14 Jan 2027',
+        'Cold Chain SOP v1.1: 3 of 4 briefed'
+      ].join('\n'), 'Handover copied for WhatsApp / SMS. No patient data.');
+      return;
+    }
+
+    if (e.target.closest('#phone-ics-btn')) {
+      showToast('Demo: s8-stocktake-20270114.ics · all-day, 7-day alert.');
+      return;
     }
   });
 
