@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PharmLedger — For the owner's side of the counter.</title>
+<title>PharmLedger — S8 stocktakes, SOPs and inspection records, on your phone</title>
 <meta name="theme-color" content="#FFFFFF" />
-<meta name="description" content="A calm compliance register for NSW pharmacy proprietors. Quarterly S8 stocktakes, monthly script checks, SOPs and B&amp;W A4 inspection packs. Offline-first, zero patient data." />
+<meta name="description" content="S8 stocktakes, SOPs and inspection records on your phone, for NSW pharmacy owners. Monthly script checks and a B&amp;W A4 inspection pack. Works without Wi-Fi, zero patient data." />
 <link rel="canonical" href="https://pharmledger.com.au/" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Crect x='4' y='3.5' width='16' height='21' rx='3' stroke='%2318181B' stroke-width='2.1'/%3E%3Cline x1='8.5' y1='3.5' x2='8.5' y2='24.5' stroke='%2318181B' stroke-width='1.6'/%3E%3Cpath d='M19.5 14V22M15.5 18H23.5' stroke='%230F766E' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -13,19 +13,19 @@
 <meta property="og:url" content="https://pharmledger.com.au/" />
 <meta property="og:site_name" content="PharmLedger" />
 <meta property="og:locale" content="en_AU" />
-<meta property="og:title" content="PharmLedger — A calm compliance register for NSW pharmacy proprietors" />
-<meta property="og:description" content="A calm compliance register for NSW pharmacy proprietors. Quarterly S8 stocktakes, monthly script checks, SOPs and B&amp;W A4 inspection packs. Offline-first, zero patient data." />
+<meta property="og:title" content="PharmLedger — S8 stocktakes, SOPs and inspection records, on your phone" />
+<meta property="og:description" content="S8 stocktakes, SOPs and inspection records on your phone, for NSW pharmacy owners. Monthly script checks and a B&amp;W A4 inspection pack. Works without Wi-Fi, zero patient data." />
 <meta property="og:image" content="https://pharmledger.com.au/og-card.png" />
 <meta property="og:image:secure_url" content="https://pharmledger.com.au/og-card.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="PharmLedger: a calm compliance register for NSW pharmacy proprietors. Quarterly S8 stocktakes, monthly script checks, SOPs and A4 inspection packs." />
+<meta property="og:image:alt" content="PharmLedger: S8 stocktakes, SOPs and inspection records, on your phone. For NSW pharmacy owners." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="PharmLedger — A calm compliance register for NSW pharmacy proprietors" />
-<meta name="twitter:description" content="A calm compliance register for NSW pharmacy proprietors. Quarterly S8 stocktakes, monthly script checks, SOPs and B&amp;W A4 inspection packs. Offline-first, zero patient data." />
+<meta name="twitter:title" content="PharmLedger — S8 stocktakes, SOPs and inspection records, on your phone" />
+<meta name="twitter:description" content="S8 stocktakes, SOPs and inspection records on your phone, for NSW pharmacy owners. Monthly script checks and a B&amp;W A4 inspection pack. Works without Wi-Fi, zero patient data." />
 <meta name="twitter:image" content="https://pharmledger.com.au/og-card.png" />
-<meta name="twitter:image:alt" content="PharmLedger: a calm compliance register for NSW pharmacy proprietors." />
+<meta name="twitter:image:alt" content="PharmLedger: S8 stocktakes, SOPs and inspection records, on your phone." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
@@ -1310,7 +1310,8 @@
     text-transform: uppercase;
     color: var(--mute);
   }
-  .shift-arrow { font-family: var(--mono); color: var(--ink-2); font-weight: 400; }
+  .shift-arrow { color: var(--teal); display: flex; justify-content: center; align-items: center; align-self: center; line-height: 0; }
+  .shift-arrow svg { width: 14px; height: 14px; display: block; flex: none; }
 
   /* Square hairline mono stamps: no filled pastel pills */
   .p-pill, .nsw-badge, .edition-tag {
@@ -1393,7 +1394,7 @@
     .promise-grid { grid-template-columns: 1fr; }
     .nsw-grid { grid-template-columns: 1fr; }
     .shift-row { grid-template-columns: 1fr; gap: 4px; }
-    .shift-arrow { text-align: left; }
+    .shift-arrow { justify-content: flex-start; }
   }
   @media (max-width: 520px) {
     .install-right { grid-template-columns: 1fr; }
@@ -1593,7 +1594,7 @@
       <span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span>
       <a href="#how-it-works" data-label="How it works">How it works</a>
       <a href="#paper" data-label="Inspection pack">Inspection pack</a>
-      <a href="#nsw" data-label="NSW compliance">NSW compliance</a>
+      <a href="#nsw" data-label="NSW rules">NSW rules</a>
       <a href="#install" data-label="Get the app">Get the app</a>
     </nav>
     <div class="header-right">
@@ -1610,7 +1611,7 @@
   <nav class="nav-drawer" id="nav-drawer" aria-label="Sections" hidden>
     <a href="#how-it-works">How it works</a>
     <a href="#paper">Inspection pack</a>
-    <a href="#nsw">NSW compliance</a>
+    <a href="#nsw">NSW rules</a>
     <a href="#install">Get the app</a>
   </nav>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
@@ -1622,7 +1623,7 @@
     <div class="wrap hero-grid">
       <div>
         <div class="rv eyebrow" style="--rv-delay:0ms"><span class="eyebrow-dot"></span>For the owner's side of the counter</div>
-        <h1 class="rv" style="--rv-delay:60ms">A calm compliance register <em>for NSW pharmacy proprietors.</em></h1>
+        <h1 class="rv" style="--rv-delay:60ms">S8 stocktakes, SOPs, and inspection records<em>—on your phone.</em></h1>
         <p class="hero-lead rv" style="--rv-delay:120ms">
           Track quarterly S8 stocktakes, monthly script spot-checks, SOP updates, and inspection evidence on your phone—without staff logins, patient data, or desktop portal clutter.
         </p>
@@ -1703,61 +1704,61 @@
       </div>
       <div class="promise-grid">
         <div class="promise-item">
-          <div class="promise-num mono">01 · PROPRIETOR-ONLY</div>
+          <div class="promise-num mono">Just for the owner</div>
           <h3>Zero staff logins or HR bloat</h3>
           <p>No rostering, no payroll, no password resets for casuals. Tick off SOP team briefings and hand over a 1-page Locum Day-1 Sheet without creating a single staff account.</p>
         </div>
         <div class="promise-item">
-          <div class="promise-num mono">02 · PRIVACY BY DESIGN</div>
-          <h3>Offline-first &amp; zero patient data</h3>
-          <p>Runs locally on your phone even if dispensary Wi-Fi drops. Premises photos are compressed and stripped of EXIF data, and no identifiable patient details ever enter the ledger.</p>
+          <div class="promise-num mono">Stays on your phone</div>
+          <h3>Works without Wi-Fi &amp; zero patient data</h3>
+          <p>Runs locally on your phone even if dispensary Wi-Fi drops. PharmLedger compresses premises photos and strips hidden photo data, and no identifiable patient details ever enter the ledger.</p>
         </div>
         <div class="promise-item">
-          <div class="promise-num mono">03 · HELPER, NOT POLICEMAN</div>
+          <div class="promise-num mono">You stay in charge</div>
           <h3>No percentage rings or auto-approvals</h3>
           <p>Drafts save you typing—from meeting agendas to SOP change notes—but nothing is ever auto-closed or auto-signed. Every sign-off stays explicitly in the proprietor's hands.</p>
         </div>
       </div>
 
       <div class="shift-wrap">
-        <div class="shift-kicker mono">WHAT IT ACTUALLY REPLACES</div>
+        <div class="shift-kicker mono">What it replaces</div>
         <div class="shift-row">
           <div class="shift-old">SafetyCulture PDFs, clipboards &amp; monthly meeting folders</div>
-          <div class="shift-arrow" aria-hidden="true">→</div>
-          <div class="shift-new">2-tap phone spot-checks + auto-built 30-day meeting agenda</div>
+          <div class="shift-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></div>
+          <div class="shift-new">2-tap phone spot-checks + a draft agenda you can edit</div>
         </div>
         <div class="shift-row">
           <div class="shift-old">Sunday locum texting for eTG/AMH logins &amp; fridge contacts</div>
-          <div class="shift-arrow" aria-hidden="true">→</div>
+          <div class="shift-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></div>
           <div class="shift-new">1-page printable Locum Day-1 Sheet (NSW Reg 2025 s 13)</div>
         </div>
         <div class="shift-row">
           <div class="shift-old">Calling three stores to check who missed an S8 stocktake</div>
-          <div class="shift-arrow" aria-hidden="true">→</div>
+          <div class="shift-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></div>
           <div class="shift-new">1-row-per-store calm owner rollup under All pharmacies</div>
         </div>
       </div>
 
       <div class="reg-wrap">
-        <div class="shift-kicker mono">INSIDE THE REGISTER</div>
+        <div class="shift-kicker mono">What's inside</div>
         <div class="reg-grid">
           <article class="reg-card">
-            <div class="reg-num">01 · Counter View filters</div>
+            <div class="reg-num">Counter view filters</div>
             <div class="reg-strip" aria-label="Counter view topics"><span class="reg-chip on">All</span><span class="reg-chip">S8</span><span class="reg-chip">Scripts</span><span class="reg-chip">Cold Chain</span><span class="reg-chip">SOPs</span></div>
             <p>When an inspector asks for one thing, one tap on the read-only Counter view shows just that category.</p>
           </article>
           <article class="reg-card">
-            <div class="reg-num">02 · Scoped A4 packs &amp; stamped photos</div>
+            <div class="reg-num">A4 packs for any period &amp; dated photos</div>
             <div class="reg-strip"><span class="reg-seg" aria-label="Evidence pack period"><span>3m</span><span>6m</span><span class="on">12m</span><span>All</span></span><span class="reg-stamp">04 DEC 2026 · WATTLE GROVE</span></div>
             <p>Print only the period you need, with every premises photo date-stamped on your phone as it is taken.</p>
           </article>
           <article class="reg-card">
-            <div class="reg-num">03 · Calendar &amp; WhatsApp handover</div>
-            <div class="reg-strip"><span class="reg-badge teal">.ics · 7d alert</span><span class="reg-badge">Copy handover · 0 PHI</span></div>
+            <div class="reg-num">Calendar &amp; WhatsApp handover</div>
+            <div class="reg-strip"><span class="reg-badge teal">Calendar · 7-day alert</span><span class="reg-badge">Copy handover · no patient data</span></div>
             <p>Add S8 stocktake dates to iPhone or Google Calendar, or paste a 4-line summary to your co-proprietor.</p>
           </article>
           <article class="reg-card">
-            <div class="reg-num">04 · Optional Monday digest</div>
+            <div class="reg-num">Optional Monday email</div>
             <div class="reg-strip"><span class="reg-badge">OFF BY DEFAULT · MON 7:30 AM</span></div>
             <p>Opt in for one calm weekly email of what is due in the next 14 days, with no scores and a 1-click unsubscribe.</p>
           </article>
@@ -1813,14 +1814,14 @@
           <span class="nsw-badge mono">S8 · 3 MO</span>
           <div>
             <h3>Quarterly S8 stocktake rhythm</h3>
-            <p>Tracks the 3-month Schedule 8 stocktake cycle with due dates in Australian format and offline `.ics` calendar exports.</p>
+            <p>Tracks the 3-month Schedule 8 stocktake cycle with due dates in Australian format and 1-tap calendar reminders.</p>
           </div>
         </div>
         <div class="nsw-row">
           <span class="nsw-badge mono">REG 2025 s 13</span>
           <div>
             <h3>Written locum access guide</h3>
-            <p>Auto-builds a 1-page printable Locum Day-1 Sheet covering eTG/AMH access steps, cold-chain PHU contacts, and active SOP versions.</p>
+            <p>Drafts a 1-page printable Locum Day-1 Sheet you can edit, covering eTG/AMH access steps, cold-chain PHU contacts, and active SOP versions.</p>
           </div>
         </div>
         <div class="nsw-row">
@@ -1847,7 +1848,7 @@
       <div class="install-box">
         <div>
           <h2 style="margin-bottom:10px;">Add to your home screen in 10 seconds.</h2>
-          <p class="sec-sub" style="margin-top:0;margin-bottom:20px;">Free during the NSW pilot—no credit card, no lock-in, and full JSON backup export anytime. Works offline with zero account required, plus optional Sydney sync across devices or co-proprietors.</p>
+          <p class="sec-sub" style="margin-top:0;margin-bottom:20px;">Free during the NSW pilot—no credit card, no lock-in, and a full backup you can download anytime. Works without Wi-Fi, no account needed, plus optional Sydney sync across devices or co-proprietors.</p>
           <div class="os-tabs" role="tablist" aria-label="Phone platform">
             <button type="button" role="tab" class="active" data-os="ios" aria-selected="true">iPhone (Safari)</button>
             <button type="button" role="tab" data-os="android" aria-selected="false">Android (Chrome)</button>
@@ -2136,7 +2137,7 @@
           </div>
           <textarea class="p-textarea" id="phone-log-input" placeholder="Or type a short note (no patient names or identifiers)...">${escapeHtml(state.logText)}</textarea>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:9px 11px;border:1px dashed var(--hair-strong);border-radius:2px;font-size:12.5px;color:var(--ink-2);">
-            <span>Premises photo · EXIF stripped (&lt;150 KB)</span>
+            <span>Premises photo · strips hidden photo data</span>
             <span class="p-pill pill-ok">Ready</span>
           </div>
           <button type="button" class="p-cta ${state.logSaved ? 'saved-morph' : ''}" id="phone-save-log">${state.logSaved ? '✓ Saved' : 'Save action'}</button>
@@ -2336,7 +2337,7 @@
         </div>
 
         <div class="a4-sec">
-          <div class="a4-sec-title mono">Premises Proof Photos (EXIF Stripped)</div>
+          <div class="a4-sec-title mono">Premises Proof Photos (hidden photo data stripped)</div>
           <div class="a4-thumbs">
             <div class="a4-thumb">
               <div class="a4-thumb-box" aria-hidden="true">
@@ -2814,8 +2815,8 @@
       body.innerHTML = `
         <h3 id="legal-modal-title">Privacy Notice</h3>
         <div class="modal-meta mono">Effective 2 December 2026 · Pilot Edition (Sydney, Australia)</div>
-        <h4>1. Offline-first local storage</h4>
-        <p>By default, your pharmacy registers, SOP notes, and compressed premises photos (automatically stripped of EXIF location metadata) stay strictly in your browser's local storage on your own device.</p>
+        <h4>1. Works without Wi-Fi, stored on your phone</h4>
+        <p>By default, your pharmacy registers, SOP notes, and compressed premises photos (PharmLedger strips hidden photo data such as location) stay strictly in your browser's local storage on your own device.</p>
         <h4>2. Optional cloud sync (Sydney)</h4>
         <p>If you choose to sign in to sync across your own devices or co-proprietors, your proprietor email address and synced pharmacy compliance records are transmitted over HTTPS and stored on infrastructure hosted in Sydney (ap-southeast-2) solely to provide device sync and email sign-in.</p>
         <h4>3. No patient health information</h4>
