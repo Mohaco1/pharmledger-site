@@ -1387,6 +1387,15 @@
   @media (hover: none), (pointer: coarse) {
     .hide-touch { display: none !important; }
   }
+  /* Mobile widths: no keyboard hint; compact one-line scope toggle in the phone preview */
+  @media (max-width: 767px) {
+    .kbd-hint .hide-touch { display: none !important; }
+    .scope-long { display: none; }
+  }
+  .p-seg button { white-space: nowrap; }
+  #a4-signoff-btn[hidden] { display: none !important; }
+  .install-note { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+  .install-note[hidden] { display: none; }
 
   @media (prefers-reduced-motion: reduce) {
     .sheet-enter { animation: none; }
@@ -1635,7 +1644,7 @@
             <a class="btn btn-primary btn-lg" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer">Open PharmLedger</a>
             <span class="cta-note">Free during the NSW pilot · No account needed</span>
           </div>
-          <a class="btn btn-secondary btn-lg" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer" title="Opens PharmLedger. Tap Try example on the first screen to explore Wattle Grove Pharmacy.">Try an example pharmacy</a>
+          <a class="btn btn-secondary btn-lg" href="https://app.pharmledger.com.au/?example=1" target="_blank" rel="noopener noreferrer" title="Opens PharmLedger straight inside Wattle Grove Pharmacy, a fictional example.">Try an example pharmacy</a>
         </div>
         <div class="rv trust-row" style="--rv-delay:240ms">
           <span class="trust-item">Works without Wi-Fi</span>
@@ -1712,7 +1721,7 @@
         <div class="promise-item">
           <div class="promise-num mono">Log the issue</div>
           <h3>Note it the moment you see it</h3>
-          <p>A torn fridge door seal or an S8 balance that looks off? Tap + Log, add a dated photo, and it becomes a follow-up with a re-check date. No staff accounts to set up.</p>
+          <p>A torn fridge door seal or an S8 balance that looks off? Tap + Log, add an optional dated photo, set a follow-up if needed, and pick an optional 14-day re-check. No staff accounts to set up.</p>
         </div>
         <div class="promise-item">
           <div class="promise-num mono">Record the fix</div>
@@ -1863,6 +1872,7 @@
             <svg class="step-path-svg" aria-hidden="true" focusable="false"><path id="step-path-line" pathLength="1" d="M12 12V12"/></svg>
             <ol class="install-steps" id="install-steps"></ol>
           </div>
+          <p class="install-note" id="ios-note"><strong>Add to Home Screen before setting up your pharmacy</strong>—iOS keeps Home Screen records separate from Safari tabs.</p>
           <div class="copy-row">
             <a class="btn btn-primary" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer">Open PharmLedger</a>
             <button type="button" class="btn btn-secondary" id="copy-link-btn">Copy app link</button>
@@ -2046,7 +2056,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <span class="mono" style="font-size:12.5px;color:var(--mute);">THU 3 DEC 2026</span>
             <div class="p-seg">
-              <button type="button" data-scope="all" class="${state.todayScope === 'all' ? 'active' : ''}">All pharmacies</button>
+              <button type="button" data-scope="all" aria-label="All pharmacies" class="${state.todayScope === 'all' ? 'active' : ''}">All<span class="scope-long"> pharmacies</span></button>
               <button type="button" data-scope="single" class="${state.todayScope === 'single' ? 'active' : ''}">Single</button>
             </div>
           </div>
@@ -2429,6 +2439,8 @@
       'Tap the <strong>⋮ menu</strong> in the top-right corner and tap <strong>Add to Home screen</strong> (or <strong>Install app</strong>).',
       'Confirm <strong>Install</strong>—PharmLedger launches full-screen and runs offline with zero login.'
     ];
+    const iosNote = document.getElementById('ios-note');
+    if (iosNote) iosNote.hidden = state.os !== 'ios';
     list.innerHTML = steps.map((s, i) => `<li><span class="step-num">${i + 1}</span><span>${s}</span></li>`).join('');
   }
 
