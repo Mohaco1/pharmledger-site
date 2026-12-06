@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PharmLedger — S8 stocktakes, SOPs and inspection records, on your phone</title>
+<title>PharmLedger — Every pharmacy check, follow-up &amp; inspection proof, ready to show</title>
 <meta name="theme-color" content="#FFFFFF" />
-<meta name="description" content="S8 stocktakes, SOPs and inspection records on your phone, for NSW pharmacy owners. Monthly script checks and a B&amp;W A4 inspection pack. Works without Wi-Fi. No patient details needed." />
+<meta name="description" content="Every pharmacy check, follow-up and inspection proof, ready to show. S8 stocktakes, monthly script checks, SOPs and a B&amp;W A4 inspection pack for NSW pharmacy owners. Works without Wi-Fi. No patient details needed." />
 <link rel="canonical" href="https://pharmledger.com.au/" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Crect x='4' y='3.5' width='16' height='21' rx='3' stroke='%2318181B' stroke-width='2.1'/%3E%3Cline x1='8.5' y1='3.5' x2='8.5' y2='24.5' stroke='%2318181B' stroke-width='1.6'/%3E%3Cpath d='M19.5 14V22M15.5 18H23.5' stroke='%230F766E' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -13,19 +13,19 @@
 <meta property="og:url" content="https://pharmledger.com.au/" />
 <meta property="og:site_name" content="PharmLedger" />
 <meta property="og:locale" content="en_AU" />
-<meta property="og:title" content="PharmLedger — S8 stocktakes, SOPs and inspection records, on your phone" />
-<meta property="og:description" content="S8 stocktakes, SOPs and inspection records on your phone, for NSW pharmacy owners. Monthly script checks and a B&amp;W A4 inspection pack. Works without Wi-Fi. No patient details needed." />
+<meta property="og:title" content="PharmLedger — Every pharmacy check, follow-up &amp; inspection proof, ready to show" />
+<meta property="og:description" content="Every pharmacy check, follow-up and inspection proof, ready to show. S8 stocktakes, monthly script checks, SOPs and a B&amp;W A4 inspection pack for NSW pharmacy owners. Works without Wi-Fi. No patient details needed." />
 <meta property="og:image" content="https://pharmledger.com.au/og-card.png" />
 <meta property="og:image:secure_url" content="https://pharmledger.com.au/og-card.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="PharmLedger: S8 stocktakes, SOPs and inspection records, on your phone. For NSW pharmacy owners." />
+<meta property="og:image:alt" content="PharmLedger: Every pharmacy check, follow-up &amp; inspection proof, ready to show. For NSW pharmacy owners." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="PharmLedger — S8 stocktakes, SOPs and inspection records, on your phone" />
-<meta name="twitter:description" content="S8 stocktakes, SOPs and inspection records on your phone, for NSW pharmacy owners. Monthly script checks and a B&amp;W A4 inspection pack. Works without Wi-Fi. No patient details needed." />
+<meta name="twitter:title" content="PharmLedger — Every pharmacy check, follow-up &amp; inspection proof, ready to show" />
+<meta name="twitter:description" content="Every pharmacy check, follow-up and inspection proof, ready to show. S8 stocktakes, monthly script checks, SOPs and a B&amp;W A4 inspection pack for NSW pharmacy owners. Works without Wi-Fi. No patient details needed." />
 <meta name="twitter:image" content="https://pharmledger.com.au/og-card.png" />
-<meta name="twitter:image:alt" content="PharmLedger: S8 stocktakes, SOPs and inspection records, on your phone." />
+<meta name="twitter:image:alt" content="PharmLedger: Every pharmacy check, follow-up &amp; inspection proof, ready to show." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
@@ -329,12 +329,17 @@
   .hero-actions {
     margin-top: 28px;
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .cta-row {
+    display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
   }
-  .hero-actions { align-items: flex-start; }
-  .cta-stack { display: flex; flex-direction: column; gap: 8px; }
-  .cta-note { font-size: 13px; line-height: 1.4; color: var(--mute); }
+  .cta-note { margin: 0; font-size: 13px; line-height: 1.4; color: var(--mute); }
   .trust-row {
     margin-top: 28px;
     padding-top: 18px;
@@ -1635,16 +1640,16 @@
     <div class="wrap hero-grid">
       <div>
         <div class="rv eyebrow" style="--rv-delay:0ms"><span class="eyebrow-dot"></span>For the owner's side of the counter</div>
-        <h1 class="rv" style="--rv-delay:60ms">S8 stocktakes, SOPs, and inspection records<em>—on your phone.</em></h1>
+        <h1 class="rv" style="--rv-delay:60ms">Every pharmacy check, follow-up<br>&amp; inspection proof, <em>ready to show.</em></h1>
         <p class="hero-lead rv" style="--rv-delay:120ms">
           See what's due at your pharmacy, record what you checked, and pull it up when someone asks.
         </p>
         <div class="rv hero-actions" style="--rv-delay:180ms">
-          <div class="cta-stack">
+          <div class="cta-row">
             <a class="btn btn-primary btn-lg" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer">Open PharmLedger</a>
-            <span class="cta-note">Free during the NSW pilot · No account needed</span>
+            <a class="btn btn-secondary btn-lg" href="https://app.pharmledger.com.au/?example=1" target="_blank" rel="noopener noreferrer" title="Opens PharmLedger straight inside Wattle Grove Pharmacy, a fictional example.">Try an example pharmacy</a>
           </div>
-          <a class="btn btn-secondary btn-lg" href="https://app.pharmledger.com.au/?example=1" target="_blank" rel="noopener noreferrer" title="Opens PharmLedger straight inside Wattle Grove Pharmacy, a fictional example.">Try an example pharmacy</a>
+          <p class="cta-note">Free during the NSW pilot · No account needed</p>
         </div>
         <div class="rv trust-row" style="--rv-delay:240ms">
           <span class="trust-item">Works without Wi-Fi</span>
