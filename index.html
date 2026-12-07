@@ -1750,7 +1750,7 @@
         <div class="shift-row">
           <div class="shift-old">Sunday locum texting for eTG/AMH logins &amp; fridge contacts</div>
           <div class="shift-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></div>
-          <div class="shift-new">1-page printable Locum Day-1 Sheet (NSW Reg 2025 s 13)</div>
+          <div class="shift-new">1-page printable Locum Day-1 Sheet (Health Practitioner Regulation (New South Wales) Regulation 2025, s 13)</div>
         </div>
         <div class="shift-row">
           <div class="shift-old">Calling three stores to check who missed an S8 stocktake</div>
@@ -1827,7 +1827,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Grounded in current NSW community pharmacy rules.</h2>
-        <p class="sec-sub">Built specifically around NSW Poisons and Therapeutic Goods requirements rather than generic overseas checklists.</p>
+        <p class="sec-sub">Built specifically around NSW Medicines, Poisons and Therapeutic Goods requirements rather than generic overseas checklists.</p>
       </div>
       <div class="nsw-grid">
         <div class="nsw-row">
@@ -1838,10 +1838,10 @@
           </div>
         </div>
         <div class="nsw-row">
-          <span class="nsw-badge mono">REG 2025 s 13</span>
+          <span class="nsw-badge mono">HPR (NSW) Reg 2025 s 13</span>
           <div>
             <h3>Written locum access guide</h3>
-            <p>Drafts a 1-page printable Locum Day-1 Sheet you can edit, covering eTG/AMH access steps, cold-chain PHU contacts, and active SOP versions.</p>
+            <p>Drafts a 1-page printable Locum Day-1 Sheet you can edit, covering eTG, AMH, AusDI/MIMS, NSW Schedules &amp; Legislation (Sch 4 s 2) access steps, cold-chain PHU contacts, and active SOP versions.</p>
           </div>
         </div>
         <div class="nsw-row">
@@ -2166,11 +2166,11 @@
       `;
     } else if (state.screen === 'ask') {
       const items = state.askMode === 'pharmacy' ? [
-        { q: 'Who can witness an S8 destruction?', a: 'Checks your active Staff list for an eligible registered pharmacist on duty (excluding the dispensing proprietor where required).' },
+        { q: 'Who can witness an S8 destruction?', a: 'Requires an independent pharmacist, medical practitioner or nurse practitioner not employed or engaged at this pharmacy (locums and contractors count as engaged), not family, and with no financial interest in it (Regulation 2026, s 148(2)(a)(i)) — none of your active staff list can witness here.' },
         { q: 'What is overdue right now?', a: '0 overdue actions · 1 upcoming 14-day re-check (Fridge door seal, 4 Dec).' }
       ] : [
-        { q: 'Electronic publications for locums', a: 'NSW Reg 2025 s 13 requires current eTG & AMH access plus a written access guide on premises for locums.' },
-        { q: 'S8 stocktake frequency (Nov 2026)', a: 'Schedule 8 stocktakes are required every 3 months under the 5 Nov 2026 NSW Poisons & Therapeutic Goods updates.' }
+        { q: 'Electronic publications for locums', a: 'Health Practitioner Regulation (New South Wales) Regulation 2025, s 13 requires current eTG, AMH, AusDI/MIMS, NSW Schedules & Legislation (Sch 4 s 2) access plus a written access guide on premises for locums.' },
+        { q: 'S8 stocktake frequency (Nov 2026)', a: 'Schedule 8 stocktakes are required at least every 3 months under the Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), s 111 (commenced 5 Nov 2026).' }
       ];
       body.innerHTML = `
         <div class="p-band micro-grid">
@@ -2217,7 +2217,7 @@
             <span aria-hidden="true" style="color:var(--ink-2);font-weight:600;">→</span>
           </button>
           <button type="button" class="p-row p-row-btn" data-inspect-open="locum">
-            <div><div class="p-row-title">Locum Day-1 Sheet</div><div class="p-row-sub">eTG &amp; AMH access guide (Reg 2025 s 13) · 1 page</div></div>
+            <div><div class="p-row-title">Locum Day-1 Sheet</div><div class="p-row-sub">eTG, AMH, AusDI/MIMS, NSW Schedules &amp; Legislation (Sch 4 s 2) access guide (HPR (NSW) Reg 2025 s 13) · 1 page</div></div>
             <span aria-hidden="true" style="color:var(--ink-2);font-weight:600;">→</span>
           </button>
           <button type="button" class="p-quiet-link" id="phone-handover-btn"><span>Copy handover</span><span>4 lines · no patient data</span></button>
@@ -2393,19 +2393,19 @@
               <span>PHARMLEDGER · LOCUM DAY-1 SHEET</span>
             </div>
             <div class="a4-title">Written Access Guide &amp; Shift Handover</div>
-            <div class="a4-meta mono">NSW Reg 2025 s 13 · Mandatory electronic publications guide</div>
+            <div class="a4-meta mono">Health Practitioner Regulation (New South Wales) Regulation 2025, s 13 · Mandatory electronic publications guide</div>
           </div>
           <div class="a4-seal mono">
             <strong>PRINT &amp; PIN</strong><br/>
             Updated 2 Dec 2026<br/>
-            No logins needed
+            No passwords on sheet
           </div>
         </div>
 
         <div class="a4-sec">
-          <div class="a4-sec-title mono">Electronic Publications Access (Reg 2025 s 13)</div>
+          <div class="a4-sec-title mono">Electronic Publications Access (HPR (NSW) Reg 2025 s 13)</div>
           <table class="a4-table">
-            <tr><td><strong>eTG Complete &amp; AMH</strong> · Bookmarked on Dispensary PC 1 &amp; PC 2. Contact proprietor if session prompts sign-in.</td><td class="mono">Mandatory</td></tr>
+            <tr><td><strong>eTG, AMH, AusDI/MIMS, NSW Schedules &amp; Legislation (Sch 4 s 2)</strong> · Bookmarked on Dispensary PC 1 &amp; PC 2; locum workstation licence active; on-premises login folder in dispensary if prompted.</td><td class="mono">Mandatory</td></tr>
           </table>
         </div>
 
@@ -2777,7 +2777,7 @@
   document.getElementById('a4-copy-btn').addEventListener('click', (e) => {
     const txt = state.a4Mode === 'evidence'
       ? 'PharmLedger Evidence Pack (2 Dec 2026) — ' + (state.signed ? 'Proprietor signed (Seal PL-0699D4819A).' : 'Draft, not yet signed by the proprietor.') + ' 3 spot-checks satisfactory, Cold Chain SOP v1.1 (3 of 4 briefed). No patient details.'
-      : 'PharmLedger Locum Day-1 Sheet (NSW Reg 2025 s 13) — eTG/AMH on Dispensary PC 1 & 2, PHU 1300 066 055, active services: S8, DAA, OTP, Vaccination. No PINs/passwords included.';
+      : 'PharmLedger Locum Day-1 Sheet (Health Practitioner Regulation (New South Wales) Regulation 2025, s 13) — eTG, AMH, AusDI/MIMS, NSW Schedules & Legislation (Sch 4 s 2) on Dispensary PC 1 & 2 (locum workstation licence active; on-premises login folder in dispensary if prompted), PHU 1300 066 055, active services: S8, DAA, OTP, Vaccination. No PINs/passwords included.';
     copyText(txt, 'WhatsApp summary copied. Check it before you send it.');
     morphButton(e.currentTarget, '✓ Copied');
   });
@@ -2828,7 +2828,7 @@
         <h4>1. Organisational helper only</h4>
         <p>PharmLedger is a record-keeping and workflow helper built for NSW community pharmacy proprietors. It does not provide legal, regulatory, or clinical advice, and it is not a dispensing system, statutory Schedule 8 drug register, clinical record, or QSPP accreditation substitute.</p>
         <h4>2. Proprietor responsibility</h4>
-        <p>Pharmacy legislation and Pharmacy Council of NSW expectations change over time. You remain solely responsible for verifying current statutory obligations (including the Poisons and Therapeutic Goods Act and Regulation and the Health Practitioner Regulation (New South Wales) Regulation 2025) and for reviewing and explicitly signing off every SOP, stocktake, spot-check, or action.</p>
+        <p>Pharmacy legislation and Pharmacy Council of NSW expectations change over time. You remain solely responsible for verifying current statutory obligations (including the Medicines, Poisons and Therapeutic Goods Act 2022 (NSW), the Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), and the Health Practitioner Regulation (New South Wales) Regulation 2025) and for reviewing and explicitly signing off every SOP, stocktake, spot-check, or action.</p>
         <h4>3. No patient details or credentials</h4>
         <p>Do not enter identifiable patient details, Medicare numbers, prescriptions, clinical notes, safe PINs, alarm codes, or account passwords anywhere in PharmLedger or its photo attachments.</p>
         <h4>4. Pilot availability &amp; Australian Consumer Law</h4>
