@@ -1674,6 +1674,25 @@
   /* Phones get Open + Copy under the steps; a computer gets the handoff beside the QR. */
   @media (max-width: 920px) { .handoff { display: none; } }
   @media (min-width: 921px) { .install-phone-row { display: none; } }
+  /* ---------- Hero phone: Apothecary Teal app bar (8 Dec 2026, matches the app's look 01) ---------- */
+  .phone-frame .p-statusbar,
+  .phone-frame .p-appbar { background: #0F766E; color: #FFFFFF; }
+  .phone-frame .p-appbar { border-bottom-color: #0F766E; }
+  .phone-frame .p-statusbar .tnum { color: #FFFFFF; }
+  .phone-frame .p-brand { color: #FFFFFF; }
+  .phone-frame .p-brand svg rect,
+  .phone-frame .p-brand svg line { stroke: #FFFFFF; }
+  .phone-frame .p-brand svg path { stroke: #2DD4BF; }
+  .phone-frame .p-live { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.28); }
+  .phone-frame .p-live .live-dot { background: #2DD4BF; }
+  .phone-frame .p-log-pill { background: #FFFFFF; color: #0B5D56; font-weight: 700; }
+  .phone-frame .p-log-btn:hover .p-log-pill { background: #F0FDFA; }
+  .phone-frame .p-icon-btn { color: #FFFFFF; }
+  .phone-frame .p-icon-btn span.p-icon-ring { background: transparent; border: 1px solid rgba(255, 255, 255, 0.28); }
+  .phone-frame .p-icon-btn:hover span.p-icon-ring,
+  .phone-frame .p-icon-btn.active span.p-icon-ring { background: rgba(255, 255, 255, 0.14); border-color: #FFFFFF; }
+  .phone-frame .p-log-btn:focus-visible, .phone-frame .p-icon-btn:focus-visible { outline: 2px solid #2DD4BF; outline-offset: -2px; }
+  .phone-frame .p-body { background: #FFFFFF; }
 </style>
 </head>
 <body>
