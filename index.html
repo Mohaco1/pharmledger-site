@@ -1693,6 +1693,355 @@
   .phone-frame .p-icon-btn.active span.p-icon-ring { background: rgba(255, 255, 255, 0.14); border-color: #FFFFFF; }
   .phone-frame .p-log-btn:focus-visible, .phone-frame .p-icon-btn:focus-visible { outline: 2px solid #2DD4BF; outline-offset: -2px; }
   .phone-frame .p-body { background: #FFFFFF; }
+
+  /* ---------- Hero angled A4 ledger + 30-second loop polish ---------- */
+  .hero { overflow-x: clip; }
+  .phone-stage { position: relative; }
+  .phone-deck {
+    position: relative;
+    width: 100%;
+    max-width: 364px;
+    display: flex;
+    justify-content: center;
+  }
+  .phone-deck::before {
+    content: '';
+    position: absolute;
+    inset: -26px -44px -20px -56px;
+    background-image:
+      linear-gradient(to right, rgba(24, 24, 27, 0.036) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(24, 24, 27, 0.036) 1px, transparent 1px);
+    background-size: 20px 20px;
+    -webkit-mask-image: radial-gradient(ellipse 68% 66% at 50% 52%, #000 42%, transparent 96%);
+    mask-image: radial-gradient(ellipse 68% 66% at 50% 52%, #000 42%, transparent 96%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .phone-deck .phone-frame {
+    position: relative;
+    z-index: 2;
+    box-shadow:
+      0 20px 44px -22px rgba(24, 24, 27, 0.22),
+      0 4px 12px rgba(24, 24, 27, 0.07);
+  }
+  .hero-ledger-sheet {
+    position: absolute;
+    left: -74px;
+    bottom: 22px;
+    width: 228px;
+    height: 276px;
+    z-index: 1;
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 24, 27, 0.16);
+    border-radius: 2px;
+    box-shadow:
+      0 14px 30px -16px rgba(24, 24, 27, 0.22),
+      0 2px 6px rgba(24, 24, 27, 0.07);
+    transform: rotate(-7.5deg);
+    transform-origin: bottom right;
+    padding: 13px 13px 14px;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-ledger-sheet::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(24, 24, 27, 0.05);
+    pointer-events: none;
+  }
+  .hls-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1.5px solid rgba(24, 24, 27, 0.68);
+    font-family: var(--mono);
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(24, 24, 27, 0.78);
+  }
+  .hls-sub {
+    font-size: 8px;
+    font-weight: 500;
+    color: rgba(24, 24, 27, 0.48);
+    letter-spacing: 0.05em;
+  }
+  .hls-meta {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0 5px;
+    border-bottom: 1px solid rgba(24, 24, 27, 0.12);
+    font-family: var(--mono);
+    font-size: 7.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(24, 24, 27, 0.45);
+  }
+  .hls-grid {
+    flex: 1;
+    position: relative;
+    background-image:
+      linear-gradient(
+        to right,
+        transparent 38px,
+        rgba(24, 24, 27, 0.08) 38px,
+        rgba(24, 24, 27, 0.08) 39px,
+        transparent 39px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 21px,
+        rgba(24, 24, 27, 0.08) 21px,
+        rgba(24, 24, 27, 0.08) 22px
+      );
+    padding-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hls-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 10px;
+  }
+  .hls-row::before {
+    content: '';
+    width: 24px;
+    height: 3.5px;
+    border-radius: 1px;
+    background: rgba(24, 24, 27, 0.22);
+    flex-shrink: 0;
+  }
+  .hls-row::after {
+    content: '';
+    width: var(--w, 62%);
+    height: 3.5px;
+    border-radius: 1px;
+    background: rgba(24, 24, 27, 0.12);
+  }
+  @media (max-width: 1080px) {
+    .hero-ledger-sheet { left: -34px; width: 200px; height: 252px; transform: rotate(-6deg); }
+  }
+  @media (max-width: 767.98px) {
+    .hero-ledger-sheet { display: none; }
+    .phone-deck::before { inset: -16px -12px -12px -12px; }
+  }
+
+  /* Upgraded 30-second loop preview stage */
+  .loop-stage {
+    position: relative;
+    overflow: hidden;
+    background-color: #F6F7F9;
+    background-image:
+      linear-gradient(to right, rgba(24, 24, 27, 0.032) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(24, 24, 27, 0.032) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 1px solid rgba(24, 24, 27, 0.10);
+    border-radius: 4px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    padding: clamp(24px, 4.2vw, 44px);
+    min-height: 372px;
+  }
+  .loop-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 392px;
+    padding: 0;
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 24, 27, 0.14);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow:
+      0 18px 36px -20px rgba(24, 24, 27, 0.22),
+      0 3px 10px rgba(24, 24, 27, 0.06);
+  }
+  .loop-card-stack {
+    position: relative;
+    width: 100%;
+    max-width: 392px;
+  }
+  .loop-card-stack[hidden] { display: none; }
+  .loop-card-stack.card-in { animation: loopIn 240ms var(--ease-out, ease-out) both; }
+  .lc-head {
+    background: #0F766E;
+    color: #FFFFFF;
+    padding: 13px 16px;
+    margin-bottom: 0;
+    border-bottom: 1px solid #0B5D56;
+  }
+  .lc-title { color: #FFFFFF; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .lc-tag {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    color: #FFFFFF;
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+  .lc-ro {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(24, 24, 27, 0.24);
+    border: 1px solid rgba(45, 212, 191, 0.55);
+    color: #FFFFFF;
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+  .lc-ro::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2DD4BF;
+    flex-shrink: 0;
+  }
+  .lc-body { padding: 16px 18px 18px; }
+  .lc-evidence {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 12px;
+    padding: 8px 10px;
+    background: #F6F7F9;
+    border: 1px solid rgba(24, 24, 27, 0.10);
+    border-radius: 3px;
+  }
+  .lc-thumb {
+    width: 56px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 2px;
+    border: 1px solid rgba(24, 24, 27, 0.16);
+    flex-shrink: 0;
+    display: block;
+    background: #E8EBEF;
+  }
+  .lc-ev-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+  .lc-ev-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .lc-ev-sub {
+    font-size: 11.5px;
+    color: var(--mute);
+    line-height: 1.3;
+  }
+  .lc-ev-badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: rgba(15, 118, 110, 0.08);
+    border: 1px solid rgba(15, 118, 110, 0.28);
+    padding: 3px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .lc-ev-badge.mute {
+    color: var(--mute);
+    background: #FFFFFF;
+    border-color: var(--hair-strong);
+  }
+  .lc-row { padding: 4px 0 12px; }
+  .lc-proof-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(24, 24, 27, 0.12);
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+  .lc-proof-stamp {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .loop-a4-peek {
+    position: absolute;
+    left: -34px;
+    bottom: -18px;
+    width: 196px;
+    height: 168px;
+    z-index: 1;
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 24, 27, 0.18);
+    border-radius: 2px;
+    box-shadow:
+      0 12px 24px -14px rgba(24, 24, 27, 0.22),
+      0 2px 6px rgba(24, 24, 27, 0.06);
+    transform: rotate(-5.5deg);
+    transform-origin: bottom right;
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+    user-select: none;
+  }
+  .loop-a4-peek .hls-head {
+    font-size: 8px;
+    padding-bottom: 5px;
+  }
+  .loop-a4-peek .hls-grid {
+    gap: 9px;
+    background-image:
+      linear-gradient(
+        to right,
+        transparent 30px,
+        rgba(24, 24, 27, 0.08) 30px,
+        rgba(24, 24, 27, 0.08) 31px,
+        transparent 31px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 17px,
+        rgba(24, 24, 27, 0.08) 17px,
+        rgba(24, 24, 27, 0.08) 18px
+      );
+  }
+  @media (max-width: 767.98px) {
+    .loop-stage { padding: 20px 14px 28px; min-height: 0; }
+    .loop-a4-peek {
+      left: 8px;
+      right: 8px;
+      width: auto;
+      bottom: -10px;
+      height: 82px;
+      transform: rotate(-1.4deg);
+      transform-origin: center bottom;
+    }
+    .loop-a4-peek .hls-head { opacity: 0; }
+    .lc-head { padding: 12px 13px; gap: 8px; }
+    .lc-title { font-size: 13.5px; }
+    .lc-ev-badge { font-size: 10px; padding: 2px 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loop-card-stack.card-in { animation: none; }
+  }
 </style>
 </head>
 <body>
@@ -1761,52 +2110,66 @@
 
       <!-- LIVE INTERACTIVE PHONE PREVIEW -->
       <div class="rv phone-stage" id="phone-stage" style="--rv-delay:140ms">
-        <div class="phone-frame" role="region" aria-label="Interactive PharmLedger phone preview">
-          <div class="phone-screen">
-            <div class="p-statusbar">
-              <span class="tnum">9:41</span>
-              <span class="p-pill pill-teal p-live"><i class="live-dot" aria-hidden="true"></i>Offline ready</span>
+        <div class="phone-deck">
+          <div class="hero-ledger-sheet" aria-hidden="true">
+            <div class="hls-head"><span>Inspection log</span><span class="hls-sub">A4</span></div>
+            <div class="hls-meta"><span>Date</span><span>Check / Proof</span></div>
+            <div class="hls-grid">
+              <div class="hls-row" style="--w:66%"></div>
+              <div class="hls-row" style="--w:54%"></div>
+              <div class="hls-row" style="--w:72%"></div>
+              <div class="hls-row" style="--w:48%"></div>
+              <div class="hls-row" style="--w:60%"></div>
+              <div class="hls-row" style="--w:52%"></div>
             </div>
-            <div class="p-appbar">
-              <div class="p-brand">
-                <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                  <rect x="4" y="3.5" width="16" height="21" rx="3" stroke="#18181B" stroke-width="2.2"/>
-                  <line x1="8.5" y1="3.5" x2="8.5" y2="24.5" stroke="#18181B" stroke-width="1.6"/>
-                  <path d="M19.5 14V22M15.5 18H23.5" stroke="#0F766E" stroke-width="2.8" stroke-linecap="round"/>
-                </svg>
-                <span>PharmLedger</span>
+          </div>
+          <div class="phone-frame" role="region" aria-label="Interactive PharmLedger phone preview">
+            <div class="phone-screen">
+              <div class="p-statusbar">
+                <span class="tnum">9:41</span>
+                <span class="p-pill pill-teal p-live"><i class="live-dot" aria-hidden="true"></i>Offline ready</span>
               </div>
-              <div class="p-appbar-actions">
-                <button type="button" class="p-icon-btn" id="phone-ask-btn" aria-label="Ask: My pharmacy or NSW rules" title="Ask">
-                  <span class="p-icon-ring"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.5"/><path d="M12.75 12.75l4 4"/></svg></span>
+              <div class="p-appbar">
+                <div class="p-brand">
+                  <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <rect x="4" y="3.5" width="16" height="21" rx="3" stroke="#18181B" stroke-width="2.2"/>
+                    <line x1="8.5" y1="3.5" x2="8.5" y2="24.5" stroke="#18181B" stroke-width="1.6"/>
+                    <path d="M19.5 14V22M15.5 18H23.5" stroke="#0F766E" stroke-width="2.8" stroke-linecap="round"/>
+                  </svg>
+                  <span>PharmLedger</span>
+                </div>
+                <div class="p-appbar-actions">
+                  <button type="button" class="p-icon-btn" id="phone-ask-btn" aria-label="Ask: My pharmacy or NSW rules" title="Ask">
+                    <span class="p-icon-ring"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.5"/><path d="M12.75 12.75l4 4"/></svg></span>
+                  </button>
+                  <button type="button" class="p-log-btn" id="phone-quick-log-btn"><span class="p-log-pill">+ Log</span></button>
+                </div>
+              </div>
+
+              <div class="p-body" id="phone-body"></div>
+
+              <div class="p-dock" role="tablist" aria-label="Phone preview tabs">
+                <button type="button" role="tab" data-screen="today" class="active" aria-selected="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.75" y="3.5" width="14.5" height="13.75" rx="2.25"/><path d="M2.75 8h14.5M6.75 1.75v3.5M13.25 1.75v3.5"/></svg>
+                  Today
                 </button>
-                <button type="button" class="p-log-btn" id="phone-quick-log-btn"><span class="p-log-pill">+ Log</span></button>
+                <button type="button" role="tab" data-screen="reviews" aria-selected="false">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="2.5"/><path d="M6.5 10.25l2.4 2.4 4.6-4.9"/></svg>
+                  Reviews
+                </button>
+                <button type="button" role="tab" data-screen="actions" aria-selected="false">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M6.75 10.25l2.25 2.25 4.4-4.6"/></svg>
+                  Actions
+                </button>
+                <button type="button" role="tab" data-screen="inspect" aria-selected="false">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.25H5.75a1.5 1.5 0 0 0-1.5 1.5v12.5a1.5 1.5 0 0 0 1.5 1.5h8.5a1.5 1.5 0 0 0 1.5-1.5V6.5z"/><path d="M11.5 2.25V6.5h4.25M7.25 10.5h5.5M7.25 13.5h5.5M7.25 7.5h1.5"/></svg>
+                  Inspect
+                </button>
+                <button type="button" role="tab" data-screen="more" aria-selected="false">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="10" r="1.05"/><circle cx="10" cy="10" r="1.05"/><circle cx="15.5" cy="10" r="1.05"/></svg>
+                  More
+                </button>
               </div>
-            </div>
-
-            <div class="p-body" id="phone-body"></div>
-
-            <div class="p-dock" role="tablist" aria-label="Phone preview tabs">
-              <button type="button" role="tab" data-screen="today" class="active" aria-selected="true">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.75" y="3.5" width="14.5" height="13.75" rx="2.25"/><path d="M2.75 8h14.5M6.75 1.75v3.5M13.25 1.75v3.5"/></svg>
-                Today
-              </button>
-              <button type="button" role="tab" data-screen="reviews" aria-selected="false">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="2.5"/><path d="M6.5 10.25l2.4 2.4 4.6-4.9"/></svg>
-                Reviews
-              </button>
-              <button type="button" role="tab" data-screen="actions" aria-selected="false">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M6.75 10.25l2.25 2.25 4.4-4.6"/></svg>
-                Actions
-              </button>
-              <button type="button" role="tab" data-screen="inspect" aria-selected="false">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.25H5.75a1.5 1.5 0 0 0-1.5 1.5v12.5a1.5 1.5 0 0 0 1.5 1.5h8.5a1.5 1.5 0 0 0 1.5-1.5V6.5z"/><path d="M11.5 2.25V6.5h4.25M7.25 10.5h5.5M7.25 13.5h5.5M7.25 7.5h1.5"/></svg>
-                Inspect
-              </button>
-              <button type="button" role="tab" data-screen="more" aria-selected="false">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="10" r="1.05"/><circle cx="10" cy="10" r="1.05"/><circle cx="15.5" cy="10" r="1.05"/></svg>
-                More
-              </button>
             </div>
           </div>
         </div>
@@ -1847,25 +2210,62 @@
         <div class="loop-stage micro-grid">
           <div class="loop-card" role="tabpanel" id="loop-panel-0" aria-labelledby="loop-tab-0">
             <div class="lc-head"><span class="lc-title">+ Log an issue</span><span class="lc-tag mono">Cold Chain</span></div>
-            <div class="lc-label mono">What did you see?</div>
-            <div class="lc-field">Vaccine fridge door seal worn at the lower corner.</div>
-            <div class="lc-wait"><span>Waiting on: Seal tech</span><span class="lc-stamp mono">Check back 11 Dec</span></div>
-            <div class="lc-btn">Save action</div>
+            <div class="lc-body">
+              <div class="lc-label mono">What did you see?</div>
+              <div class="lc-field">Vaccine fridge door seal worn at the lower corner.</div>
+              <div class="lc-evidence">
+                <img class="lc-thumb" src="assets/evidence-seal-worn.jpg" width="56" height="42" loading="lazy" decoding="async" alt="Close-up of a worn vaccine fridge rubber door seal" />
+                <div class="lc-ev-copy">
+                  <span class="lc-ev-title">Photo attached</span>
+                  <span class="lc-ev-sub">Lower door gasket · Taken on phone</span>
+                </div>
+                <span class="lc-ev-badge mute mono">On device</span>
+              </div>
+              <div class="lc-wait"><span>Waiting on: Seal tech</span><span class="lc-stamp mono">Check back 11 Dec</span></div>
+              <div class="lc-btn">Save action</div>
+            </div>
           </div>
           <div class="loop-card" role="tabpanel" id="loop-panel-1" aria-labelledby="loop-tab-1" hidden>
             <div class="lc-head"><span class="lc-title">Close this action</span><span class="lc-tag mono">Cold Chain</span></div>
-            <div class="lc-item">Vaccine fridge door seal worn</div>
-            <div class="lc-label mono">What did you see?</div>
-            <div class="lc-field">Replacement seal fitted; door closes firmly.</div>
-            <div class="lc-done mono">&#10003; Closed</div>
-          </div>
-          <div class="loop-card" role="tabpanel" id="loop-panel-2" aria-labelledby="loop-tab-2" hidden>
-            <div class="lc-head"><span class="lc-title">Counter view · Cold Chain (1)</span><span class="lc-ro mono">Read-only</span></div>
-            <div class="lc-row">
-              <div class="lc-row-top"><span>Vaccine fridge door seal</span><span class="lc-ok mono">&#10003; Closed</span></div>
-              <div class="lc-row-sub">Replacement seal fitted; door closes firmly.</div>
+            <div class="lc-body">
+              <div class="lc-item">Vaccine fridge door seal worn</div>
+              <div class="lc-label mono">What did you see?</div>
+              <div class="lc-field">Replacement seal fitted; door closes firmly.</div>
+              <div class="lc-evidence">
+                <img class="lc-thumb" src="assets/evidence-seal-fixed.jpg" width="56" height="42" loading="lazy" decoding="async" alt="Close-up of a newly replaced flush vaccine fridge door seal" />
+                <div class="lc-ev-copy">
+                  <span class="lc-ev-title">Sighted fix photo</span>
+                  <span class="lc-ev-sub">Flush seal confirmed · 10 Dec</span>
+                </div>
+                <span class="lc-ev-badge mono">Owner signed</span>
+              </div>
+              <div class="lc-done mono">&#10003; Closed</div>
             </div>
-            <div class="lc-foot mono">No patient details · Shown on your phone</div>
+          </div>
+          <div class="loop-card-stack" role="tabpanel" id="loop-panel-2" aria-labelledby="loop-tab-2" hidden>
+            <div class="loop-a4-peek" aria-hidden="true">
+              <div class="hls-head"><span>A4 log</span><span class="hls-sub">B&amp;W</span></div>
+              <div class="hls-grid">
+                <div class="hls-row" style="--w:70%"></div>
+                <div class="hls-row" style="--w:56%"></div>
+                <div class="hls-row" style="--w:64%"></div>
+                <div class="hls-row" style="--w:48%"></div>
+              </div>
+            </div>
+            <div class="loop-card">
+              <div class="lc-head"><span class="lc-title">Counter view · Cold Chain (1)</span><span class="lc-ro mono">Read-only</span></div>
+              <div class="lc-body">
+                <div class="lc-row">
+                  <div class="lc-row-top"><span>Vaccine fridge door seal</span><span class="lc-ok mono">&#10003; Closed</span></div>
+                  <div class="lc-row-sub">Replacement seal fitted; door closes firmly.</div>
+                  <div class="lc-proof-meta">
+                    <span>2 photos · Sighted 10 Dec</span>
+                    <span class="lc-proof-stamp mono">A4 pack ready</span>
+                  </div>
+                </div>
+                <div class="lc-foot mono">No patient details · Shown on your phone</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
