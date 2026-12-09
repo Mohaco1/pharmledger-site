@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#FFFFFF" />
 <meta name="description" content="Every pharmacy check, follow-up and inspection proof, ready to show. S8 stocktakes, monthly script checks, SOPs and a B&amp;W A4 inspection pack for NSW pharmacy owners. Works without Wi-Fi. No patient details needed." />
 <link rel="canonical" href="https://pharmledger.com.au/" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Crect x='4' y='3.5' width='16' height='21' rx='3' stroke='%2318181B' stroke-width='2.1'/%3E%3Cline x1='8.5' y1='3.5' x2='8.5' y2='24.5' stroke='%2318181B' stroke-width='1.6'/%3E%3Cpath d='M19.5 14V22M15.5 18H23.5' stroke='%230F766E' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Cpath d='M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5' stroke='%2318181B' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='8.5' y1='3.5' x2='8.5' y2='23.5' stroke='%2318181B' stroke-width='1.6'/%3E%3Cpath d='M19.5 16.5V23.5M16 20H23' stroke='%230F766E' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://pharmledger.com.au/" />
@@ -124,7 +124,7 @@
     color: var(--ink);
     font-weight: 600;
     font-size: 17px;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     white-space: nowrap;
   }
   .seg-track {
@@ -1680,9 +1680,9 @@
   .phone-frame .p-appbar { border-bottom-color: #0F766E; }
   .phone-frame .p-statusbar .tnum { color: #FFFFFF; }
   .phone-frame .p-brand { color: #FFFFFF; }
-  .phone-frame .p-brand svg rect,
-  .phone-frame .p-brand svg line { stroke: #FFFFFF; }
-  .phone-frame .p-brand svg path { stroke: #2DD4BF; }
+  .phone-frame .p-brand svg .pl-book,
+  .phone-frame .p-brand svg .pl-spine { stroke: #FFFFFF; }
+  .phone-frame .p-brand svg .pl-cross { stroke: #2DD4BF; }
   .phone-frame .p-live { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.28); }
   .phone-frame .p-live .live-dot { background: #2DD4BF; }
   .phone-frame .p-log-pill { background: #FFFFFF; color: #0B5D56; font-weight: 700; }
@@ -2050,9 +2050,9 @@
   <div class="wrap header-inner">
     <a href="#top" class="brand" aria-label="PharmLedger home">
       <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <rect x="4" y="3.5" width="16" height="21" rx="3" stroke="#18181B" stroke-width="2.1"/>
-        <line x1="8.5" y1="3.5" x2="8.5" y2="24.5" stroke="#18181B" stroke-width="1.6"/>
-        <path d="M19.5 14V22M15.5 18H23.5" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round"/>
+        <path class="pl-book" d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#18181B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <line class="pl-spine" x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#18181B" stroke-width="1.6"/>
+        <path class="pl-cross" d="M19.5 16.5V23.5M16 20H23" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
       </svg>
       <span>PharmLedger</span>
     </a>
@@ -2132,9 +2132,9 @@
               <div class="p-appbar">
                 <div class="p-brand">
                   <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                    <rect x="4" y="3.5" width="16" height="21" rx="3" stroke="#18181B" stroke-width="2.2"/>
-                    <line x1="8.5" y1="3.5" x2="8.5" y2="24.5" stroke="#18181B" stroke-width="1.6"/>
-                    <path d="M19.5 14V22M15.5 18H23.5" stroke="#0F766E" stroke-width="2.8" stroke-linecap="round"/>
+                    <path class="pl-book" d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#18181B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line class="pl-spine" x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#18181B" stroke-width="1.6"/>
+                    <path class="pl-cross" d="M19.5 16.5V23.5M16 20H23" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
                   </svg>
                   <span>PharmLedger</span>
                 </div>
@@ -2456,9 +2456,9 @@
           <div class="icon-preview micro-grid">
             <div class="sumi-app-icon" aria-label="PharmLedger home screen icon">
               <svg width="46" height="46" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                <rect x="4" y="3.5" width="16" height="21" rx="3" stroke="#FFFFFF" stroke-width="2.1"/>
-                <line x1="8.5" y1="3.5" x2="8.5" y2="24.5" stroke="#FFFFFF" stroke-width="1.6"/>
-                <path d="M19.5 14V22M15.5 18H23.5" stroke="#14B8A6" stroke-width="2.7" stroke-linecap="round"/>
+                <path class="pl-book" d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                <line class="pl-spine" x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#FFFFFF" stroke-width="1.6"/>
+                <path class="pl-cross" d="M19.5 16.5V23.5M16 20H23" stroke="#2DD4BF" stroke-width="2.2" stroke-linecap="round"/>
               </svg>
             </div>
             <div>
@@ -2489,9 +2489,9 @@
   <div class="wrap footer-inner">
     <div style="display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;">
       <svg width="18" height="18" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <rect x="4" y="3.5" width="16" height="21" rx="3" stroke="#18181B" stroke-width="2.2"/>
-        <line x1="8.5" y1="3.5" x2="8.5" y2="24.5" stroke="#18181B" stroke-width="1.6"/>
-        <path d="M19.5 14V22M15.5 18H23.5" stroke="#0F766E" stroke-width="2.8" stroke-linecap="round"/>
+        <path class="pl-book" d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#18181B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <line class="pl-spine" x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#18181B" stroke-width="1.6"/>
+        <path class="pl-cross" d="M19.5 16.5V23.5M16 20H23" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
       </svg>
       <span>PharmLedger</span>
     </div>
@@ -2901,9 +2901,9 @@
           <div>
             <div style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;">
               <svg width="16" height="16" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                <rect x="4" y="3.5" width="16" height="21" rx="3" stroke="#18181B" stroke-width="2.4"/>
-                <line x1="8.5" y1="3.5" x2="8.5" y2="24.5" stroke="#18181B" stroke-width="1.8"/>
-                <path d="M19.5 14V22M15.5 18H23.5" stroke="#18181B" stroke-width="2.8" stroke-linecap="round"/>
+                <path class="pl-book" d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#18181B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                <line class="pl-spine" x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#18181B" stroke-width="1.6"/>
+                <path class="pl-cross" d="M19.5 16.5V23.5M16 20H23" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
               </svg>
               <span>PHARMLEDGER · EVIDENCE PACK</span>
             </div>
@@ -2959,9 +2959,9 @@
           <div>
             <div style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;">
               <svg width="16" height="16" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                <rect x="4" y="3.5" width="16" height="21" rx="3" stroke="#18181B" stroke-width="2.4"/>
-                <line x1="8.5" y1="3.5" x2="8.5" y2="24.5" stroke="#18181B" stroke-width="1.8"/>
-                <path d="M19.5 14V22M15.5 18H23.5" stroke="#18181B" stroke-width="2.8" stroke-linecap="round"/>
+                <path class="pl-book" d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#18181B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                <line class="pl-spine" x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#18181B" stroke-width="1.6"/>
+                <path class="pl-cross" d="M19.5 16.5V23.5M16 20H23" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
               </svg>
               <span>PHARMLEDGER · LOCUM DAY-1 SHEET</span>
             </div>
