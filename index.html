@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#FFFFFF" />
 <meta name="description" content="Every pharmacy check, follow-up and inspection proof, ready to show. S8 stocktakes, monthly script checks, SOPs and a B&amp;W A4 inspection pack for NSW pharmacy owners. Works without Wi-Fi. No patient details needed." />
 <link rel="canonical" href="https://pharmledger.com.au/" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Cpath d='M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5' stroke='%2318181B' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='8.5' y1='3.5' x2='8.5' y2='23.5' stroke='%2318181B' stroke-width='1.6'/%3E%3Cpath d='M19.5 16.5V23.5M16 20H23' stroke='%230F766E' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Cpath d='M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5' stroke='%23002350' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='8.5' y1='3.5' x2='8.5' y2='23.5' stroke='%23002350' stroke-width='1.6'/%3E%3Cpath d='M19.5 16.5V23.5M16 20H23' stroke='%2305C3DE' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://pharmledger.com.au/" />
@@ -40,8 +40,8 @@
     --mute: #6B7280;
     --hair: rgba(24, 24, 27, 0.10);
     --hair-strong: rgba(24, 24, 27, 0.14);
-    --teal: #0F766E;
-    --teal-soft: rgba(15, 118, 110, 0.09);
+    --teal: #002350;
+    --teal-soft: rgba(0, 35, 80, 0.09);
     --vermilion: #C2410C;
     --vermilion-soft: rgba(194, 65, 12, 0.09);
     --forest: #15803D;
@@ -562,7 +562,7 @@
     color: var(--ink-2);
   }
   .p-rollup-table tr.clickable { cursor: pointer; }
-  .p-rollup-table tr.clickable:hover td { background: rgba(15, 118, 110, 0.05); }
+  .p-rollup-table tr.clickable:hover td { background: rgba(0, 35, 80, 0.05); }
   .p-rollup-table td:first-child { font-weight: 600; color: var(--ink); }
 
   .p-chip-row {
@@ -1288,7 +1288,7 @@
 
   /* ── Stationery layer (3 Dec 2026): the app's Crisp White Hobonichi language.
      System sans + mono, 2px corners, 1px hairlines, square mono stamps, one teal.
-     Teal #0F766E only as a margin rule, an active tab edge or a stamp accent. Later rules win. ── */
+     Teal #002350 only as a margin rule, an active tab edge or a stamp accent. Later rules win. ── */
   .mono, .tnum, .kbd, .step-num, .p-pill, .nsw-badge, .edition-tag, .p-rollup-table, .a4-table, .a4-seal, .a4-foot { font-variant-numeric: tabular-nums; }
   .mono, .kbd, .step-num { font-family: var(--mono); }
   h1, h2, .modal-body h3 { font-family: var(--sans); font-weight: 600; }
@@ -1486,8 +1486,8 @@
       transition: box-shadow 300ms ease, border-color 300ms ease;
     }
     .phone-frame:hover {
-      border-color: rgba(15, 118, 110, 0.32);
-      box-shadow: var(--lift), 0 0 0 4px rgba(15, 118, 110, 0.06), 0 22px 56px -24px rgba(15, 118, 110, 0.30);
+      border-color: rgba(0, 35, 80, 0.32);
+      box-shadow: var(--lift), 0 0 0 4px rgba(0, 35, 80, 0.06), 0 22px 56px -24px rgba(0, 35, 80, 0.30);
     }
   }
 
@@ -1548,7 +1548,7 @@
     overflow: visible; pointer-events: none; z-index: 0;
   }
   .step-path-svg path {
-    fill: none; stroke: #0F766E; stroke-width: 1.5px; stroke-linecap: round;
+    fill: none; stroke: #002350; stroke-width: 1.5px; stroke-linecap: round;
     stroke-dasharray: 1; stroke-dashoffset: 0;
   }
   .step-path.is-drawing .step-path-svg path { will-change: stroke-dashoffset; }
@@ -1571,7 +1571,7 @@
   }
   @media (max-width: 420px) { .reg-strip { gap: 5px; } .reg-chip { padding: 6px 6px; } }
   .reg-chip.on { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
-  .reg-badge.teal { color: var(--teal); border-color: rgba(15, 118, 110, 0.32); background: var(--teal-soft); }
+  .reg-badge.teal { color: var(--teal); border-color: rgba(0, 35, 80, 0.32); background: var(--teal-soft); }
   .reg-seg { display: inline-flex; gap: 2px; padding: 3px; background: #E8EBEF; border-radius: 2px; box-shadow: inset 0 1px 2px rgba(24, 24, 27, 0.08); }
   .reg-seg span { font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 2px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .reg-seg span.on { background: #FFFFFF; color: var(--ink); box-shadow: 0 0 0 1px var(--hair-strong); }
@@ -1581,11 +1581,11 @@
   .phone-frame .p-cv-chips .p-chip { flex: 0 0 auto; padding: 5px 8px; white-space: nowrap; }
   .p-ics {
     flex-shrink: 0; font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em;
-    color: var(--teal); background: var(--teal-soft); border: 1px solid rgba(15, 118, 110, 0.28); border-radius: 2px;
+    color: var(--teal); background: var(--teal-soft); border: 1px solid rgba(0, 35, 80, 0.28); border-radius: 2px;
     padding: 4px 8px; min-height: 28px; cursor: pointer; white-space: nowrap; position: relative;
   }
   .p-ics::after { content: ''; position: absolute; inset: -8px -4px; }
-  .p-ics:hover { background: rgba(15, 118, 110, 0.15); }
+  .p-ics:hover { background: rgba(0, 35, 80, 0.15); }
   .p-quiet-link {
     display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 44px;
     margin-top: 4px; padding: 0; border: none; background: none; font-family: inherit; cursor: pointer; text-align: left;
@@ -1657,12 +1657,12 @@
   .aud-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
   .aud-dark { background: #18181B; border-color: #18181B; color: #FFFFFF; }
   .aud-dark h3 { color: #FFFFFF; }
-  .aud-dark .aud-tag { color: #2DD4BF; }
+  .aud-dark .aud-tag { color: #05C3DE; }
   .aud-dark .aud-list li { color: rgba(255, 255, 255, 0.82); }
-  .aud-dark .aud-list li::before { background: #2DD4BF; }
+  .aud-dark .aud-list li::before { background: #05C3DE; }
   .aud-btn-white { background: #FFFFFF; color: #18181B; border-color: #FFFFFF; }
   .aud-btn-white:hover { background: #F6F7F9; }
-  .aud-btn-white:focus-visible, .aud-dark a:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 2px; }
+  .aud-btn-white:focus-visible, .aud-dark a:focus-visible { outline: 2px solid #05C3DE; outline-offset: 2px; }
   @media (max-width: 767px) { .aud-grid { grid-template-columns: 1fr; } }
   section.aud-sec + section#install { padding-top: 0; }
 
@@ -1676,22 +1676,22 @@
   @media (min-width: 921px) { .install-phone-row { display: none; } }
   /* ---------- Hero phone: Apothecary Teal app bar (8 Dec 2026, matches the app's look 01) ---------- */
   .phone-frame .p-statusbar,
-  .phone-frame .p-appbar { background: #0F766E; color: #FFFFFF; }
-  .phone-frame .p-appbar { border-bottom-color: #0F766E; }
+  .phone-frame .p-appbar { background: #002350; color: #FFFFFF; }
+  .phone-frame .p-appbar { border-bottom-color: #002350; }
   .phone-frame .p-statusbar .tnum { color: #FFFFFF; }
   .phone-frame .p-brand { color: #FFFFFF; }
   .phone-frame .p-brand svg .pl-book,
   .phone-frame .p-brand svg .pl-spine { stroke: #FFFFFF; }
-  .phone-frame .p-brand svg .pl-cross { stroke: #2DD4BF; }
+  .phone-frame .p-brand svg .pl-cross { stroke: #05C3DE; }
   .phone-frame .p-live { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.28); }
-  .phone-frame .p-live .live-dot { background: #2DD4BF; }
-  .phone-frame .p-log-pill { background: #FFFFFF; color: #0B5D56; font-weight: 700; }
-  .phone-frame .p-log-btn:hover .p-log-pill { background: #F0FDFA; }
+  .phone-frame .p-live .live-dot { background: #05C3DE; }
+  .phone-frame .p-log-pill { background: #FFFFFF; color: #002350; font-weight: 700; }
+  .phone-frame .p-log-btn:hover .p-log-pill { background: #E6F9FC; }
   .phone-frame .p-icon-btn { color: #FFFFFF; }
   .phone-frame .p-icon-btn span.p-icon-ring { background: transparent; border: 1px solid rgba(255, 255, 255, 0.28); }
   .phone-frame .p-icon-btn:hover span.p-icon-ring,
   .phone-frame .p-icon-btn.active span.p-icon-ring { background: rgba(255, 255, 255, 0.14); border-color: #FFFFFF; }
-  .phone-frame .p-log-btn:focus-visible, .phone-frame .p-icon-btn:focus-visible { outline: 2px solid #2DD4BF; outline-offset: -2px; }
+  .phone-frame .p-log-btn:focus-visible, .phone-frame .p-icon-btn:focus-visible { outline: 2px solid #05C3DE; outline-offset: -2px; }
   .phone-frame .p-body { background: #FFFFFF; }
 
   /* ---------- Hero angled A4 ledger + 30-second loop polish ---------- */
@@ -1872,11 +1872,11 @@
   .loop-card-stack[hidden] { display: none; }
   .loop-card-stack.card-in { animation: loopIn 240ms var(--ease-out, ease-out) both; }
   .lc-head {
-    background: #0F766E;
+    background: #002350;
     color: #FFFFFF;
     padding: 13px 16px;
     margin-bottom: 0;
-    border-bottom: 1px solid #0B5D56;
+    border-bottom: 1px solid #002350;
   }
   .lc-title { color: #FFFFFF; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
   .lc-tag {
@@ -1891,7 +1891,7 @@
     align-items: center;
     gap: 5px;
     background: rgba(24, 24, 27, 0.24);
-    border: 1px solid rgba(45, 212, 191, 0.55);
+    border: 1px solid rgba(5, 195, 222, 0.55);
     color: #FFFFFF;
     font-size: 11px;
     padding: 3px 8px;
@@ -1901,7 +1901,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #2DD4BF;
+    background: #05C3DE;
     flex-shrink: 0;
   }
   .lc-body { padding: 16px 18px 18px; }
@@ -1949,8 +1949,8 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--teal);
-    background: rgba(15, 118, 110, 0.08);
-    border: 1px solid rgba(15, 118, 110, 0.28);
+    background: rgba(0, 35, 80, 0.08);
+    border: 1px solid rgba(0, 35, 80, 0.28);
     padding: 3px 6px;
     border-radius: 2px;
     white-space: nowrap;
@@ -2042,6 +2042,104 @@
   @media (prefers-reduced-motion: reduce) {
     .loop-card-stack.card-in { animation: none; }
   }
+
+  /* ---------- Brand layer (10 Dec 2026): Deep Navy #002350 + Bright Cyan #05C3DE, matches the app ----------
+     Navy: dark surfaces, headings and the wordmark on white, secondary outlines, accent text.
+     Cyan: primary CTAs (navy text), accent rules and bars, the logo cross. Cyan is never text on white.
+     The A4 sheets stay black and white; status badges use green / orange / red. Later rules win. */
+  :root {
+    --navy: #002350;
+    --navy-deep: #001A3D;
+    --cyan: #05C3DE;
+    --cyan-hover: #2ACDE5;
+    --teal: #002350;
+    --teal-soft: rgba(0, 35, 80, 0.07);
+    --ok: #15803D; --ok-bg: #F0FDF4;
+    --warn: #C2410C; --warn-bg: #FFF7ED;
+    --bad: #B91C1C; --bad-bg: #FEF2F2;
+  }
+  .brand, h1, h2, .aud-card h3 { color: var(--navy); }
+  .brand { font-weight: 600; letter-spacing: -0.025em; }
+  h1 em {
+    color: var(--navy);
+    text-decoration: underline;
+    text-decoration-color: var(--cyan);
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.12em;
+    text-decoration-skip-ink: none;
+  }
+
+  /* Primary CTAs: cyan with navy text. Secondary: navy outline. */
+  .btn-primary, .btn.header-cta {
+    background: var(--cyan); border-color: var(--cyan); color: var(--navy);
+  }
+  .btn-primary:hover, .btn.header-cta:hover { background: var(--cyan-hover); border-color: var(--cyan-hover); }
+  .btn-secondary { color: var(--navy); border-color: rgba(0, 35, 80, 0.55); }
+  .btn-secondary:hover { background: rgba(0, 35, 80, 0.04); border-color: var(--navy); }
+  .handoff-copy.btn-morphed { background: var(--ok); border-color: var(--ok); color: #FFFFFF; }
+  .seg-track a:focus-visible, .nav-toggle:focus-visible, .nav-drawer a:focus-visible, .header-cta:focus-visible,
+  .loop-step:focus-visible { outline-color: var(--navy); }
+
+  /* Accent rules and bars in cyan */
+  .scroll-progress span, .loop-bar span { background: var(--cyan); }
+  .eyebrow { border-left-color: var(--cyan); }
+  .quote-inner, .quote-text { border-left-color: var(--cyan); }
+  .nav-drawer a.is-active { box-shadow: inset 2px 0 0 var(--cyan); }
+  .loop-step.is-on { border-color: var(--navy); border-left-color: var(--cyan); }
+  .aud-list li::before { background: var(--cyan); }
+  .step-path-svg path { stroke: var(--cyan); }
+  footer.site-footer { border-top: 2px solid var(--cyan); }
+
+  /* Navy hairline stamps (were teal) */
+  .reg-badge.teal, .p-ics, .lc-ev-badge { border-color: rgba(0, 35, 80, 0.28); }
+  .p-ics:hover { background: rgba(0, 35, 80, 0.12); }
+  .p-rollup-table tr.clickable:hover td { background: rgba(0, 35, 80, 0.04); }
+
+  /* Dark surfaces in navy */
+  .aud-dark { background: var(--navy); border-color: var(--navy); }
+  .aud-dark .aud-tag { color: var(--cyan); }
+  .aud-dark .aud-list li::before { background: var(--cyan); }
+  .aud-btn-white { color: var(--navy); }
+  .aud-btn-white:focus-visible, .aud-dark a:focus-visible { outline-color: var(--cyan); }
+  .sumi-app-icon { background: var(--navy); }
+
+  /* Hero phone chrome: navy status + app bar, white mark with a cyan cross */
+  .phone-frame .p-statusbar,
+  .phone-frame .p-appbar { background: var(--navy); }
+  .phone-frame .p-appbar { border-bottom-color: var(--navy); }
+  .phone-frame .p-brand svg .pl-cross { stroke: var(--cyan); }
+  .phone-frame .p-live .live-dot { background: var(--cyan); }
+  .phone-frame .p-log-pill { color: var(--navy); }
+  .phone-frame .p-log-btn:hover .p-log-pill { background: #E6F9FC; }
+  .phone-frame .p-log-btn:focus-visible, .phone-frame .p-icon-btn:focus-visible { outline-color: var(--cyan); }
+  .phone-frame .p-dock button.active { box-shadow: inset 0 2px 0 var(--cyan); color: var(--navy); }
+  .phone-frame .p-flush-tab.active { border-bottom-color: var(--cyan); }
+  .phone-frame .p-cta, .lc-btn, .lc-ro { background: var(--navy); border-color: var(--navy); }
+  @media (hover: hover) and (pointer: fine) {
+    .phone-frame:hover {
+      border-color: rgba(0, 35, 80, 0.32);
+      box-shadow: var(--lift), 0 0 0 4px rgba(5, 195, 222, 0.10), 0 22px 56px -24px rgba(0, 35, 80, 0.30);
+    }
+  }
+
+  /* 30-second loop cards: navy head, cyan read-only dot */
+  .lc-head { background: var(--navy); border-bottom-color: var(--navy-deep); }
+  .lc-ro { background: rgba(255, 255, 255, 0.10); border-color: rgba(5, 195, 222, 0.6); }
+  .lc-ro::before { background: var(--cyan); }
+
+  /* Status badges: green done, orange open / waiting, red overdue */
+  .phone-frame .pill-ok, .lc-ok { color: var(--ok); background: var(--ok-bg); border: 1px solid rgba(21, 128, 61, 0.32); }
+  .phone-frame .pill-open, .lc-stamp { color: var(--warn); background: var(--warn-bg); border: 1px solid rgba(194, 65, 12, 0.32); }
+  .phone-frame .pill-red { color: var(--bad); background: var(--bad-bg); border: 1px solid rgba(185, 28, 28, 0.32); }
+  .lc-ok { padding: 3px 6px; border-radius: 2px; }
+  .lc-done { color: var(--ok); background: var(--ok-bg); border-color: rgba(21, 128, 61, 0.32); }
+  .lc-ev-badge:not(.mute) { color: var(--ok); background: var(--ok-bg); border-color: rgba(21, 128, 61, 0.32); }
+  .lc-proof-stamp { color: var(--navy); }
+  .p-rollup-table .is-overdue { color: var(--bad) !important; }
+
+  /* The A4 sheets stay black and white */
+  .a4-seal.is-signed { border-color: #18181B; color: #18181B; }
+  .signoff-btn[aria-pressed="true"] { border-color: var(--navy); color: var(--navy); }
 </style>
 </head>
 <body>
@@ -2050,9 +2148,9 @@
   <div class="wrap header-inner">
     <a href="#top" class="brand" aria-label="PharmLedger home">
       <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <path class="pl-book" d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#18181B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-        <line class="pl-spine" x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#18181B" stroke-width="1.6"/>
-        <path class="pl-cross" d="M19.5 16.5V23.5M16 20H23" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="pl-book" d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#002350" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <line class="pl-spine" x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#002350" stroke-width="1.6"/>
+        <path class="pl-cross" d="M19.5 16.5V23.5M16 20H23" stroke="#05C3DE" stroke-width="2.2" stroke-linecap="round"/>
       </svg>
       <span>PharmLedger</span>
     </a>
@@ -2132,9 +2230,9 @@
               <div class="p-appbar">
                 <div class="p-brand">
                   <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                    <path class="pl-book" d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#18181B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-                    <line class="pl-spine" x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#18181B" stroke-width="1.6"/>
-                    <path class="pl-cross" d="M19.5 16.5V23.5M16 20H23" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
+                    <path class="pl-book" d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#002350" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line class="pl-spine" x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#002350" stroke-width="1.6"/>
+                    <path class="pl-cross" d="M19.5 16.5V23.5M16 20H23" stroke="#05C3DE" stroke-width="2.2" stroke-linecap="round"/>
                   </svg>
                   <span>PharmLedger</span>
                 </div>
@@ -2458,7 +2556,7 @@
               <svg width="46" height="46" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                 <path class="pl-book" d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
                 <line class="pl-spine" x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#FFFFFF" stroke-width="1.6"/>
-                <path class="pl-cross" d="M19.5 16.5V23.5M16 20H23" stroke="#2DD4BF" stroke-width="2.2" stroke-linecap="round"/>
+                <path class="pl-cross" d="M19.5 16.5V23.5M16 20H23" stroke="#05C3DE" stroke-width="2.2" stroke-linecap="round"/>
               </svg>
             </div>
             <div>
@@ -2487,11 +2585,11 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div style="display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;">
+    <div style="display:inline-flex;align-items:center;gap:8px;color:#002350;font-weight:600;letter-spacing:-0.025em;">
       <svg width="18" height="18" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <path class="pl-book" d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#18181B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-        <line class="pl-spine" x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#18181B" stroke-width="1.6"/>
-        <path class="pl-cross" d="M19.5 16.5V23.5M16 20H23" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="pl-book" d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#002350" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <line class="pl-spine" x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#002350" stroke-width="1.6"/>
+        <path class="pl-cross" d="M19.5 16.5V23.5M16 20H23" stroke="#05C3DE" stroke-width="2.2" stroke-linecap="round"/>
       </svg>
       <span>PharmLedger</span>
     </div>
@@ -2610,7 +2708,7 @@
             ${stores.map(s => `
               <tr class="clickable" data-jump-store="${s.name} Pharmacy">
                 <td>${s.name}</td>
-                <td class="tnum" style="font-weight:600;color:${s.overdue ? 'var(--vermilion)' : 'var(--ink)'};">${s.open}</td>
+                <td class="tnum${s.overdue ? ' is-overdue' : ''}" style="font-weight:600;color:${s.overdue ? 'var(--bad)' : 'var(--ink)'};">${s.open}</td>
                 <td class="tnum">${s.s8}</td>
                 <td class="tnum">${s.visit}</td>
               </tr>
@@ -3011,7 +3109,7 @@
     const steps = state.os === 'ios' ? [
       'Open <strong>app.pharmledger.com.au</strong> in Safari on your iPhone<span class="hide-touch"> (or scan the QR code)</span>.',
       'Tap the <strong>Share</strong> icon at the bottom of Safari and choose <strong>Add to Home Screen</strong>.',
-      'Tap <strong>Add</strong>—PharmLedger appears with the Sumi home icon and works offline immediately.'
+      'Tap <strong>Add</strong>—PharmLedger appears with the navy home icon and works offline immediately.'
     ] : [
       'Open <strong>app.pharmledger.com.au</strong> in Chrome on your Android phone<span class="hide-touch"> (or scan the QR code)</span>.',
       'Tap the <strong>⋮ menu</strong> in the top-right corner and tap <strong>Add to Home screen</strong> (or <strong>Install app</strong>).',
