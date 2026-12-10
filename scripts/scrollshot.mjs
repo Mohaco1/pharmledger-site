@@ -6,7 +6,7 @@
 // At every checkpoint it asserts: no horizontal overflow, no console.error or
 // pageerror, web fonts loaded (document.fonts.ready + DM Sans / IBM Plex Mono),
 // and saves a screenshot to qa-shots/ (git-ignored). On desktop it also checks
-// that the 2px teal scroll hairline grows from 0% to 100% and that the
+// that the 2px brass scroll hairline grows from 0% to 100% and that the
 // segmented-track header is intact and unclipped. The Install step path is
 // checked to draw itself, and to render in full under reduced motion.
 //
@@ -156,7 +156,7 @@ try {
     if (vp.name === 'desktop') {
       const a = bars[0], b = bars[100];
       check(a && b && b.scale > a.scale + 0.5 && b.scale > 0.98 && Math.round(b.height) === 2,
-        `desktop scroll hairline grows 2px teal: scaleX ${a && a.scale.toFixed(3)} @0% -> ${b && b.scale.toFixed(3)} @100% (height ${b && b.height}px)`);
+        `desktop scroll hairline grows 2px brass: scaleX ${a && a.scale.toFixed(3)} @0% -> ${b && b.scale.toFixed(3)} @100% (height ${b && b.height}px)`);
     }
     const p0 = paths[0], p100 = paths[100];
     check(p0 && p100 && p0.offset > 0.95 && p100.offset < 0.01 && p100.len > 40 && p100.width === '1.5px',
