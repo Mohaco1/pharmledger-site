@@ -7,7 +7,6 @@
     "qa": "node scripts/scrollshot.mjs"
   },
   "devDependencies": {
-    "playwright": "1.63.0",
-    "qrcode-generator": "1.4.4"
+    "playwright": "1.63.0"
   }
 }
