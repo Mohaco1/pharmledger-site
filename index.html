@@ -2116,6 +2116,26 @@
 
   /* The A4 sheets stay crisp black and white */
   .a4-seal.is-signed { border-color: #18181B; color: #18181B; }
+  /* ---------- Quiet-week walkthrough (10 Dec 2026): a static ordinary week beside the fridge-seal loop ---------- */
+  .quiet-week {
+    display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(20px, 4vw, 48px);
+    align-items: center; margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--hair-strong);
+  }
+  .qw-copy { min-width: 0; }
+  .qw-title { margin: 0 0 10px; font-size: clamp(19px, 2.2vw, 22px); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: var(--oxford-deep); }
+  .qw-lead { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); max-width: 46ch; }
+  .qw-card { justify-self: center; padding: 0; overflow: hidden; }
+  .qw-card .lc-body { padding: 16px 18px 14px; }
+  .qw-calm { margin: 0 0 6px; font-size: 16px; font-weight: 600; color: var(--oxford-deep); }
+  .qw-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+  .qw-row-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .qw-row-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .qw-row-sub { font-size: 14px; color: var(--ink-2); }
+  .qw-later { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--hair-strong); padding: 4px 7px; border-radius: 2px; white-space: nowrap; }
+  @media (max-width: 920px) {
+    .quiet-week { grid-template-columns: 1fr; }
+    .qw-card { justify-self: stretch; max-width: none; }
+  }
 </style>
 </head>
 <body>
@@ -2169,8 +2189,8 @@
         </p>
         <div class="rv hero-actions" style="--rv-delay:180ms">
           <div class="cta-row">
-            <a class="btn btn-primary btn-lg" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer">Open PharmLedger</a>
-            <a class="btn btn-secondary btn-lg" href="https://app.pharmledger.com.au/?example=1" target="_blank" rel="noopener noreferrer" title="Opens PharmLedger straight inside Wattle Grove Pharmacy, a fictional example.">Try an example pharmacy</a>
+            <a class="btn btn-primary btn-lg" href="https://app.pharmledger.com.au/?example=1" target="_blank" rel="noopener noreferrer" title="Opens PharmLedger straight inside Wattle Grove Pharmacy, a fictional example.">Try an example pharmacy</a>
+            <a class="btn btn-secondary btn-lg" href="https://app.pharmledger.com.au/" target="_blank" rel="noopener noreferrer">Open PharmLedger</a>
           </div>
           <p class="cta-note">Free during the NSW pilot · No account needed</p>
         </div>
@@ -2340,6 +2360,29 @@
                 <div class="lc-foot mono">No patient details · Shown on your phone</div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiet-week" aria-labelledby="quiet-week-title">
+        <div class="qw-copy">
+          <div class="shift-kicker mono">An ordinary week</div>
+          <h3 class="qw-title" id="quiet-week-title">Most weeks, it just tells you you're on top of it.</h3>
+          <p class="qw-lead">One pharmacy, nothing overdue. The fridge seal from the walkthrough is still with the technician, so it waits quietly with a check-back date instead of nagging you.</p>
+        </div>
+        <div class="loop-card qw-card">
+          <div class="lc-head"><span class="lc-title">Today · Next 14 days</span><span class="lc-tag mono">Single site</span></div>
+          <div class="lc-body">
+            <p class="qw-calm">Nothing due this fortnight.</p>
+            <div class="qw-row">
+              <div class="qw-row-copy"><span class="qw-row-title">Fridge door seal repair</span><span class="qw-row-sub">With the technician</span></div>
+              <span class="lc-stamp mono">Check back Tue</span>
+            </div>
+            <div class="qw-row">
+              <div class="qw-row-copy"><span class="qw-row-title">S8 stocktake</span><span class="qw-row-sub">Next due 14 Jan</span></div>
+              <span class="qw-later mono">Later</span>
+            </div>
+            <div class="lc-foot mono">That's the week. Back to the counter.</div>
           </div>
         </div>
       </div>
