@@ -7,12 +7,13 @@
 // pageerror, web fonts loaded (document.fonts.ready + DM Sans / IBM Plex Mono),
 // and saves a screenshot to qa-shots/ (git-ignored). On desktop it also checks
 // that the 2px brass scroll hairline grows from 0% to 100% and that the
-// segmented-track header is intact and unclipped. The Install step path is
-// checked to draw itself, and to render in full under reduced motion.
+// segmented-track header is intact and unclipped. At both viewports it then
+// taps through the interactive states: hero phone tabs, the 4-step fridge-seal
+// walkthrough, the A4 sign-off toggle, and the demo form (topic pre-fill from
+// the proprietor cards, inline errors, never overwriting typed words). It also
+// checks the private-demo page carries no public self-serve links or QR code.
 //
 // The page is served from the repo root by a tiny built-in static server.
-// If node_modules/qrcode-generator is present, the jsdelivr QR script is
-// served from it so the run works offline and behind strict proxies.
 // Exits 1 on any failure.
 
 import http from 'node:http';
@@ -53,9 +54,6 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const BASE = `http://127.0.0.1:${server.address().port}/`;
 
-let qrLocal = null;
-try { qrLocal = fs.readFileSync(require.resolve('qrcode-generator/qrcode.js'), 'utf8'); } catch {}
-
 // ---- helpers -------------------------------------------------------------
 const results = [];
 const pass = (msg) => { results.push(true); console.log('PASS ' + msg); };
@@ -69,10 +67,6 @@ async function openPage(browser, vp, opts = {}) {
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push('console.error: ' + m.text()); });
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
-  if (qrLocal) {
-    await page.route(/cdn\.jsdelivr\.net\/npm\/qrcode-generator/, (route) =>
-      route.fulfill({ status: 200, contentType: 'text/javascript', body: qrLocal }));
-  }
   await page.goto(BASE, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   return { context, page, errors };
@@ -84,13 +78,6 @@ const hairline = (page) => page.evaluate(() => {
   const t = getComputedStyle(el).transform;
   const m = t && t !== 'none' ? t.match(/matrix\(([^,]+)/) : null;
   return { scale: m ? parseFloat(m[1]) : (t === 'none' ? 1 : 0), height: el.getBoundingClientRect().height };
-});
-
-const stepPath = (page) => page.evaluate(() => {
-  const p = document.getElementById('step-path-line');
-  if (!p) return null;
-  const r = p.getBoundingClientRect();
-  return { offset: parseFloat(getComputedStyle(p).strokeDashoffset), len: r.height, stroke: getComputedStyle(p).stroke, width: getComputedStyle(p).strokeWidth };
 });
 
 const headerState = (page) => page.evaluate(() => {
@@ -114,13 +101,105 @@ const headerState = (page) => page.evaluate(() => {
   return out;
 });
 
+// ---- interactive states ----------------------------------------------------
+async function interactions(page, vp, errors) {
+  const tag = vp.name;
+  const vis = (sel) => page.evaluate((s) => { const el = document.querySelector(s); if (!el || el.hidden) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }, sel);
+
+  // Private-demo funnel: no public self-serve links, QR or install guide.
+  const pub = await page.evaluate(() => {
+    const txt = document.body.innerText;
+    const banned = ['Open app', 'Open PharmLedger', 'Try an example pharmacy', 'Try example', 'Set up multiple pharmacies', 'Add to your home screen', 'Scan on phone'];
+    return {
+      words: banned.filter((w) => txt.includes(w)),
+      appLinks: [...document.querySelectorAll('a[href*="app.pharmledger"]')].length,
+      qr: !!document.querySelector('#qr-box, #install, script[src*="qrcode"]'),
+      demoLinks: [...document.querySelectorAll('a[href="#demo"]')].map((a) => a.textContent.trim()),
+    };
+  });
+  check(!pub.words.length && !pub.appLinks && !pub.qr && pub.demoLinks.includes('Request demo') && pub.demoLinks.includes('Request a private demo'),
+    `${tag} private-demo only: 0 self-serve words ${JSON.stringify(pub.words)}, ${pub.appLinks} app links, QR/install ${pub.qr}; demo links: ${pub.demoLinks.join(' · ')}`);
+
+  // Hero phone tabs
+  const seen = [];
+  for (const scr of ['reviews', 'actions', 'inspect', 'more', 'today']) {
+    await page.click(`.p-dock button[data-screen="${scr}"]`);
+    await frames(page);
+    seen.push(await page.evaluate((s) => document.querySelector(`.p-dock button[data-screen="${s}"]`).getAttribute('aria-selected') === 'true' && document.getElementById('phone-body').innerText.trim().length > 20, scr));
+  }
+  check(seen.every(Boolean), `${tag} hero phone: 5 dock tabs switch screens ${JSON.stringify(seen)}`);
+
+  // See the walkthrough -> 4 steps
+  await page.click('.hero a[href="#walkthrough"]');
+  await page.waitForTimeout(900);
+  const wtTop = await page.evaluate(() => Math.round(document.getElementById('walkthrough').getBoundingClientRect().top));
+  const steps = [];
+  for (let i = 0; i < 4; i++) {
+    await page.click(`#loop-tab-${i}`);
+    await page.waitForTimeout(280);
+    steps.push(await page.evaluate((k) => {
+      const panels = [0, 1, 2, 3].map((n) => document.getElementById('loop-panel-' + n));
+      const p = panels[k];
+      const r = p.getBoundingClientRect();
+      const img = p.querySelector('img');
+      return panels.every((q, n) => q.hidden === (n !== k)) && r.width > 0 && (!img || (img.complete && img.naturalWidth > 0)) && p.scrollWidth <= p.clientWidth + 1 ? p.innerText.replace(/\s+/g, ' ').slice(0, 40) : false;
+    }, i));
+    await page.screenshot({ path: path.join(OUT, `${tag}-walkthrough-${i + 1}.png`) });
+  }
+  const quiet = await page.evaluate(() => document.getElementById('loop-panel-3').innerText.replace(/\s+/g, ' '));
+  check(Math.abs(wtTop) < 90 && steps.every(Boolean) && /Nothing due this fortnight\. Fridge repair is with the technician\./.test(quiet) && /Check back Tuesday\./.test(quiet),
+    `${tag} walkthrough: "See the walkthrough" lands (top ${wtTop}px), 4 steps each show one panel with loaded photos ${JSON.stringify(steps)}`);
+
+  // A4 sign-off toggle + Locum tab
+  await page.click('#paper [data-a4="evidence"]');
+  const sealOf = () => page.evaluate(() => { const s = document.getElementById('a4-seal'); return s ? s.className : ''; });
+  const s0 = await sealOf();
+  await page.click('#a4-signoff-btn'); await page.waitForTimeout(250);
+  const s1 = await sealOf();
+  await page.screenshot({ path: path.join(OUT, `${tag}-a4-signed.png`) });
+  await page.click('#a4-signoff-btn'); await page.waitForTimeout(250);
+  const s2 = await sealOf();
+  await page.click('#paper [data-a4="locum"]'); await page.waitForTimeout(150);
+  const locum = await page.evaluate(() => /Locum/i.test(document.getElementById('a4-preview').innerText));
+  await page.click('#paper [data-a4="evidence"]');
+  check(/is-draft/.test(s0) && /is-signed/.test(s1) && /is-draft/.test(s2) && locum,
+    `${tag} A4: sign-off toggles draft -> signed -> draft, Locum Day-1 Sheet tab renders`);
+
+  // Demo form: pre-fill, inline errors, typed words kept
+  await page.click('#proprietors [data-demo-topic="single"]');
+  await page.waitForTimeout(900);
+  const f1 = await page.evaluate(() => ({ topic: document.getElementById('demo-topic').value, top: Math.round(document.getElementById(innerWidth > 920 ? 'demo' : 'demo-form').getBoundingClientRect().top), focus: document.activeElement && document.activeElement.id }));
+  await page.click('#proprietors [data-demo-topic="multi"]');
+  await page.waitForTimeout(900);
+  const f2 = await page.evaluate(() => document.getElementById('demo-topic').value);
+  await page.fill('#demo-topic', 'Show me the S8 stocktake');
+  await page.click('#proprietors [data-demo-topic="single"]');
+  await page.waitForTimeout(900);
+  const f3 = await page.evaluate(() => document.getElementById('demo-topic').value);
+  await page.click('#demo-submit');
+  const e1 = await page.evaluate(() => ({ name: !document.getElementById('demo-name-err').hidden, email: !document.getElementById('demo-email-err').hidden, focus: document.activeElement.id }));
+  await page.screenshot({ path: path.join(OUT, `${tag}-form-errors.png`) });
+  await page.fill('#demo-name', 'Sam Example');
+  await page.fill('#demo-email', 'sam@example.com');
+  const e2 = await page.evaluate(() => ({ name: !document.getElementById('demo-name-err').hidden, email: !document.getElementById('demo-email-err').hidden }));
+  const vis1 = await vis('#demo-status');
+  check(/^Single-site demo/.test(f1.topic) && Math.abs(f1.top) < 90 && f1.focus === 'demo-name' && /^Multi-site demo/.test(f2) && f3 === 'Show me the S8 stocktake'
+    && e1.name && e1.email && e1.focus === 'demo-name' && !e2.name && !e2.email && !vis1,
+    `${tag} demo form: single/multi pre-fill (${f1.topic.slice(0, 16)}… / ${f2.slice(0, 15)}…), lands at ${f1.top}px focused, typed words kept, both inline errors then cleared`);
+  await page.screenshot({ path: path.join(OUT, `${tag}-form-filled.png`) });
+
+  const m = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth);
+  check(m <= 0 && errors.length === 0, `${tag} after all interactions: ${Math.max(0, m)}px horizontal overflow, ${errors.length} errors ${errors.splice(0).join(' | ')}`);
+}
+
+
 // ---- run -----------------------------------------------------------------
 fs.mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
 try {
   for (const vp of VIEWPORTS) {
     const { context, page, errors } = await openPage(browser, vp);
-    const bars = {}; const paths = {};
+    const bars = {};
     for (const pct of STOPS) {
       await page.evaluate((f) => {
         const max = document.documentElement.scrollHeight - innerHeight;
@@ -148,7 +227,6 @@ try {
         }
       }
       bars[pct] = await hairline(page);
-      paths[pct] = await stepPath(page);
       const shot = path.join(OUT, `${vp.name}-${String(pct).padStart(3, '0')}.png`);
       await page.screenshot({ path: shot });
       check(problems.length === 0, `${tag}  overflow ${Math.max(m.sw, m.bw)}<=${m.iw}  fonts ok  0 errors  -> qa-shots/${path.basename(shot)}${problems.length ? '  :: ' + problems.join('; ') : ''}`);
@@ -158,16 +236,16 @@ try {
       check(a && b && b.scale > a.scale + 0.5 && b.scale > 0.98 && Math.round(b.height) === 2,
         `desktop scroll hairline grows 2px brass: scaleX ${a && a.scale.toFixed(3)} @0% -> ${b && b.scale.toFixed(3)} @100% (height ${b && b.height}px)`);
     }
-    const p0 = paths[0], p100 = paths[100];
-    check(p0 && p100 && p0.offset > 0.95 && p100.offset < 0.01 && p100.len > 40 && p100.width === '1.5px',
-      `${vp.name} step path draws itself: dashoffset ${p0 && p0.offset} @0% -> ${p100 && p100.offset} @100%, ${p100 && Math.round(p100.len)}px long, ${p100 && p100.width} ${p100 && p100.stroke}`);
+    await interactions(page, vp, errors);
     await context.close();
   }
 
-  // Reduced motion: the full step path shows at once, with no drawing.
+  // Reduced motion: the demo links still land on the form and pre-fill it.
   const { context, page, errors } = await openPage(browser, VIEWPORTS[1], { reducedMotion: 'reduce' });
-  const rm = await stepPath(page);
-  check(rm && rm.offset === 0 && errors.length === 0, `reduced motion shows the full step path at 0% (dashoffset ${rm && rm.offset})`);
+  await page.click('#proprietors [data-demo-topic="multi"]');
+  await page.waitForTimeout(900);
+  const rm = await page.evaluate(() => ({ topic: document.getElementById('demo-topic').value, top: Math.round(document.getElementById('demo-form').getBoundingClientRect().top) }));
+  check(/^Multi-site demo/.test(rm.topic) && rm.top >= 0 && rm.top < 120 && errors.length === 0, `reduced motion: multi-site demo button jumps to the form (form top ${rm.top}px) and pre-fills "${rm.topic.slice(0, 24)}…"`);
   await context.close();
 } finally {
   await browser.close();
@@ -175,5 +253,5 @@ try {
 }
 
 const failed = results.filter((r) => !r).length;
-console.log(failed ? `=== SCROLLSHOT: ${failed} FAIL of ${results.length}` : `=== SCROLLSHOT: ALL PASS (${results.length} checks, 10 checkpoints)`);
+console.log(failed ? `=== SCROLLSHOT: ${failed} FAIL of ${results.length}` : `=== SCROLLSHOT: ALL PASS (${results.length} checks, 10 checkpoints + interactive states)`);
 process.exit(failed ? 1 : 0);
