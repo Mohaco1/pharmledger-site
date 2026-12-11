@@ -2193,6 +2193,79 @@
     border: 1px solid var(--hair-strong); border-left: 2px solid var(--oxford); border-radius: 2px; overflow-wrap: anywhere;
   }
   .copy-snippet[hidden] { display: none; }
+  /* ---------- Design-sprint layer (12 Dec 2026): hero Today peek, sequential walkthrough, founder forward ----------
+     The peek is the phone visitor's first look at the app (the full phone sits beside the copy from 921px). */
+  .hero-peek { display: none; }
+  @media (max-width: 920px) {
+    .hero { padding-top: 24px; }
+    .hero-lead { margin-top: 12px; font-size: 16px; line-height: 1.5; }
+    .hero-peek {
+      display: block; margin-top: 16px; max-width: 440px; overflow: hidden;
+      background: #FFFFFF; border: 1px solid var(--hair-strong); border-bottom: none; border-radius: 16px 16px 0 0;
+      box-shadow: var(--lift);
+      -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
+              mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
+    }
+    .hero-actions { margin-top: 18px; }
+  }
+  @media (max-width: 420px) {
+    h1 { font-size: 33px; }
+    .hero .cta-row { width: 100%; }
+    .hero .cta-row .btn { flex: 1 1 100%; }
+  }
+  .hp-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 14px; background: var(--oxford-deep); color: #FFFFFF; font-size: 13px; }
+  .hp-brand { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .hp-store { font-size: 12.5px; opacity: 0.9; white-space: nowrap; }
+  .hp-body { padding: 10px 14px 16px; }
+  .hp-line, .p-tline { margin: 0; font-weight: 600; color: var(--oxford-deep); line-height: 1.35; }
+  .hp-line { font-size: 16px; }
+  .p-tline { font-size: 14px; padding-top: 4px; }
+  .hp-grp { margin: 10px 0 0; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #57534E; }
+  .hp-row, .p-row-btn {
+    display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 44px; padding: 9px 0; margin: 0; background: none; border: 0; border-bottom: 1px solid var(--hair);
+    font: inherit; color: var(--ink); text-align: left; cursor: pointer;
+  }
+  .hp-row:focus-visible, .p-row-btn:focus-visible, .hp-close:focus-visible, .hp-undo:focus-visible, .p-look-btn:focus-visible { outline: 2px solid var(--oxford); outline-offset: 2px; }
+  .hp-row-copy { min-width: 0; overflow-wrap: anywhere; }
+  .hp-title { font-size: 15px; font-weight: 600; }
+  .hp-when { font-size: 15px; color: var(--ink-2); }
+  .p-row-btn .p-row-sub { display: inline; margin: 0; font-size: 13px; color: var(--ink-2); }
+  .hp-chev { flex-shrink: 0; font-size: 20px; line-height: 1; color: var(--mute); }
+  .hp-row[aria-expanded="true"] .hp-chev, .p-row-btn[aria-expanded="true"] .hp-chev { transform: rotate(90deg); }
+  .hp-detail { padding: 8px 0 10px; font-size: 14px; line-height: 1.45; color: var(--ink-2); border-bottom: 1px solid var(--hair); }
+  .phone-frame .hp-detail { font-size: 12.5px; }
+  .hp-close, .hp-undo, .p-look-btn { font: inherit; font-weight: 600; color: var(--oxford-deep); background: none; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .hp-close { display: inline-block; margin-top: 4px; padding: 6px 10px; text-decoration: none; border: 1px solid rgba(43, 76, 126, 0.4); border-radius: 2px; }
+  .hp-done { margin-top: 10px; font-size: 14px; color: var(--forest); }
+  .phone-frame .hp-done { font-size: 12.5px; }
+  .p-look { margin: 12px 0 0; font-size: 12.5px; color: var(--mute); }
+  /* Sequential walkthrough */
+  .wt-head { display: flex; flex-direction: column; gap: 6px; }
+  .wt-count { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--oxford-deep); }
+  .wt-when { margin: 0; font-size: 17px; line-height: 1.45; color: var(--ink); max-width: 36ch; }
+  .wt-dots { display: flex; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .wt-dots li { width: 28px; height: 3px; background: var(--track); }
+  .wt-dots li.is-on { background: var(--oxford); }
+  .wt-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 14px; }
+  .wt-nav .btn { min-height: 44px; }
+  .wt-nav .btn:disabled { opacity: 0.45; cursor: default; }
+  .loop-play.btn-link { background: none; border: 0; padding: 0; min-width: 0; min-height: 44px; color: var(--oxford-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  /* Founder statement, brought forward */
+  .founder-sec .founder-note { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; align-items: start; max-width: 780px; }
+  .fn-photo { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: rgba(43, 76, 126, 0.08); border: 1px solid rgba(43, 76, 126, 0.32); }
+  .fn-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fn-initials { font-size: 30px; font-weight: 600; letter-spacing: 0.02em; color: var(--oxford-deep); }
+  .fn-copy { min-width: 0; }
+  .founder-sec .fn-quote { margin-top: 6px; }
+  @media (max-width: 520px) {
+    .founder-sec .founder-note { grid-template-columns: 60px minmax(0, 1fr); gap: 14px; }
+    .fn-photo { width: 60px; height: 60px; }
+    .fn-initials { font-size: 21px; }
+  }
+  .demo-intro { min-width: 0; }
+  /* The Evidence Pack shows the walkthrough's own two photos, in black and white */
+  .a4-photo { width: 40px; height: 30px; object-fit: cover; flex-shrink: 0; filter: grayscale(1) contrast(1.05); border: 1px solid rgba(24, 24, 27, 0.4); }
 </style>
 </head>
 <body>
@@ -2241,13 +2314,24 @@
       <div>
         <div class="rv eyebrow" style="--rv-delay:0ms"><span class="eyebrow-dot"></span>For NSW community pharmacy owners</div>
         <h1 class="rv" style="--rv-delay:60ms">What still needs your attention <em>at the pharmacy?</em></h1>
-        <p class="hero-lead rv" style="--rv-delay:120ms">
-          See what's due at your pharmacy, follow up outstanding actions, and pull up a dated record of what you checked—with no patient details needed.
-        </p>
+        <p class="hero-lead rv" style="--rv-delay:120ms">See what's due, follow up open actions and keep a dated record, with no patient details.</p>
+        <!-- Compact, cropped Wattle Grove Today (12 Dec 2026, design sprint): what a phone visitor sees above the fold. Fictional. -->
+        <div class="rv hero-peek" id="hero-peek" style="--rv-delay:150ms" role="region" aria-label="PharmLedger Today, sample pharmacy">
+          <div class="hp-bar">
+            <span class="hp-brand">
+              <svg width="18" height="18" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#FFFFFF" stroke-width="1.6"/>
+                <path d="M19.5 16.5V23.5M16 20H23" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>Today</span>
+            <span class="hp-store">Wattle Grove · Sat 12 Dec</span>
+          </div>
+          <div class="hp-body" id="hero-peek-body"></div>
+        </div>
         <div class="rv hero-actions" style="--rv-delay:180ms">
           <div class="cta-row">
-            <a class="btn btn-primary btn-lg" href="#demo" data-demo-link>Request a private demo</a>
-            <a class="btn btn-secondary btn-lg" href="#walkthrough">See the walkthrough</a>
+            <a class="btn btn-primary btn-lg" href="#walkthrough" data-walk-link>See how it works</a>
+            <a class="btn btn-secondary btn-lg" href="#demo" data-demo-link>Request a private demo</a>
           </div>
           <p class="cta-note">10-minute walkthrough with Ali Mohanna, practising NSW community pharmacist.</p>
         </div>
@@ -2338,32 +2422,23 @@
       </div>
       <div class="loop" id="loop">
         <div class="loop-left">
-          <div class="loop-list" role="tablist" aria-label="Walkthrough steps">
-            <button type="button" role="tab" class="loop-step is-on" id="loop-tab-0" data-loop="0" aria-selected="true" aria-controls="loop-panel-0">
-              <span class="loop-num mono">01</span>
-              <span class="loop-copy"><span class="loop-title">Spot a worn seal</span><span class="loop-sub">3 Dec · Logged with a photo</span></span>
-            </button>
-            <button type="button" role="tab" class="loop-step" id="loop-tab-1" data-loop="1" aria-selected="false" aria-controls="loop-panel-1" tabindex="-1">
-              <span class="loop-num mono">02</span>
-              <span class="loop-copy"><span class="loop-title">Track it between visits</span><span class="loop-sub">7 Dec · New seal fitted by the technician</span></span>
-            </button>
-            <button type="button" role="tab" class="loop-step" id="loop-tab-2" data-loop="2" aria-selected="false" aria-controls="loop-panel-2" tabindex="-1">
-              <span class="loop-num mono">03</span>
-              <span class="loop-copy"><span class="loop-title">Sight the fix and close it</span><span class="loop-sub">8 Dec · Closed by your own tap</span></span>
-            </button>
-            <button type="button" role="tab" class="loop-step" id="loop-tab-3" data-loop="3" aria-selected="false" aria-controls="loop-panel-3" tabindex="-1">
-              <span class="loop-num mono">04</span>
-              <span class="loop-copy"><span class="loop-title">An ordinary quiet week</span><span class="loop-sub">What most weeks look like</span></span>
-            </button>
+          <div class="wt-head" aria-live="polite">
+            <p class="wt-count mono" id="wt-count">1 of 4 · Spot an issue</p>
+            <p class="wt-when" id="wt-when">3 Dec · You spot a worn seal and log it with a photo</p>
+          </div>
+          <ol class="wt-dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+          <div class="wt-nav">
+            <button type="button" class="btn btn-secondary wt-prev" id="wt-prev" disabled>Previous</button>
+            <button type="button" class="btn btn-primary wt-next" id="wt-next">Next <span aria-hidden="true">-&gt;</span></button>
           </div>
           <div class="loop-ctl">
-            <button type="button" class="btn btn-secondary loop-play" id="loop-play" aria-pressed="false">&#9654;&#xFE0E; Play walkthrough</button>
+            <button type="button" class="btn btn-link loop-play" id="loop-play" aria-pressed="false">&#9654;&#xFE0E; Play walkthrough</button>
             <div class="loop-bar" aria-hidden="true"><span id="loop-bar-fill"></span></div>
           </div>
         </div>
 
         <div class="loop-stage micro-grid">
-          <div class="loop-card" role="tabpanel" id="loop-panel-0" aria-labelledby="loop-tab-0">
+          <div class="loop-card" role="group" id="loop-panel-0" aria-label="Step 1 of 4, spot an issue">
             <div class="lc-head"><span class="lc-title">+ Log an issue</span><span class="lc-tag mono">Thu 3 Dec</span></div>
             <div class="lc-body">
               <div class="lc-label mono">What did you see?</div>
@@ -2376,16 +2451,16 @@
                 </div>
                 <span class="lc-ev-badge mute mono">On device</span>
               </div>
-              <div class="lc-wait"><span>Waiting on: Seal technician</span><span class="lc-stamp mono">Check back 8 Dec</span></div>
+              <div class="lc-wait"><span>Waiting on: Seal technician</span><span class="lc-stamp mono">Visit booked 7 Dec</span></div>
               <div class="lc-btn">Save action</div>
             </div>
           </div>
-          <div class="loop-card" role="tabpanel" id="loop-panel-1" aria-labelledby="loop-tab-1" hidden>
+          <div class="loop-card" role="group" id="loop-panel-1" aria-label="Step 2 of 4, technician fits a new seal" hidden>
             <div class="lc-head"><span class="lc-title">Actions · Open</span><span class="lc-tag mono">Mon 7 Dec</span></div>
             <div class="lc-body">
               <div class="qw-row">
-                <div class="qw-row-copy"><span class="qw-row-title">Vaccine fridge door seal worn</span><span class="qw-row-sub">New seal fitted 7 Dec · sight it to close</span></div>
-                <span class="lc-stamp mono">Check back 8 Dec</span>
+                <div class="qw-row-copy"><span class="qw-row-title">Vaccine fridge door seal worn</span><span class="qw-row-sub">Technician fitted a new seal 7 Dec · confirm the repair</span></div>
+                <span class="lc-stamp mono">Due 13 Dec</span>
               </div>
               <div class="qw-row">
                 <div class="qw-row-copy"><span class="qw-row-title">Fridge min/max log</span><span class="qw-row-sub">Recorded twice daily · last 7 Dec</span></div>
@@ -2394,8 +2469,8 @@
               <div class="lc-foot mono">Stays on your list until you close it.</div>
             </div>
           </div>
-          <div class="loop-card" role="tabpanel" id="loop-panel-2" aria-labelledby="loop-tab-2" hidden>
-            <div class="lc-head"><span class="lc-title">Close this action</span><span class="lc-tag mono">Tue 8 Dec</span></div>
+          <div class="loop-card" role="group" id="loop-panel-2" aria-label="Step 3 of 4, repair confirmed" hidden>
+            <div class="lc-head"><span class="lc-title">Close this action</span><span class="lc-tag mono">Sat 12 Dec</span></div>
             <div class="lc-body">
               <div class="lc-item">Vaccine fridge door seal worn</div>
               <div class="lc-label mono">What did you see?</div>
@@ -2404,24 +2479,24 @@
                 <img class="lc-thumb" src="assets/evidence-seal-fixed.jpg" width="56" height="42" loading="lazy" decoding="async" alt="Close-up of a newly replaced flush vaccine fridge door seal" />
                 <div class="lc-ev-copy">
                   <span class="lc-ev-title">Sighted fix photo</span>
-                  <span class="lc-ev-sub">Flush seal confirmed · 8 Dec</span>
+                  <span class="lc-ev-sub">Repair confirmed · 12 Dec</span>
                 </div>
                 <span class="lc-ev-badge mono">Sighted by you</span>
               </div>
-              <div class="lc-done mono">&#10003; Closed 8 Dec · In the Evidence Pack</div>
+              <div class="lc-done mono">&#10003; Closed 12 Dec · In the Evidence Pack</div>
             </div>
           </div>
-          <div class="loop-card qw-card" role="tabpanel" id="loop-panel-3" aria-labelledby="loop-tab-3" hidden>
-            <div class="lc-head"><span class="lc-title">Today · Next 14 days</span><span class="lc-tag mono">Single site</span></div>
+          <div class="loop-card qw-card" role="group" id="loop-panel-3" aria-label="Step 4 of 4, a quiet week after closure" hidden>
+            <div class="lc-head"><span class="lc-title">Today</span><span class="lc-tag mono">Mon 14 Dec</span></div>
             <div class="lc-body">
-              <p class="qw-calm">Nothing due this fortnight.</p>
+              <p class="qw-calm">Nothing overdue. Nothing else due until Fri 18 Dec.</p>
               <div class="qw-row">
-                <div class="qw-row-copy"><span class="qw-row-title">New fridge seal fitted 7 Dec.</span><span class="qw-row-sub">You sight it and close it on Tue 8 Dec.</span></div>
-                <span class="lc-stamp mono">Waiting</span>
+                <div class="qw-row-copy"><span class="qw-row-title">S8 stocktake</span><span class="qw-row-sub">Fri 18 Dec · every 3 months</span></div>
+                <span class="qw-later mono">Coming up</span>
               </div>
               <div class="qw-row">
-                <div class="qw-row-copy"><span class="qw-row-title">S8 stocktake</span><span class="qw-row-sub">Next due 14 Jan</span></div>
-                <span class="qw-later mono">Later</span>
+                <div class="qw-row-copy"><span class="qw-row-title">Vaccine fridge door seal</span><span class="qw-row-sub">Repair confirmed and closed 12 Dec</span></div>
+                <span class="lc-ok mono">&#10003; Closed</span>
               </div>
               <div class="lc-foot mono">That's the week. Back to the counter.</div>
             </div>
@@ -2473,6 +2548,26 @@
           </article>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER: signed statement brought forward (12 Dec 2026). Photo slot: put a real photo in .fn-photo as
+       <img src="assets/ali-mohanna.jpg" alt="Ali Mohanna" width="96" height="96" />; until then the initials show. -->
+  <section class="open-sec founder-sec" id="founder">
+    <div class="wrap">
+      <figure class="founder-note">
+        <div class="fn-photo" aria-hidden="true"><span class="fn-initials">AM</span></div>
+        <div class="fn-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>From the founder</div>
+          <blockquote class="fn-quote">
+            <p>I built PharmLedger around a question that comes up after a busy shift: we picked this up last time, but did anyone see it through?</p>
+          </blockquote>
+          <figcaption class="fn-sign">
+            <span class="fn-name">Ali Mohanna</span>
+            <span class="fn-role">Practising NSW community pharmacist · Founder, PharmLedger</span>
+          </figcaption>
+        </div>
+      </figure>
     </div>
   </section>
 
@@ -2592,18 +2687,11 @@
   <!-- PRIVATE DEMO: signed founder note + request form -->
   <section class="open-sec demo-sec" id="demo">
     <div class="wrap demo-grid">
-      <figure class="founder-note">
+      <div class="demo-intro">
         <div class="eyebrow"><span class="eyebrow-dot"></span>Private demo</div>
         <h2>See it on a pharmacy like yours.</h2>
-        <blockquote class="fn-quote">
-          <p>I built PharmLedger around a question that comes up after a busy shift: we picked this up last time, but did anyone see it through?</p>
-          <p>You're welcome to bring a pharmacy partner.</p>
-        </blockquote>
-        <figcaption class="fn-sign">
-          <span class="fn-name">Ali Mohanna</span>
-          <span class="fn-role">Practising NSW community pharmacist · Founder, PharmLedger</span>
-        </figcaption>
-      </figure>
+        <p class="sec-sub">A 10-minute walkthrough with Ali, on a sample NSW pharmacy. You're welcome to bring a pharmacy partner.</p>
+      </div>
 
       <form class="demo-form" id="demo-form" novalidate data-endpoint="">
         <div class="df-head">
@@ -2671,6 +2759,9 @@
     screen: 'today',
     todayScope: 'single',
     todayTab: 'now',
+    peekOpen: '',
+    peekClosed: false,
+    lookedOver: false,
     selectedStore: 'Wattle Grove Pharmacy',
     selectedChip: '',
     logText: '',
@@ -2732,6 +2823,46 @@
     document.body.removeChild(ta);
   }
 
+  // 12 Dec 2026 (design sprint): one record list drives the hero peek and the phone's Today, so each job appears once.
+  const TODAY_JOBS = [
+    { key: 'seal', group: 'Coming up', title: 'Confirm fridge seal replacement', when: 'Tomorrow, 13 Dec', detail: 'The technician fitted a new seal on 7 Dec. Sight it, then close the action.' },
+    { key: 's8', group: 'Coming up', title: 'S8 stocktake', when: 'Fri 18 Dec', detail: 'Every 3 months. Add it to your calendar from Reviews.' }
+  ];
+  function todayLineText(closed) {
+    return closed ? 'Nothing overdue. Nothing else due until Fri 18 Dec.' : 'Nothing overdue. One follow-up due tomorrow.';
+  }
+  function todayListHtml(closed, peek) {
+    const jobs = TODAY_JOBS.filter(j => !(closed && j.key === 'seal'));
+    const groups = [...new Set(jobs.map(j => j.group))];
+    return `
+      <p class="${peek ? 'hp-line' : 'p-tline'}" role="status">${todayLineText(closed)}</p>
+      ${groups.map(g => `
+        <div class="${peek ? 'hp-grp' : 'p-group-title'}">${g}</div>
+        ${jobs.filter(j => j.group === g).map(j => `
+          <button type="button" class="${peek ? 'hp-row' : 'p-row p-row-btn'}" data-peek-row="${j.key}" aria-expanded="${state.peekOpen === j.key}">
+            <span class="hp-row-copy"><span class="${peek ? 'hp-title' : 'p-row-title'}">${j.title}</span><span class="${peek ? 'hp-when' : 'p-row-sub'}"> · ${j.when}</span></span>
+            <span class="hp-chev" aria-hidden="true">›</span>
+          </button>
+          ${state.peekOpen === j.key ? `<div class="hp-detail">${j.detail}${j.key === 'seal' ? ' <button type="button" class="hp-close" data-peek-close>Sight &amp; close</button>' : ''}</div>` : ''}
+        `).join('')}
+      `).join('')}
+      ${closed ? `<div class="hp-done">✓ Fridge seal repair confirmed and closed · <button type="button" class="hp-undo" data-peek-undo>Undo</button></div>` : ''}
+    `;
+  }
+  function renderPeek() {
+    const el = document.getElementById('hero-peek-body');
+    if (el) el.innerHTML = todayListHtml(state.peekClosed, true);
+  }
+  function peekClick(e) {
+    const row = e.target.closest('[data-peek-row]');
+    if (row) { state.peekOpen = state.peekOpen === row.dataset.peekRow ? '' : row.dataset.peekRow; renderPeek(); renderPhone(); return true; }
+    if (e.target.closest('[data-peek-close]')) { state.peekClosed = true; state.peekOpen = ''; renderPeek(); renderPhone(); showToast('Demo only: closed with your tap. Nothing is saved.'); return true; }
+    if (e.target.closest('[data-peek-undo]')) { state.peekClosed = false; renderPeek(); renderPhone(); return true; }
+    const look = e.target.closest('[data-look]');
+    if (look) { state.lookedOver = look.dataset.look === 'do'; renderPhone(); return true; }
+    return false;
+  }
+
   function renderPhone() {
     const body = document.getElementById('phone-body');
     const dockKey = DOCK_FOR[state.screen];
@@ -2744,7 +2875,7 @@
 
     if (state.screen === 'today') {
       const stores = [
-        { name: 'Wattle Grove', open: '2', overdue: true, s8: '14 Jan', visit: '28 Nov' },
+        { name: 'Wattle Grove', open: '1', overdue: false, s8: '18 Dec', visit: '28 Nov' },
         { name: 'Harbour View', open: '0', overdue: false, s8: '2 Feb', visit: '19 Nov' },
         { name: 'Bayside', open: '1', overdue: false, s8: '20 Jan', visit: '12 Nov' }
       ];
@@ -2762,22 +2893,12 @@
             `).join('')}
           </tbody>
         </table>
-      ` : `<div style="margin-top:8px;font-size:13px;color:var(--ink-2);"><strong>${state.selectedStore}</strong></div><div style="margin-top:2px;font-size:13px;color:var(--ink-2);">Fridge door seal worn · Check back 8 Dec<br>S8 stocktake · Next due 14 Jan</div>`;
-
-      const rows = state.todayTab === 'now' ? [
-        { title: 'Fridge door seal worn', sub: 'Logged 3 Dec · check back 8 Dec', pill: 'Open', cls: 'pill-open' },
-        { title: 'Monthly script & OTP spot-check', sub: 'December review · 2 checks', pill: 'Due', cls: 'pill-teal' },
-        { title: 'Cold Chain SOP v1.1', sub: 'Team briefed: 3 of 4', pill: 'Active', cls: 'pill-teal' }
-      ] : [
-        { title: 'Sublocade® final order cutoff', sub: 'NSW Health · 11 Dec', pill: 'NSW', cls: 'pill-teal' },
-        { title: 'Quarterly S8 stocktake', sub: '3-month cycle · Due 14 Jan 2027', pill: 'Statutory', cls: 'pill-mute' },
-        { title: 'Quarterly proprietor site visit', sub: 'Next window · Feb 2027', pill: 'Planned', cls: 'pill-mute' }
-      ];
+      ` : `<div style="margin-top:8px;font-size:13px;color:var(--ink-2);"><strong>${state.selectedStore}</strong></div>`;
 
       body.innerHTML = `
         <div class="p-band micro-grid">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span class="mono" style="font-size:12.5px;color:var(--mute);">THU 3 DEC 2026</span>
+            <span class="mono" style="font-size:12.5px;color:var(--mute);">SAT 12 DEC 2026</span>
             <div class="p-seg">
               <button type="button" data-scope="all" aria-label="All pharmacies" class="${state.todayScope === 'all' ? 'active' : ''}">All<span class="scope-long"> pharmacies</span></button>
               <button type="button" data-scope="single" class="${state.todayScope === 'single' ? 'active' : ''}">Single</button>
@@ -2785,20 +2906,9 @@
           </div>
           ${rollupHtml}
         </div>
-        <div class="p-flush-tabs">
-          <button type="button" class="p-flush-tab ${state.todayTab === 'now' ? 'active' : ''}" data-today-tab="now">Now (3)</button>
-          <button type="button" class="p-flush-tab ${state.todayTab === 'upcoming' ? 'active' : ''}" data-today-tab="upcoming">Upcoming (3)</button>
-        </div>
-        <div class="p-list">
-          ${rows.map(r => `
-            <div class="p-row">
-              <div>
-                <div class="p-row-title">${r.title}</div>
-                <div class="p-row-sub">${r.sub}</div>
-              </div>
-              <span class="p-pill ${r.cls}">${r.pill}</span>
-            </div>
-          `).join('')}
+        <div class="p-list p-today">
+        ${todayListHtml(state.peekClosed)}
+        <p class="p-look">${state.lookedOver ? 'That’s the week. Looked over Sat 12 Dec · <button type="button" class="p-look-btn" data-look="undo">Undo</button>' : 'This week · 7–13 Dec · <button type="button" class="p-look-btn" data-look="do">I’ve looked over this week</button>'}</p>
         </div>
       `;
     } else if (state.screen === 'reviews') {
@@ -2822,23 +2932,23 @@
           `).join('')}
           <div class="p-group-title">Upcoming</div>
           <div class="p-row">
-            <div><div class="p-row-title">Quarterly S8 stocktake</div><div class="p-row-sub">Due 14 Jan 2027 · every 3 months</div></div>
+            <div><div class="p-row-title">Quarterly S8 stocktake</div><div class="p-row-sub">Due Fri 18 Dec 2026 · every 3 months</div></div>
             <button type="button" class="p-ics" id="phone-ics-btn" aria-label="Add Quarterly S8 stocktake to calendar (.ics)">+ Calendar .ics</button>
           </div>
           <button type="button" class="p-cta-sec" id="phone-agenda-btn">${state.agendaOpen ? 'Hide meeting agenda draft' : 'Build meeting agenda (last 30 days)'}</button>
           ${state.agendaOpen ? `
             <div style="margin-top:10px;padding:10px 12px;border:1px solid var(--hair-strong);border-radius:2px;background:var(--band);font-size:12.5px;line-height:1.48;color:var(--ink-2);">
               <div style="margin-bottom:8px;"><span class="p-pill pill-teal">Draft · review before sharing</span></div>
-              • 2 open actions (fridge door seal, check back 8 Dec)<br/>
+              • 1 open action (fridge door seal, confirm the repair by 13 Dec)<br/>
               • 3 actions closed in last 30 days<br/>
               • Cold Chain SOP bumped to v1.1 (3 of 4 briefed)<br/>
-              • Sublocade® final orders due 11 Dec
+              • Sublocade® final order cutoff was 11 Dec
             </div>
           ` : ''}
         </div>
       `;
     } else if (state.screen === 'actions') {
-      const open = [{ title: 'Fridge door seal worn', sub: 'Logged 3 Dec · check back 8 Dec', pill: 'Open', cls: 'pill-open' }];
+      const open = [{ title: 'Fridge door seal worn', sub: 'Logged 3 Dec · new seal 7 Dec · confirm by 13 Dec', pill: 'Open', cls: 'pill-open' }];
       if (state.loggedAction) open.unshift({ title: escapeHtml(state.loggedAction), sub: 'Logged just now · demo only', pill: 'Open', cls: 'pill-open' });
       const closed = [
         { title: 'Expired stock removed from shelf', sub: 'Closed 20 Nov · re-check 4 Dec', pill: 'Closed', cls: 'pill-ok' },
@@ -2885,7 +2995,7 @@
     } else if (state.screen === 'ask') {
       const items = state.askMode === 'pharmacy' ? [
         { q: 'Who can witness an S8 destruction?', a: 'Requires an independent pharmacist, medical practitioner or nurse practitioner not employed or engaged at this pharmacy (locums and contractors count as engaged), not family, and with no financial interest in it (Regulation 2026, s 148(2)(a)(i)) — none of your active staff list can witness here.' },
-        { q: 'What is overdue right now?', a: '0 overdue actions · 1 open action waiting on the seal technician (fridge door seal, check back 8 Dec).' }
+        { q: 'What is overdue right now?', a: '0 overdue actions · 1 open action: the technician fitted a new fridge door seal on 7 Dec, so confirm the repair by tomorrow, 13 Dec.' }
       ] : [
         { q: 'Electronic publications for locums', a: 'Health Practitioner Regulation (New South Wales) Regulation 2025, s 13 requires current eTG, AMH, AusDI/MIMS, NSW Schedules & Legislation (Sch 4 s 2) access plus a written access guide on premises for locums.' },
         { q: 'S8 stocktake frequency (Nov 2026)', a: 'Schedule 8 stocktakes are required at least every 3 months under the Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), s 111 (commenced 5 Nov 2026).' }
@@ -2913,9 +3023,9 @@
     } else if (state.screen === 'inspect') {
       const cvSub = {
         'All': 'Site visit, spot-checks, S8 &amp; SOPs · read-only',
-        'S8': 'Last S8 stocktake 14 Oct · next due 14 Jan 2027',
+        'S8': 'Last S8 stocktake 18 Sep · next due Fri 18 Dec 2026',
         'Scripts': 'Dec script &amp; OTP spot-check · 2 checks',
-        'Cold Chain': 'Fridge log 2–8 °C · door seal check back 8 Dec',
+        'Cold Chain': 'Fridge log 2–8 °C · new door seal 7 Dec · confirm by 13 Dec',
         'SOPs': 'Cold Chain v1.1 · S8 Stocktake v1.0'
       };
       body.innerHTML = `
@@ -3003,7 +3113,7 @@
 
   function sealHtml() {
     return state.signed
-      ? '<strong>✓ PROPRIETOR SIGNED</strong><br/>8 Dec 2026 · your tap<br/>Seal PL-0699D4819A'
+      ? '<strong>✓ PROPRIETOR SIGNED</strong><br/>12 Dec 2026 · your tap<br/>Seal PL-0699D4819A'
       : '<strong>DRAFT · UNSIGNED</strong><br/>Awaiting proprietor<br/>sign-off';
   }
 
@@ -3053,7 +3163,7 @@
               <span>PHARMLEDGER · EVIDENCE PACK</span>
             </div>
             <div class="a4-title">Sample NSW Community Pharmacy</div>
-            <div class="a4-meta mono">Generated 8 Dec 2026 · Australian dates · 0 patient identifiers</div>
+            <div class="a4-meta mono">Generated 12 Dec 2026 · Australian dates · 0 patient identifiers</div>
           </div>
           <div class="a4-seal mono ${state.signed ? 'is-signed' : 'is-draft'}" id="a4-seal">${sealHtml()}</div>
         </div>
@@ -3070,7 +3180,7 @@
         <div class="a4-sec">
           <div class="a4-sec-title mono">Actions Closed</div>
           <table class="a4-table">
-            <tr><td><strong>Vaccine fridge door seal worn</strong> · logged 3 Dec 2026 · new seal fitted 7 Dec 2026</td><td class="mono">Sighted &amp; closed 8 Dec 2026</td></tr>
+            <tr><td><strong>Vaccine fridge door seal worn</strong> · spotted 3 Dec 2026 · technician fitted a new seal 7 Dec 2026</td><td class="mono">Repair confirmed &amp; closed 12 Dec 2026</td></tr>
           </table>
         </div>
 
@@ -3086,10 +3196,12 @@
           <div class="a4-sec-title mono">Premises Proof Photos (hidden photo data stripped)</div>
           <div class="a4-thumbs">
             <div class="a4-thumb">
-              <div class="a4-thumb-box" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="8" y1="6" x2="8" y2="7"/><line x1="8" y1="14" x2="8" y2="17"/></svg>
-              </div>
-              <div><strong>Fridge seal fixed (sighted)</strong><br/><span class="mono">8 Dec 2026</span></div>
+              <img class="a4-photo" src="assets/evidence-seal-worn.jpg" width="40" height="30" alt="Worn vaccine fridge door seal" />
+              <div><strong>Fridge seal worn (spotted)</strong><br/><span class="mono">3 Dec 2026</span></div>
+            </div>
+            <div class="a4-thumb">
+              <img class="a4-photo" src="assets/evidence-seal-fixed.jpg" width="40" height="30" alt="Replaced vaccine fridge door seal" />
+              <div><strong>Fridge seal fixed (sighted)</strong><br/><span class="mono">12 Dec 2026</span></div>
             </div>
             <div class="a4-thumb">
               <div class="a4-thumb-box" aria-hidden="true">
@@ -3122,7 +3234,7 @@
           </div>
           <div class="a4-seal mono">
             <strong>PRINT &amp; PIN</strong><br/>
-            Updated 2 Dec 2026<br/>
+            Updated 12 Dec 2026<br/>
             No passwords on sheet
           </div>
         </div>
@@ -3139,6 +3251,7 @@
           <table class="a4-table">
             <tr><td><strong>Proprietor on call</strong> · Confirm key &amp; S8 safe handover before shift</td><td class="mono">04XX XXX XXX</td></tr>
             <tr><td><strong>Local Public Health Unit</strong> · Cold-chain breach advice</td><td class="mono">1300 066 055</td></tr>
+            <tr><td><strong>Vaccine fridge</strong> · Door seal replaced by the technician 7 Dec 2026, repair confirmed 12 Dec 2026 · record min/max twice daily</td><td class="mono">Repaired</td></tr>
           </table>
         </div>
 
@@ -3169,6 +3282,7 @@
 
   // Phone event delegation
   document.getElementById('phone-body').addEventListener('click', (e) => {
+    if (peekClick(e)) return;
     const scopeBtn = e.target.closest('[data-scope]');
     if (scopeBtn) { state.todayScope = scopeBtn.dataset.scope; renderPhone(); return; }
 
@@ -3262,16 +3376,16 @@
 
     if (e.target.closest('#phone-handover-btn')) {
       copyText([
-        'PharmLedger handover · Wattle Grove · Thu 3 Dec',
-        'Open actions: 2 (fridge door seal, check back 8 Dec)',
-        'Next S8 stocktake: 14 Jan 2027',
+        'PharmLedger handover · Wattle Grove · Sat 12 Dec',
+        'Open actions: 1 (fridge door seal, confirm the repair by 13 Dec)',
+        'Next S8 stocktake: Fri 18 Dec 2026',
         'Cold Chain SOP v1.1: 3 of 4 briefed'
       ].join('\n'), 'Handover copied for WhatsApp / SMS. No patient data.');
       return;
     }
 
     if (e.target.closest('#phone-ics-btn')) {
-      showToast('Demo: s8-stocktake-20270114.ics · all-day, 7-day alert.');
+      showToast('Demo: s8-stocktake-20261218.ics · all-day, 7-day alert.');
       return;
     }
   });
@@ -3427,8 +3541,8 @@
 
   document.getElementById('a4-copy-btn').addEventListener('click', (e) => {
     const txt = state.a4Mode === 'evidence'
-      ? 'PharmLedger Evidence Pack (8 Dec 2026) — ' + (state.signed ? 'Proprietor signed (Seal PL-0699D4819A).' : 'Draft, not yet signed by the proprietor.') + ' Fridge door seal: logged 3 Dec, new seal fitted 7 Dec, sighted and closed 8 Dec. 3 spot-checks satisfactory, Cold Chain SOP v1.1 (3 of 4 briefed). No patient details.'
-      : 'PharmLedger Locum Day-1 Sheet (Health Practitioner Regulation (New South Wales) Regulation 2025, s 13) — eTG, AMH, AusDI/MIMS, NSW Schedules & Legislation (Sch 4 s 2) on Dispensary PC 1 & 2 (locum workstation licence active; on-premises login folder in dispensary if prompted), PHU 1300 066 055, active services: S8, DAA, OTP, Vaccination. No PINs/passwords included.';
+      ? 'PharmLedger Evidence Pack (12 Dec 2026) — ' + (state.signed ? 'Proprietor signed (Seal PL-0699D4819A).' : 'Draft, not yet signed by the proprietor.') + ' Fridge door seal: spotted 3 Dec, technician fitted a new seal 7 Dec, repair confirmed and closed 12 Dec. 3 spot-checks satisfactory, Cold Chain SOP v1.1 (3 of 4 briefed). No patient details.'
+      : 'PharmLedger Locum Day-1 Sheet (Health Practitioner Regulation (New South Wales) Regulation 2025, s 13) — eTG, AMH, AusDI/MIMS, NSW Schedules & Legislation (Sch 4 s 2) on Dispensary PC 1 & 2 (locum workstation licence active; on-premises login folder in dispensary if prompted), PHU 1300 066 055, vaccine fridge door seal replaced 7 Dec and confirmed 12 Dec, active services: S8, DAA, OTP, Vaccination. No PINs/passwords included.';
     copyText(txt, 'WhatsApp summary copied. Check it before you send it.');
     morphButton(e.currentTarget, '✓ Copied');
     // 12 Dec 2026 (audit): show what was copied for a few seconds, so the owner can see it before pasting.
@@ -3437,30 +3551,38 @@
   });
 
   // 4-step fridge-seal walkthrough: tabbed steps + Play / Pause with a teal progress bar.
+  // 12 Dec 2026 (design sprint): the walkthrough is sequential. "N of 4 · Step", Previous / Next ->; Play steps through it.
   (function loopWalkthrough() {
-    const tabs = [...document.querySelectorAll('.loop-step')];
-    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+    const STEPS = [
+      ['Spot an issue', '3 Dec · You spot a worn seal and log it with a photo'],
+      ['The technician fits a new seal', '7 Dec · It stays on your list until you confirm the repair'],
+      ['Repair confirmed', '12 Dec · You sight the new seal and close it with your own tap'],
+      ['A quiet week after closure', '14 Dec · Nothing overdue, back to the counter']
+    ];
+    const panels = STEPS.map((_, i) => document.getElementById('loop-panel-' + i));
+    const count = document.getElementById('wt-count'), when = document.getElementById('wt-when');
+    const prev = document.getElementById('wt-prev'), next = document.getElementById('wt-next');
+    const dots = [...document.querySelectorAll('.wt-dots li')];
     const play = document.getElementById('loop-play');
     const fill = document.getElementById('loop-bar-fill');
-    if (!tabs.length || !play || !fill) return;
+    if (!panels[0] || !count || !prev || !next || !play || !fill) return;
     const STEP_MS = 3200;
     const PLAY = '▶︎ Play walkthrough';
     const PAUSE = '❚❚ Pause';
     const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     const reduced = () => !!(mq && mq.matches);
-    let cur = 0, playing = false, finished = false, raf = 0, timer = 0, stepStart = 0, elapsed = 0;
+    let cur = 0, playing = false, raf = 0, timer = 0, stepStart = 0, elapsed = 0;
 
     const setBar = (frac) => { fill.style.transform = `scaleX(${Math.max(0, Math.min(1, frac)).toFixed(4)})`; };
     function show(i, animate) {
       cur = i;
-      tabs.forEach((t, k) => {
-        const on = k === i;
-        t.classList.toggle('is-on', on);
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        panels[k].hidden = !on;
-        panels[k].classList.remove('card-in');
-      });
+      panels.forEach((pn, k) => { pn.hidden = k !== i; pn.classList.remove('card-in'); });
+      dots.forEach((d, k) => d.classList.toggle('is-on', k <= i));
+      count.textContent = (i + 1) + ' of ' + STEPS.length + ' · ' + STEPS[i][0];
+      when.textContent = STEPS[i][1];
+      prev.disabled = i === 0;
+      next.disabled = i === STEPS.length - 1;
+      if (!playing) setBar((i + 1) / STEPS.length);
       if (animate && !reduced()) { void panels[i].offsetWidth; panels[i].classList.add('card-in'); }
     }
     function setPlaying(on) {
@@ -3470,54 +3592,35 @@
       cancelAnimationFrame(raf); clearTimeout(timer);
     }
     function advance() {
-      if (cur >= tabs.length - 1) { setBar(1); finished = true; setPlaying(false); return; }
+      if (cur >= STEPS.length - 1) { setPlaying(false); setBar(1); return; }
       show(cur + 1, true); elapsed = 0; tick();
     }
     function tick() {
       if (!playing) return;
-      if (reduced()) {
-        // No continuous motion: the bar moves in whole steps.
-        setBar((cur + 1) / tabs.length);
-        timer = setTimeout(advance, STEP_MS - elapsed);
-        return;
-      }
+      if (reduced()) { setBar((cur + 1) / STEPS.length); timer = setTimeout(advance, STEP_MS - elapsed); return; }
       stepStart = performance.now() - elapsed;
       const frame = (now) => {
         if (!playing) return;
         elapsed = now - stepStart;
-        setBar((cur + Math.min(1, elapsed / STEP_MS)) / tabs.length);
+        setBar((cur + Math.min(1, elapsed / STEP_MS)) / STEPS.length);
         if (elapsed >= STEP_MS) { advance(); return; }
         raf = requestAnimationFrame(frame);
       };
       raf = requestAnimationFrame(frame);
     }
-
+    prev.addEventListener('click', () => { setPlaying(false); elapsed = 0; if (cur > 0) show(cur - 1, true); });
+    next.addEventListener('click', () => { setPlaying(false); elapsed = 0; if (cur < STEPS.length - 1) show(cur + 1, true); });
     play.addEventListener('click', () => {
       if (playing) { setPlaying(false); return; }
-      if (finished) { finished = false; show(0, true); elapsed = 0; setBar(0); }
-      setPlaying(true);
-      tick();
+      if (cur >= STEPS.length - 1) show(0, true);
+      elapsed = 0; setPlaying(true); setBar(cur / STEPS.length); tick();
     });
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => {
-        setPlaying(false);
-        elapsed = 0; finished = false;
-        show(i, i !== cur);
-        setBar((i + 1) / tabs.length);
-      });
-      t.addEventListener('keydown', (e) => {
-        let n = -1;
-        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % tabs.length;
-        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
-        else if (e.key === 'Home') n = 0;
-        else if (e.key === 'End') n = tabs.length - 1;
-        if (n < 0) return;
-        e.preventDefault(); e.stopPropagation();
-        tabs[n].click(); tabs[n].focus();
-      });
+    document.getElementById('loop').addEventListener('keydown', (e) => {
+      if (e.target.closest('input, textarea')) return;
+      if (e.key === 'ArrowRight' && cur < STEPS.length - 1) { e.preventDefault(); next.click(); }
+      else if (e.key === 'ArrowLeft' && cur > 0) { e.preventDefault(); prev.click(); }
     });
     show(0, false);
-    setBar(0);
   })();
 
   // Keyboard shortcuts 1-5 follow the dock: Today · Reviews · Actions · Inspect · More
@@ -3686,6 +3789,8 @@
     });
   })();
 
+  renderPeek();
+  document.getElementById('hero-peek-body').addEventListener('click', peekClick);
   renderPhone();
   renderA4(); renderSignoff(false);
 </script>
