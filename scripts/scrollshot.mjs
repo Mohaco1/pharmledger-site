@@ -37,6 +37,7 @@ try { ({ chromium } = require('playwright')); } catch {
 const VIEWPORTS = [
   { name: 'desktop', width: 1280, height: 800 },
   { name: 'mobile', width: 390, height: 844 },
+  { name: 'narrow', width: 344, height: 882 },
 ];
 const STOPS = [0, 25, 50, 75, 100];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
@@ -129,14 +130,29 @@ async function interactions(page, vp, errors) {
   }
   check(seen.every(Boolean), `${tag} hero phone: 5 dock tabs switch screens ${JSON.stringify(seen)}`);
 
-  // See the walkthrough -> 4 steps
+  // Hero (12 Dec design sprint): the compact Wattle Grove Today sits under the headline and is above the fold on phones.
+  await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(200);
+  const peek = await page.evaluate(() => {
+    const el = document.getElementById('hero-peek'); const r = el.getBoundingClientRect(); const t = el.innerText.replace(/\s+/g, ' ');
+    const line = el.querySelector('.hp-line'); const lr = line ? line.getBoundingClientRect() : { bottom: 1e9 };
+    const rows = [...el.querySelectorAll('.hp-row')].map((b) => b.getBoundingClientRect().bottom);
+    return { shown: r.height > 0, lineFold: lr.bottom <= innerHeight, rowFold: rows.length > 0 && rows[0] <= innerHeight, text: t };
+  });
+  if (vp.width <= 920) check(peek.shown && peek.lineFold && peek.rowFold && /Nothing overdue\. One follow-up due tomorrow\./.test(peek.text) && /Confirm fridge seal replacement · Tomorrow, 13 Dec/.test(peek.text) && /S8 stocktake · Fri 18 Dec/.test(peek.text),
+    `${tag} hero: Wattle Grove Today above the fold ${JSON.stringify(peek)}`);
+  const cta = await page.evaluate(() => [...document.querySelectorAll('.hero .cta-row a')].map((a) => a.textContent.trim() + (a.classList.contains('btn-primary') ? ' (primary)' : '')).join(' | '));
+  check(cta === 'See how it works (primary) | Request a private demo', `${tag} hero CTAs: ${cta}`);
+
+  // See how it works -> 4 sequential steps
   await page.click('.hero a[href="#walkthrough"]');
   await page.waitForTimeout(900);
   const wtTop = await page.evaluate(() => Math.round(document.getElementById('walkthrough').getBoundingClientRect().top));
   const steps = [];
+  const counts = [];
   for (let i = 0; i < 4; i++) {
-    await page.click(`#loop-tab-${i}`);
+    if (i > 0) await page.click('#wt-next');
     await page.waitForTimeout(280);
+    counts.push(await page.evaluate(() => document.getElementById('wt-count').textContent));
     steps.push(await page.evaluate((k) => {
       const panels = [0, 1, 2, 3].map((n) => document.getElementById('loop-panel-' + n));
       const p = panels[k];
@@ -147,8 +163,8 @@ async function interactions(page, vp, errors) {
     await page.screenshot({ path: path.join(OUT, `${tag}-walkthrough-${i + 1}.png`) });
   }
   const quiet = await page.evaluate(() => document.getElementById('loop-panel-3').innerText.replace(/\s+/g, ' '));
-  check(Math.abs(wtTop) < 90 && steps.every(Boolean) && /Nothing due this fortnight\. Fridge repair is with the technician\./.test(quiet) && /Check back Tuesday\./.test(quiet),
-    `${tag} walkthrough: "See the walkthrough" lands (top ${wtTop}px), 4 steps each show one panel with loaded photos ${JSON.stringify(steps)}`);
+  check(Math.abs(wtTop) < 90 && steps.every(Boolean) && counts[0] === '1 of 4 · Spot an issue' && /^4 of 4/.test(counts[3]) && /Nothing overdue\./.test(quiet) && /Closed 12 Dec/.test(quiet),
+    `${tag} walkthrough: ${JSON.stringify(counts)}, "See how it works" lands (top ${wtTop}px), 4 steps each show one panel with loaded photos ${JSON.stringify(steps)}`);
 
   // A4 sign-off toggle + Locum tab
   await page.click('#paper [data-a4="evidence"]');
@@ -183,6 +199,9 @@ async function interactions(page, vp, errors) {
   await page.fill('#demo-email', 'sam@example.com');
   const e2 = await page.evaluate(() => ({ name: !document.getElementById('demo-name-err').hidden, email: !document.getElementById('demo-email-err').hidden }));
   const vis1 = await vis('#demo-status');
+  await page.click('#demo-submit'); await page.waitForTimeout(200);
+  const fallback = await page.evaluate(() => document.getElementById('demo-status').textContent);
+  check(/nothing was sent|email app should open|Ali will email you/.test(fallback), `${tag} demo form: submit answers honestly ("${fallback}")`);
   check(/^Single-site demo/.test(f1.topic) && Math.abs(f1.top) < 90 && f1.focus === 'demo-name' && /^Multi-site demo/.test(f2) && f3 === 'Show me the S8 stocktake'
     && e1.name && e1.email && e1.focus === 'demo-name' && !e2.name && !e2.email && !vis1,
     `${tag} demo form: single/multi pre-fill (${f1.topic.slice(0, 16)}… / ${f2.slice(0, 15)}…), lands at ${f1.top}px focused, typed words kept, both inline errors then cleared`);
