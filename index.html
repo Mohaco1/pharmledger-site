@@ -2566,7 +2566,7 @@
         <div class="shift-row">
           <div class="shift-old">Sunday locum texting for eTG/AMH logins &amp; fridge contacts</div>
           <div class="shift-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></div>
-          <div class="shift-new">1-page printable Locum Day-1 Sheet (Health Practitioner Regulation (New South Wales) Regulation 2025, s 13)</div>
+          <div class="shift-new">1-page printable Locum Day-1 Sheet</div>
         </div>
         <div class="shift-row">
           <div class="shift-old">Calling three stores to check who missed an S8 stocktake</div>
@@ -2677,10 +2677,10 @@
           </div>
         </div>
         <div class="nsw-row">
-          <span class="nsw-badge mono">HPR (NSW) Reg 2025 s 13</span>
+          <span class="nsw-badge mono">LOCUMS</span>
           <div>
             <h3>Written locum access guide</h3>
-            <p>Drafts a 1-page printable Locum Day-1 Sheet you can edit, covering eTG, AMH, AusDI/MIMS, NSW Schedules &amp; Legislation (Sch 4 s 2) access steps, cold-chain PHU contacts, and active SOP versions.</p>
+            <p>Drafts a 1-page printable Locum Day-1 Sheet you can edit, covering where eTG, AMH, AusDI/MIMS and NSW Schedules &amp; Legislation are and how to get in, cold-chain PHU contacts, and active SOP versions.</p>
           </div>
         </div>
         <div class="nsw-row">
@@ -2693,7 +2693,7 @@
         <div class="nsw-row">
           <span class="nsw-badge mono">A4 PRINT</span>
           <div>
-            <h3>Inspection-ready Evidence Pack</h3>
+            <h3>Evidence Pack for inspection day</h3>
             <p>Compiles signed Site Visits, SOP versions + team briefing counts, before/after proof photos, and spot-checks into crisp B&amp;W A4 output.</p>
           </div>
         </div>
@@ -2716,7 +2716,7 @@
             <li>Runs on your phone, with no staff logins</li>
             <li>Works without Wi-Fi</li>
             <li>Counter view and a B&amp;W A4 Evidence Pack</li>
-            <li>Locum Day-1 Sheet under HPR (NSW) Reg 2025 s 13</li>
+            <li>Locum Day-1 Sheet</li>
           </ul>
           <div class="aud-ctas">
             <a class="btn btn-primary" href="#demo" data-demo-link data-demo-topic="single">Request single-site demo</a>
@@ -3057,10 +3057,10 @@
       `;
     } else if (state.screen === 'ask') {
       const items = state.askMode === 'pharmacy' ? [
-        { q: 'Who can witness an S8 destruction?', a: 'Requires an independent pharmacist, medical practitioner or nurse practitioner not employed or engaged at this pharmacy (locums and contractors count as engaged), not family, and with no financial interest in it (Regulation 2026, s 148(2)(a)(i)) — none of your active staff list can witness here.' },
+        { q: 'Who can witness an S8 destruction?', a: 'Requires an independent pharmacist, medical practitioner or nurse practitioner not employed or engaged at this pharmacy, not family, and with no financial interest in it (Regulation 2026, s 148(2)(a)(i)) — none of your active staff list can witness here.' },
         { q: 'What is overdue right now?', a: '0 overdue actions · 1 open action: the technician fitted a new fridge door seal on 7 Dec, so confirm the repair by tomorrow, 13 Dec.' }
       ] : [
-        { q: 'Electronic publications for locums', a: 'Health Practitioner Regulation (New South Wales) Regulation 2025, s 13 requires current eTG, AMH, AusDI/MIMS, NSW Schedules & Legislation (Sch 4 s 2) access plus a written access guide on premises for locums.' },
+        { q: 'Electronic publications for locums', a: 'The Locum Day-1 Sheet lists where your reference texts are, such as eTG, AMH and AusDI/MIMS, and how a locum gets in. Check the current NSW rules for which texts you must hold.' },
         { q: 'S8 stocktake frequency (Nov 2026)', a: 'Schedule 8 stocktakes are required at least every 3 months under the Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), s 111 (commenced 5 Nov 2026).' }
       ];
       body.innerHTML = `
@@ -3108,7 +3108,7 @@
             <span aria-hidden="true" style="color:var(--ink-2);font-weight:600;">→</span>
           </button>
           <button type="button" class="p-row p-row-btn" data-inspect-open="locum">
-            <div><div class="p-row-title">Locum Day-1 Sheet</div><div class="p-row-sub">eTG, AMH, AusDI/MIMS, NSW Schedules &amp; Legislation (Sch 4 s 2) access guide (HPR (NSW) Reg 2025 s 13) · 1 page</div></div>
+            <div><div class="p-row-title">Locum Day-1 Sheet</div><div class="p-row-sub">eTG, AMH, AusDI/MIMS, NSW Schedules &amp; Legislation access guide · 1 page</div></div>
             <span aria-hidden="true" style="color:var(--ink-2);font-weight:600;">→</span>
           </button>
           <button type="button" class="p-quiet-link" id="phone-handover-btn"><span>Copy handover</span><span>4 lines · no patient data</span></button>
@@ -3251,7 +3251,7 @@
           <div class="a4-sec-title mono">Adopted Procedures &amp; Team Briefings</div>
           <table class="a4-table">
             <tr><td>Cold Chain &amp; Vaccine Management <strong>v1.1</strong></td><td class="mono">Briefed: 3 of 4</td></tr>
-            <tr><td>Schedule 8 Quarterly Stocktake <strong>v1.0</strong></td><td class="mono">Briefed: 4 of 4</td></tr>
+            <tr><td>Schedule 8 Stocktake <strong>v1.0</strong></td><td class="mono">Briefed: 4 of 4</td></tr>
           </table>
         </div>
 
@@ -3293,7 +3293,7 @@
               <span>PHARMLEDGER · LOCUM DAY-1 SHEET</span>
             </div>
             <div class="a4-title">Written Access Guide &amp; Shift Handover</div>
-            <div class="a4-meta mono">Health Practitioner Regulation (New South Wales) Regulation 2025, s 13 · Mandatory electronic publications guide</div>
+            <div class="a4-meta mono">Reference texts and where to find them</div>
           </div>
           <div class="a4-seal mono">
             <strong>PRINT &amp; PIN</strong><br/>
@@ -3303,9 +3303,9 @@
         </div>
 
         <div class="a4-sec">
-          <div class="a4-sec-title mono">Electronic Publications Access (HPR (NSW) Reg 2025 s 13)</div>
+          <div class="a4-sec-title mono">Reference texts access</div>
           <table class="a4-table">
-            <tr><td><strong>eTG, AMH, AusDI/MIMS, NSW Schedules &amp; Legislation (Sch 4 s 2)</strong> · Bookmarked on Dispensary PC 1 &amp; PC 2; locum workstation licence active; on-premises login folder in dispensary if prompted.</td><td class="mono">Mandatory</td></tr>
+            <tr><td><strong>eTG, AMH, AusDI/MIMS, NSW Schedules &amp; Legislation</strong> · Bookmarked on Dispensary PC 1 &amp; PC 2; locum workstation licence active; on-premises login folder in dispensary if prompted.</td><td class="mono">Mandatory</td></tr>
           </table>
         </div>
 
@@ -3605,7 +3605,7 @@
   document.getElementById('a4-copy-btn').addEventListener('click', (e) => {
     const txt = state.a4Mode === 'evidence'
       ? 'PharmLedger Evidence Pack (12 Dec 2026) — ' + (state.signed ? 'Proprietor signed (Seal PL-0699D4819A).' : 'Draft, not yet signed by the proprietor.') + ' Fridge door seal: spotted 3 Dec, technician fitted a new seal 7 Dec, repair confirmed and closed 12 Dec. November spot-check: 3 of 3 satisfactory, Cold Chain SOP v1.1 (3 of 4 briefed). No patient details.'
-      : 'PharmLedger Locum Day-1 Sheet (Health Practitioner Regulation (New South Wales) Regulation 2025, s 13) — eTG, AMH, AusDI/MIMS, NSW Schedules & Legislation (Sch 4 s 2) on Dispensary PC 1 & 2 (locum workstation licence active; on-premises login folder in dispensary if prompted), PHU 1300 066 055, vaccine fridge door seal replaced 7 Dec and confirmed 12 Dec, active services: S8, DAA, OTP, Vaccination. No PINs/passwords included.';
+      : 'PharmLedger Locum Day-1 Sheet — eTG, AMH, AusDI/MIMS and NSW Schedules & Legislation on Dispensary PC 1 & 2 (locum workstation licence active; on-premises login folder in dispensary if prompted), PHU 1300 066 055, vaccine fridge door seal replaced 7 Dec and confirmed 12 Dec, active services: S8, DAA, OTP, Vaccination. No PINs/passwords included.';
     copyText(txt, 'WhatsApp summary copied. Check it before you send it.');
     morphButton(e.currentTarget, '✓ Copied');
     // 12 Dec 2026 (audit): show what was copied for a few seconds, so the owner can see it before pasting.
