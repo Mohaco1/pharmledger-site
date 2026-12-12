@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>PharmLedger — What still needs your attention at the pharmacy?</title>
 <meta name="theme-color" content="#FFFFFF" />
-<meta name="description" content="For NSW community pharmacy owners: see what&#39;s due, follow up outstanding actions, and pull up a dated record of what you checked. No patient details needed. Request a private 10-minute demo." />
+<meta name="description" content="For NSW community pharmacy owners: see what&#39;s due, follow up open actions and keep a dated record of what you checked. No patient details needed." />
 <link rel="canonical" href="https://pharmledger.com.au/" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Cpath d='M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5' stroke='%231E3A5F' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='8.5' y1='3.5' x2='8.5' y2='23.5' stroke='%231E3A5F' stroke-width='1.6'/%3E%3Cpath d='M19.5 16.5V23.5M16 20H23' stroke='%23B8860B' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://pharmledger.com.au/" />
 <meta property="og:site_name" content="PharmLedger" />
 <meta property="og:locale" content="en_AU" />
 <meta property="og:title" content="PharmLedger — What still needs your attention at the pharmacy?" />
-<meta property="og:description" content="For NSW community pharmacy owners: see what&#39;s due, follow up outstanding actions, and pull up a dated record of what you checked. No patient details needed. Request a private 10-minute demo." />
+<meta property="og:description" content="For NSW community pharmacy owners: see what&#39;s due, follow up open actions and keep a dated record of what you checked. No patient details needed." />
 <meta property="og:image" content="https://pharmledger.com.au/og-card.png" />
 <meta property="og:image:secure_url" content="https://pharmledger.com.au/og-card.png" />
 <meta property="og:image:type" content="image/png" />
@@ -23,13 +24,23 @@
 <meta property="og:image:alt" content="PharmLedger: Every pharmacy check, follow-up &amp; inspection proof, ready to show. For NSW pharmacy owners." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="PharmLedger — What still needs your attention at the pharmacy?" />
-<meta name="twitter:description" content="For NSW community pharmacy owners: see what&#39;s due, follow up outstanding actions, and pull up a dated record of what you checked. No patient details needed. Request a private 10-minute demo." />
+<meta name="twitter:description" content="For NSW community pharmacy owners: see what&#39;s due, follow up open actions and keep a dated record of what you checked. No patient details needed." />
 <meta name="twitter:image" content="https://pharmledger.com.au/og-card.png" />
 <meta name="twitter:image:alt" content="PharmLedger: Every pharmacy check, follow-up &amp; inspection proof, ready to show." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://pharmledger.com.au/#website","url":"https://pharmledger.com.au/","name":"PharmLedger","inLanguage":"en-AU"},
+ {"@type":"Organization","@id":"https://pharmledger.com.au/#org","name":"PharmLedger","url":"https://pharmledger.com.au/","logo":"https://pharmledger.com.au/apple-touch-icon.png","founder":{"@type":"Person","name":"Ali Mohanna"}}
+]}
+</script>
+<!-- Fonts are served from this site (assets/fonts, SIL Open Font License, files as Google Fonts serves them, latin subset):
+     no third-party request, nothing render-blocking off-site, and the system font stack still shows text at once. -->
+<link rel="preload" href="/assets/fonts/dm-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin />
 <style>
+  @font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("/assets/fonts/dm-sans-latin-var.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/ibm-plex-mono-latin-500.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("/assets/fonts/ibm-plex-mono-latin-600.woff2") format("woff2"); }
   :root {
     --paper: #FFFFFF;
     --band: #F6F7F9;
@@ -739,6 +750,7 @@
     padding-top: 32px;
     border-top: 1px solid var(--hair-strong);
   }
+  .shift-note { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); max-width: 62ch; }
   .shift-kicker {
     font-size: 12px;
     font-weight: 600;
@@ -2377,6 +2389,7 @@
           <span class="trust-item">No patient details needed</span>
           <span class="trust-item">Proprietor-only</span>
           <span class="trust-item">B&amp;W A4 inspection print</span>
+          <span class="trust-item">Works alongside your dispensing software</span>
         </div>
         <!-- Phones already see Today in the peek above, so the full interactive phone waits behind this button (desktop always shows it). -->
         <button type="button" class="btn btn-secondary phone-reveal" id="phone-reveal" aria-expanded="false" aria-controls="phone-stage">Try the interactive phone</button>
@@ -2560,6 +2573,7 @@
           <div class="shift-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></div>
           <div class="shift-new">1-row-per-store calm owner rollup under All pharmacies</div>
         </div>
+        <p class="shift-note">Your dispensing software and S8 register stay exactly as they are. PharmLedger keeps track of the checks and follow-ups around them.</p>
       </div>
 
       <div class="reg-wrap">
@@ -2641,8 +2655,8 @@
   <section class="quote-band">
     <div class="wrap">
       <div class="quote-inner">
-        <p class="quote-text">“Built for the three minutes between finishing the last script and locking the dispensary door.”</p>
-        <div class="quote-cap">Designed with NSW community pharmacy proprietors—calm enough to use every week, thorough enough to hand straight to an inspector.</div>
+        <p class="quote-text">Built for the three minutes between finishing the last script and locking the dispensary door.</p>
+        <div class="quote-cap">Designed by a practising NSW community pharmacist: calm enough to use every week, thorough enough to hand straight to an inspector.</div>
       </div>
     </div>
   </section>
@@ -2652,7 +2666,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Grounded in current NSW community pharmacy rules.</h2>
-        <p class="sec-sub">Built specifically around NSW Medicines, Poisons and Therapeutic Goods requirements rather than generic overseas checklists.</p>
+        <p class="sec-sub">Built specifically around NSW Medicines, Poisons and Therapeutic Goods requirements rather than generic overseas checklists. Where a date or record is set by law, PharmLedger names the section; spot-checks and the A4 pack are good-practice tools, not legal requirements.</p>
       </div>
       <div class="nsw-grid">
         <div class="nsw-row">
@@ -2670,10 +2684,10 @@
           </div>
         </div>
         <div class="nsw-row">
-          <span class="nsw-badge mono">SPOT-CHECKS</span>
+          <span class="nsw-badge mono">RECOMMENDED</span>
           <div>
             <h3>Monthly script &amp; OTP oversight</h3>
-            <p>Replaces paper and PDF monthly audit sheets with service-gated S8, stimulant, medicinal cannabis, and OTP spot-checks.</p>
+            <p>Replaces paper and PDF monthly audit sheets with service-gated S8, stimulant, medicinal cannabis, and OTP spot-checks. A recommended owner check, not a statutory deadline.</p>
           </div>
         </div>
         <div class="nsw-row">
@@ -2989,7 +3003,7 @@
             <div style="margin-top:10px;padding:10px 12px;border:1px solid var(--hair-strong);border-radius:2px;background:var(--band);font-size:12.5px;line-height:1.48;color:var(--ink-2);">
               <div style="margin-bottom:8px;"><span class="p-pill pill-teal">Draft · review before sharing</span></div>
               • 1 open action (fridge door seal, confirm the repair by 13 Dec)<br/>
-              • 3 actions closed in last 30 days<br/>
+              • 2 actions closed in last 30 days<br/>
               • Cold Chain SOP bumped to v1.1 (3 of 4 briefed)<br/>
               • Sublocade® final order cutoff was 11 Dec
             </div>
@@ -3105,7 +3119,7 @@
         <div class="p-list">
           <div class="p-group-title">Pharmacy &amp; team</div>
           <div class="p-row">
-            <div><div class="p-row-title">Staff</div><div class="p-row-sub">4 people · 1 registration renews 30 Jan</div></div>
+            <div><div class="p-row-title">Staff</div><div class="p-row-sub">4 people · 1 CPR certificate due 30 Jan</div></div>
             <span class="p-pill pill-ok">Current</span>
           </div>
           <div class="p-row" style="flex-direction:column;align-items:stretch;gap:2px;">
@@ -3211,7 +3225,7 @@
               </svg>
               <span>PHARMLEDGER · EVIDENCE PACK</span>
             </div>
-            <div class="a4-title">Sample NSW Community Pharmacy</div>
+            <div class="a4-title">Wattle Grove Pharmacy</div>
             <div class="a4-meta mono">Generated 12 Dec 2026 · Australian dates · 0 patient identifiers</div>
           </div>
           <div class="a4-seal mono ${state.signed ? 'is-signed' : 'is-draft'}" id="a4-seal">${sealHtml()}</div>
@@ -3220,9 +3234,9 @@
         <div class="a4-sec">
           <div class="a4-sec-title mono">Monthly Script &amp; OTP Spot-Checks</div>
           <table class="a4-table">
-            <tr><td><strong>1 Dec 2026</strong> · Random S8 &amp; stimulant scripts</td><td class="mono">Satisfactory</td></tr>
-            <tr><td><strong>1 Dec 2026</strong> · Daily Suboxone / OTP balance recon</td><td class="mono">Satisfactory</td></tr>
-            <tr><td><strong>1 Dec 2026</strong> · Medicinal cannabis endorsement check</td><td class="mono">Satisfactory</td></tr>
+            <tr><td><strong>30 Nov 2026</strong> · Random S8 &amp; stimulant scripts</td><td class="mono">Satisfactory</td></tr>
+            <tr><td><strong>30 Nov 2026</strong> · Daily Suboxone / OTP balance recon</td><td class="mono">Satisfactory</td></tr>
+            <tr><td><strong>30 Nov 2026</strong> · Monthly staff &amp; co-proprietor meetings held</td><td class="mono">Satisfactory</td></tr>
           </table>
         </div>
 
@@ -3590,7 +3604,7 @@
 
   document.getElementById('a4-copy-btn').addEventListener('click', (e) => {
     const txt = state.a4Mode === 'evidence'
-      ? 'PharmLedger Evidence Pack (12 Dec 2026) — ' + (state.signed ? 'Proprietor signed (Seal PL-0699D4819A).' : 'Draft, not yet signed by the proprietor.') + ' Fridge door seal: spotted 3 Dec, technician fitted a new seal 7 Dec, repair confirmed and closed 12 Dec. 3 spot-checks satisfactory, Cold Chain SOP v1.1 (3 of 4 briefed). No patient details.'
+      ? 'PharmLedger Evidence Pack (12 Dec 2026) — ' + (state.signed ? 'Proprietor signed (Seal PL-0699D4819A).' : 'Draft, not yet signed by the proprietor.') + ' Fridge door seal: spotted 3 Dec, technician fitted a new seal 7 Dec, repair confirmed and closed 12 Dec. November spot-check: 3 of 3 satisfactory, Cold Chain SOP v1.1 (3 of 4 briefed). No patient details.'
       : 'PharmLedger Locum Day-1 Sheet (Health Practitioner Regulation (New South Wales) Regulation 2025, s 13) — eTG, AMH, AusDI/MIMS, NSW Schedules & Legislation (Sch 4 s 2) on Dispensary PC 1 & 2 (locum workstation licence active; on-premises login folder in dispensary if prompted), PHU 1300 066 055, vaccine fridge door seal replaced 7 Dec and confirmed 12 Dec, active services: S8, DAA, OTP, Vaccination. No PINs/passwords included.';
     copyText(txt, 'WhatsApp summary copied. Check it before you send it.');
     morphButton(e.currentTarget, '✓ Copied');
@@ -3715,13 +3729,13 @@
         <h3 id="legal-modal-title">Privacy Notice</h3>
         <div class="modal-meta mono">Effective 2 December 2026 · Pilot Edition (Sydney, Australia)</div>
         <h4>1. Works without Wi-Fi, stored on your phone</h4>
-        <p>By default, your pharmacy registers, SOP notes, and compressed premises photos (PharmLedger strips hidden photo data such as location) stay strictly in your browser's local storage on your own device.</p>
+        <p>By default, your pharmacy registers, SOP notes, and compressed premises photos (PharmLedger strips hidden photo data such as location) stay in your browser's storage on your own device.</p>
         <h4>2. Optional cloud sync (Sydney)</h4>
         <p>If you choose to sign in to sync across your own devices or co-proprietors, your proprietor email address and synced pharmacy compliance records are transmitted over HTTPS and stored on infrastructure hosted in Sydney (ap-southeast-2) solely to provide device sync and email sign-in.</p>
         <h4>3. No patient health information</h4>
         <p>PharmLedger is designed for premises and proprietor governance. No patient details needed. Record premises, checks and follow-ups only.</p>
         <h4>4. No ads or third-party tracking</h4>
-        <p>PharmLedger does not run advertising trackers, sell user data, or share pharmacy records with third-party marketers.</p>
+        <p>PharmLedger does not run advertising trackers, sell user data, or share pharmacy records with third-party marketers. This website has no analytics or ad trackers, and its fonts load from this site rather than a font service.</p>
         <h4>5. Export &amp; deletion</h4>
         <p>You can export a complete format-1 JSON backup or clear local device data at any time from Settings inside the app.</p>
         <h4>6. Demo requests</h4>
@@ -3731,16 +3745,31 @@
     triggerSheetMotion(body);
   }
 
+  // 12 Dec 2026 (website review): focus goes back to the footer button that opened the notice, and Tab stays inside it.
+  let legalOpener = null;
   function openLegalModal(tab) {
     legalTab = tab || 'terms';
+    legalOpener = document.activeElement;
     renderLegalModal();
     document.getElementById('legal-modal').classList.add('open');
     document.getElementById('legal-modal-close').focus();
   }
 
   function closeLegalModal() {
-    document.getElementById('legal-modal').classList.remove('open');
+    const m = document.getElementById('legal-modal');
+    if (!m.classList.contains('open')) return;
+    m.classList.remove('open');
+    if (legalOpener && document.contains(legalOpener)) legalOpener.focus();
+    legalOpener = null;
   }
+  document.getElementById('legal-modal').addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const f = [...document.querySelectorAll('#legal-modal button, #legal-modal a[href], #legal-modal [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   document.querySelectorAll('[data-open-legal]').forEach(btn => {
     btn.addEventListener('click', () => openLegalModal(btn.dataset.openLegal));
