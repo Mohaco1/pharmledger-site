@@ -12,6 +12,10 @@
 // walkthrough, the A4 sign-off toggle, and the demo form (topic pre-fill from
 // the proprietor cards, inline errors, never overwriting typed words). It also
 // checks the private-demo page carries no public self-serve links or QR code.
+// Site checks (12 Dec 2026 website review): no third-party requests (fonts are self-hosted), favicon / robots / sitemap /
+// share image served, JSON-LD parses, the fictional fridge-seal story agrees with itself everywhere (weekday of every
+// "Ddd N Dec" date, A4 vs phone spot-check status, closed counts, service-gated rows), and the Terms/Privacy notice keeps
+// Tab inside and gives focus back to the footer button that opened it.
 //
 // The page is served from the repo root by a tiny built-in static server.
 // Exits 1 on any failure.
@@ -40,7 +44,8 @@ const VIEWPORTS = [
   { name: 'narrow', width: 344, height: 882 },
 ];
 const STOPS = [0, 25, 50, 75, 100];
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json',
+  '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
 
 // ---- static server -------------------------------------------------------
 const server = http.createServer((req, res) => {
@@ -230,6 +235,98 @@ async function interactions(page, vp, errors) {
 }
 
 
+// ---- site checks (12 Dec 2026 website review) ------------------------------
+async function siteChecks(browser) {
+  const tag = 'site';
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  const errors = []; const offsite = []; const fontFiles = [];
+  page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push('console.error: ' + m.text()); });
+  page.on('request', (r) => { const u = r.url(); if (!u.startsWith(BASE) && !/^(data|blob):/.test(u)) offsite.push(u); if (/\.woff2$/.test(u)) fontFiles.push(u.replace(BASE, '/')); });
+  await page.goto(BASE, { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await page.waitForTimeout(600);
+  const fonts = await page.evaluate(() => ({ sans: document.fonts.check('600 16px "DM Sans"'), mono: document.fonts.check('500 16px "IBM Plex Mono"') }));
+  check(offsite.length === 0 && fonts.sans && fonts.mono && fontFiles.length >= 2 && fontFiles.every((f) => f.startsWith('/assets/fonts/')),
+    `${tag}: no third-party requests (${offsite.length ? offsite.join(', ') : 'none'}); fonts load from this site ${JSON.stringify(fontFiles)}`);
+
+  // Files a browser, a search engine or a share preview asks for
+  const files = {};
+  for (const f of ['favicon.ico', 'favicon.svg', 'favicon-48.png', 'apple-touch-icon.png', 'og-card.png', 'robots.txt', 'sitemap.xml', 'assets/fonts/OFL-DM-Sans.txt', 'assets/fonts/OFL-IBM-Plex-Mono.txt']) {
+    const r = await page.request.get(BASE + f); files[f] = r.status() + ' ' + (await r.body()).length;
+  }
+  const head = await page.evaluate(() => {
+    const q = (sel, a = 'content') => document.querySelector(sel)?.getAttribute(a) || '';
+    let ld = null; try { ld = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent); } catch {}
+    return { title: document.title, desc: q('meta[name="description"]'), canon: q('link[rel="canonical"]', 'href'), og: q('meta[property="og:image"]'), tw: q('meta[name="twitter:card"]'),
+      icons: [...document.querySelectorAll('link[rel="icon"]')].map((l) => l.getAttribute('href')), ld: !!(ld && ld['@graph'] && ld['@graph'].some((g) => g['@type'] === 'Organization')) };
+  });
+  const robots = await (await page.request.get(BASE + 'robots.txt')).text();
+  check(Object.values(files).every((v) => /^200 [1-9]/.test(v)) && head.icons.includes('/favicon.ico') && head.icons.every((h) => !h.startsWith('data:')) && head.ld &&
+    head.canon === 'https://pharmledger.com.au/' && /^https:\/\/pharmledger\.com\.au\/og-card\.png$/.test(head.og) && head.tw === 'summary_large_image' &&
+    head.desc.length >= 70 && head.desc.length <= 170 && head.title.length <= 70 && /Sitemap: https:\/\/pharmledger\.com\.au\/sitemap\.xml/.test(robots) && !/Disallow: \//.test(robots),
+    `${tag}: favicon, share image, robots, sitemap, font licences served ${JSON.stringify(files)}; head ok (title ${head.title.length}, description ${head.desc.length} chars, JSON-LD ${head.ld})`);
+
+  // The fictional fridge-seal story, read from every place that tells it.
+  const texts = [await page.evaluate(() => document.body.innerText)];
+  const screen = async (s) => { await page.click(`.p-dock [data-screen="${s}"]`); await page.waitForTimeout(150); return page.evaluate(() => document.getElementById('phone-body').innerText); };
+  const reviews = await screen('reviews');
+  await page.click('#phone-agenda-btn'); await page.waitForTimeout(150);
+  const agenda = await page.evaluate(() => document.getElementById('phone-body').innerText);
+  const actionsOpen = await screen('actions');
+  await page.click('[data-actions-tab="closed"]'); await page.waitForTimeout(150);
+  const actionsClosed = await page.evaluate(() => document.getElementById('phone-body').innerText);
+  const more = await screen('more'); const inspect = await screen('inspect'); await screen('today');
+  await page.click('#phone-ask-btn'); await page.waitForTimeout(150);
+  const ask = await page.evaluate(() => document.getElementById('phone-body').innerText);
+  await page.click('#paper [data-a4="evidence"]'); await page.waitForTimeout(150);
+  const a4 = await page.evaluate(() => document.getElementById('a4-preview').innerText);
+  await page.click('#paper [data-a4="locum"]'); await page.waitForTimeout(150);
+  const locum = await page.evaluate(() => document.getElementById('a4-preview').innerText);
+  await page.click('#paper [data-a4="evidence"]');
+  const walk = await page.evaluate(() => [0, 1, 2, 3].map((n) => document.getElementById('loop-panel-' + n).textContent.replace(/\s+/g, ' ')).join(' | '));
+  texts.push(reviews, agenda, actionsOpen, actionsClosed, more, inspect, ask, a4, locum, walk);
+  const all = texts.join('\n');
+  const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const wrongDays = [...all.matchAll(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:day|sday|nesday|rsday|urday)?\.?,?[ \t]+(\d{1,2})[ \t]+(Dec|Nov)\b/gi)]
+    .filter((m) => WD[new Date(Date.UTC(2026, /dec/i.test(m[3]) ? 11 : 10, Number(m[2]))).getUTCDay()].toLowerCase() !== m[1].slice(0, 3).toLowerCase()).map((m) => m[0]);
+  check(wrongDays.length === 0, `${tag} story: every "weekday date" in 2026 is the right weekday (${wrongDays.length ? 'wrong: ' + wrongDays.join(', ') : 'checked ' + [...all.matchAll(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+\d{1,2}\s+(Dec|Nov)\b/g)].length})`);
+  const story = {
+    seal: /3 Dec/.test(walk) && /7 Dec/.test(walk) && /closed 12 Dec/i.test(walk) && /14 Dec/.test(walk) && /spotted 3 Dec 2026/.test(a4) && /new seal 7 Dec 2026/.test(a4) && /closed 12 Dec 2026/.test(a4) && /replaced by the technician 7 Dec 2026, repair confirmed 12 Dec 2026/.test(locum),
+    openUntilClosed: /confirm by 13 Dec/.test(actionsOpen) && /13 Dec/.test(ask) && /Tomorrow, 13 Dec/.test(texts[0]),
+    s8: /Fri 18 Dec/.test(texts[0]) && /Due Fri 18 Dec 2026/.test(reviews),
+    pharmacy: /Wattle Grove Pharmacy/.test(a4) && !/Sample NSW Community Pharmacy/.test(all),
+    // The phone shows December's spot-check not done yet, so the A4 can only list an earlier month's results.
+    spotMonth: /Dec 2026 · Script & OTP review/.test(reviews) && /0 of \d+ checked/.test(reviews) && !/\b\d{1,2} Dec 2026 · [^\n]*(scripts|recon|meetings)[^\n]*Satisfactory/i.test(a4) && /30 Nov 2026 · Random S8/.test(a4),
+    // Rows for services the pharmacy doesn't offer (medicinal cannabis here) don't appear, as in the app.
+    gated: /Enabled services: S8 · DAA · OTP · Vaccination/.test(locum) && !/cannabis/i.test(a4),
+    closedCount: (() => { const n = Number((actionsOpen.match(/Closed \((\d+)\)/) || [])[1]); const a = Number((agenda.match(/(\d+) actions? closed in last 30 days/) || [])[1]); return n > 0 && n === a; })(),
+    briefed: /3 of 4/.test(more) && /Briefed: 3 of 4/.test(a4),
+  };
+  check(Object.values(story).every(Boolean), `${tag} story: fridge seal 3 -> 7 -> 12 -> 14 Dec, S8 18 Dec, one pharmacy name, spot-check month, service-gated rows, closed counts and briefings agree ${JSON.stringify(story)}`);
+  const nsw = await page.evaluate(() => [...document.querySelectorAll('#nsw .nsw-row')].map((r) => r.querySelector('.nsw-badge').textContent.trim() + ' | ' + r.querySelector('h3').textContent.trim()));
+  check(nsw.some((r) => /^RECOMMENDED \| Monthly script/.test(r)), `${tag}: NSW rules section labels the monthly spot-check as recommended, not law ${JSON.stringify(nsw)}`);
+
+  // Terms & Privacy: focus moves in, Tab stays inside, Escape and Close give focus back to the button that opened it.
+  await page.focus('[data-open-legal="privacy"]'); await page.keyboard.press('Enter'); await page.waitForTimeout(250);
+  const inFocus = await page.evaluate(() => document.activeElement.id);
+  const seen = new Set();
+  for (let i = 0; i < 6; i++) { await page.keyboard.press('Tab'); seen.add(await page.evaluate(() => !!document.activeElement.closest('#legal-modal'))); }
+  await page.keyboard.press('Shift+Tab'); seen.add(await page.evaluate(() => !!document.activeElement.closest('#legal-modal')));
+  const privText = await page.evaluate(() => document.getElementById('legal-modal-body').innerText);
+  await page.keyboard.press('Escape'); await page.waitForTimeout(250);
+  const back1 = await page.evaluate(() => document.activeElement.getAttribute('data-open-legal'));
+  await page.click('[data-open-legal="terms"]'); await page.waitForTimeout(250); await page.click('#legal-modal-close'); await page.waitForTimeout(250);
+  const back2 = await page.evaluate(() => document.activeElement.getAttribute('data-open-legal'));
+  check(inFocus === 'legal-modal-close' && seen.size === 1 && seen.has(true) && back1 === 'privacy' && back2 === 'terms' && /Privacy Notice/.test(privText) && /fonts load from this site/.test(privText),
+    `${tag}: Terms/Privacy notice traps Tab (${[...seen].join(',')}), Escape returns focus to ${back1}, Close returns focus to ${back2}`);
+  check(errors.length === 0, `${tag}: 0 errors ${errors.join(' | ')}`);
+  await context.close();
+}
+
+
 // Demo form against mocked endpoints only (nothing leaves this machine): every route below is fulfilled by Playwright.
 async function demoFormMocked(page, tag, errors) {
   const MOCK = 'https://demo-endpoint.invalid/requests';
@@ -377,6 +474,8 @@ try {
     await interactions(page, vp, errors);
     await context.close();
   }
+
+  await siteChecks(browser);
 
   // Reduced motion: the demo links still land on the form and pre-fill it.
   const { context, page, errors } = await openPage(browser, VIEWPORTS[1], { reducedMotion: 'reduce' });
