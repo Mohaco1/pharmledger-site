@@ -4,7 +4,8 @@
   "description": "Static landing page. Dev-only tooling for visual QA; nothing here ships to the site.",
   "type": "module",
   "scripts": {
-    "qa": "node scripts/scrollshot.mjs"
+    "qa": "node scripts/scrollshot.mjs",
+    "qa:overflow": "node scripts/overflow-sweep.mjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"
