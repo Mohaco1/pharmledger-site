@@ -229,13 +229,29 @@
   .nav-drawer a:last-child { border-bottom: 0; }
   .nav-drawer a.is-active { font-weight: 600; box-shadow: inset 2px 0 0 var(--teal); padding-left: 12px; }
   @media (max-width: 859.98px) {
-    .header-inner { grid-template-columns: 1fr auto; }
+    /* minmax(0, 1fr): the brand column may shrink, so the header never pushes the page wider than the screen. */
+    .header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+    .brand { min-width: 0; }
+    .nav-toggle { width: 44px; height: 44px; }
+    .btn.header-cta { min-height: 44px; height: 44px; }
     .seg-track { display: none; }
     .nav-toggle { display: inline-flex; }
     .header-cta .cta-arrow { display: none; }
   }
   @media (min-width: 860px) {
     .nav-drawer { display: none !important; }
+  }
+  /* Narrow phones (Galaxy Fold 344px, iPhone SE 320px): tighten the header so logo, Request demo and menu all fit. */
+  @media (max-width: 379.98px) {
+    .site-header .wrap { padding-left: 16px; padding-right: 16px; }
+    .brand { gap: 7px; font-size: 16px; }
+    .brand svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .header-right { gap: 6px; }
+    .btn.header-cta { padding: 0 11px; }
+  }
+  @media (max-width: 339.98px) {
+    /* Below 340px the wordmark gives way to the logo; the link keeps its "PharmLedger home" name. */
+    .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   }
   @media (prefers-reduced-motion: reduce) {
     header.site-header, .seg-thumb, .seg-track a, .nav-toggle svg line { transition: none !important; }
@@ -913,6 +929,7 @@
     border-radius: 2px;
     margin-top: 2px;
   }
+  .nsw-row > div { min-width: 0; overflow-wrap: break-word; }
   .nsw-row h3 {
     margin: 0 0 5px;
     font-size: 16px;
@@ -1397,6 +1414,11 @@
     .scope-long { display: none; }
   }
   .p-seg button { white-space: nowrap; }
+  /* Under 360px the two A4 tab labels share the row and wrap inside their tabs instead of widening the page. */
+  @media (max-width: 359.98px) {
+    #paper .p-seg { display: flex; }
+    #paper .p-seg button { flex: 1 1 0; min-width: 0; min-height: 44px; white-space: normal; line-height: 1.25; }
+  }
   #a4-signoff-btn[hidden] { display: none !important; }
   .install-note { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
   .install-note[hidden] { display: none; }
@@ -1406,9 +1428,9 @@
   }
 
   @media (max-width: 920px) {
-    .hero-grid, .install-box, .paper-grid { grid-template-columns: 1fr; }
+    .hero-grid, .install-box, .paper-grid { grid-template-columns: minmax(0, 1fr); }
     .promise-grid { grid-template-columns: 1fr; }
-    .nsw-grid { grid-template-columns: 1fr; }
+    .nsw-grid { grid-template-columns: minmax(0, 1fr); }
     .shift-row { grid-template-columns: 1fr; gap: 4px; }
     .shift-arrow { justify-content: flex-start; }
   }
@@ -1638,8 +1660,20 @@
   .lc-row-sub { margin-top: 4px; font-size: 14px; color: var(--ink-2); line-height: 1.45; }
   .lc-foot { margin-top: 12px; font-size: 12px; color: var(--mute); letter-spacing: 0.03em; }
   @media (max-width: 920px) {
-    .loop { grid-template-columns: 1fr; }
+    .loop { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .loop-stage { min-height: 0; }
+    /* One column: heading, progress, the step itself, then Previous/Next, then Play. */
+    .loop-left { display: contents; }
+    .loop .wt-head { order: 1; }
+    .loop .wt-dots { order: 2; }
+    .loop .loop-stage { order: 3; }
+    .loop .wt-nav { order: 4; }
+    .loop .loop-ctl { order: 5; }
+  }
+  .phone-reveal { display: none; }
+  @media (max-width: 920px) {
+    .phone-reveal { display: inline-flex; margin-top: 18px; min-height: 44px; }
+    .phone-stage:not(.is-open) { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .loop-card.card-in { animation: none; }
@@ -2167,6 +2201,9 @@
   .df-submit { width: 100%; }
   .df-privacy { margin-top: -6px; text-align: center; }
   .df-submit:disabled { opacity: 0.7; cursor: progress; }
+  /* Spam trap: off-screen, never focusable, hidden from assistive tech. */
+  .df-trap { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .demo-form { position: relative; }
   .df-status { margin: 0; font-size: 14.5px; line-height: 1.45; padding: 10px 12px; border: 1px solid var(--hair-strong); border-radius: 2px; color: var(--ink-2); }
   .df-status[data-tone="ok"] { color: var(--ok); background: var(--ok-bg); border-color: rgba(21, 128, 61, 0.32); }
   .df-status[data-tone="bad"] { color: var(--bad); background: var(--bad-bg); border-color: rgba(185, 28, 28, 0.32); }
@@ -2341,6 +2378,8 @@
           <span class="trust-item">Proprietor-only</span>
           <span class="trust-item">B&amp;W A4 inspection print</span>
         </div>
+        <!-- Phones already see Today in the peek above, so the full interactive phone waits behind this button (desktop always shows it). -->
+        <button type="button" class="btn btn-secondary phone-reveal" id="phone-reveal" aria-expanded="false" aria-controls="phone-stage">Try the interactive phone</button>
       </div>
 
       <!-- LIVE INTERACTIVE PHONE PREVIEW -->
@@ -2552,7 +2591,8 @@
   </section>
 
   <!-- FOUNDER: signed statement brought forward (12 Dec 2026). Photo slot: put a real photo in .fn-photo as
-       <img src="assets/ali-mohanna.jpg" alt="Ali Mohanna" width="96" height="96" />; until then the initials show. -->
+       <img src="assets/ali-mohanna.jpg" alt="Ali Mohanna" width="96" height="96" /> and remove aria-hidden from .fn-photo;
+       the slot is a fixed 96px (60px on phones) circle, so the photo causes no layout shift. Until then the initials show. -->
   <section class="open-sec founder-sec" id="founder">
     <div class="wrap">
       <figure class="founder-note">
@@ -2693,25 +2733,34 @@
         <p class="sec-sub">A 10-minute walkthrough with Ali, on a sample NSW pharmacy. You're welcome to bring a pharmacy partner.</p>
       </div>
 
-      <form class="demo-form" id="demo-form" novalidate data-endpoint="">
+      <!-- DEMO FORM CONFIGURATION (see DEMO-FORM.md). Set exactly one of these when the owner provides it:
+           data-endpoint = an HTTPS URL that accepts a JSON POST {name, email, topic, page, requestId, sentAt}
+                           from this site's origin and answers 2xx only once the request is stored or delivered.
+           data-mailto   = an inbox address. The visitor's own email app opens and they must press Send themselves.
+           Both empty: nothing is sent and the visitor is told so, with what they typed kept. -->
+      <form class="demo-form" id="demo-form" novalidate data-endpoint="" data-mailto="">
         <div class="df-head">
           <h3>Request a private demo</h3>
           <p>A 10-minute walkthrough, at a time that suits you.</p>
         </div>
         <div class="df-field">
           <label for="demo-name">Your name</label>
-          <input id="demo-name" name="name" type="text" autocomplete="name" required aria-describedby="demo-name-err" />
+          <input id="demo-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="demo-name-err" />
           <p class="df-err" id="demo-name-err" hidden>Add your name so Ali knows who to reply to.</p>
         </div>
         <div class="df-field">
           <label for="demo-email">Email</label>
-          <input id="demo-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="demo-email-err" />
+          <input id="demo-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" spellcheck="false" autocapitalize="off" aria-describedby="demo-email-err" />
           <p class="df-err" id="demo-email-err" hidden>Add an email address like name@pharmacy.com.au.</p>
         </div>
         <div class="df-field">
           <label for="demo-topic">Anything you'd like to see? <span class="df-opt">Optional</span></label>
-          <textarea id="demo-topic" name="topic" rows="3" aria-describedby="demo-topic-hint"></textarea>
+          <textarea id="demo-topic" name="topic" rows="3" maxlength="1000" aria-describedby="demo-topic-hint"></textarea>
           <p class="df-hint" id="demo-topic-hint">No patient details, please.</p>
+        </div>
+        <div class="df-trap" aria-hidden="true">
+          <label for="demo-fax">Leave this empty</label>
+          <input id="demo-fax" name="fax_number" type="text" tabindex="-1" autocomplete="off" />
         </div>
         <button type="submit" class="btn btn-primary btn-lg df-submit" id="demo-submit">Request a private demo</button>
         <p class="df-hint df-privacy">Used only to arrange your demo.</p>
@@ -3739,10 +3788,20 @@
       });
     });
 
-    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // Sensible, not exhaustive: one @, no spaces, a dotted domain with a 2+ letter ending, and length limits.
+    const validEmail = (v) => {
+      if (v.length > 254 || /\s/.test(v)) return false;
+      const at = v.lastIndexOf('@');
+      if (at < 1 || at !== v.indexOf('@')) return false;
+      const local = v.slice(0, at), domain = v.slice(at + 1);
+      if (local.length > 64 || local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
+      return /^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(domain);
+    };
+    const LIMITS = { name: 100, email: 254, topic: 1000 };
+    const clean = (v) => v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
     const rules = [
-      [name, () => name.value.trim().length > 0],
-      [email, () => EMAIL_RE.test(email.value.trim())]
+      [name, () => { const v = clean(name.value); return v.length > 0 && v.length <= LIMITS.name; }],
+      [email, () => validEmail(clean(email.value))]
     ];
     const setErr = (input, bad) => {
       const err = document.getElementById(input.id + '-err');
@@ -3754,38 +3813,77 @@
       input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true' && ok()) setErr(input, false); });
     });
     const say = (msg, tone) => { status.textContent = msg; status.dataset.tone = tone || ''; status.hidden = !msg; };
+    const trap = document.getElementById('demo-fax');
+    const LABEL = submit.textContent;
+    let sending = false;
+    const busy = (on) => {
+      sending = on;
+      submit.disabled = on;
+      submit.textContent = on ? 'Sending…' : LABEL;
+      form.setAttribute('aria-busy', String(on));
+    };
+    const newId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+    let requestId = newId();
+    // A changed request gets a new id; a retry of the same words keeps it, so the receiver can drop duplicates.
+    [name, email, topic].forEach((el) => el.addEventListener('input', () => { if (!sending) requestId = newId(); }));
+    const FAIL_RETRY = 'That didn\'t send, and what you typed is still here. Please try again.';
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (sending) return;
       let first = null;
       rules.forEach(([input, ok]) => { const bad = !ok(); setErr(input, bad); if (bad && !first) first = input; });
       if (first) { say(''); first.focus(); return; }
-      const data = { name: name.value.trim(), email: email.value.trim(), topic: topic.value.trim(), page: 'pharmledger.com.au' };
+      if (clean(topic.value).length > LIMITS.topic) { say('Please keep the note under ' + LIMITS.topic + ' characters.', 'bad'); topic.focus(); return; }
+      const data = { name: clean(name.value), email: clean(email.value), topic: clean(topic.value), page: 'pharmledger.com.au', requestId: requestId, sentAt: new Date().toISOString() };
       const endpoint = (form.dataset.endpoint || '').trim();
       const mailto = (form.dataset.mailto || '').trim();
-      if (endpoint) {
-        submit.disabled = true;
-        say('Sending…');
+      // Filled only by bots. Nothing is sent, and nothing claims it was.
+      if (trap && trap.value) { say(FAIL_RETRY, 'bad'); return; }
+      if (endpoint && /^https:\/\//i.test(endpoint)) {
+        if (navigator.onLine === false) { say('You seem to be offline, so nothing was sent. What you typed is still here; try again once you\'re connected.', 'bad'); return; }
+        busy(true);
+        say('Sending your request…');
+        const ctl = window.AbortController ? new AbortController() : null;
+        const timer = ctl ? setTimeout(() => ctl.abort(), 15000) : 0;
         try {
-          const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const res = await fetch(endpoint, { method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined });
+          if (res.status === 429) { say('Too many requests just now, so this one wasn\'t sent. What you typed is still here; please try again in a few minutes.', 'bad'); return; }
+          if (res.status >= 400 && res.status < 500) { say('The request wasn\'t accepted. Check your name and email, then try again.', 'bad'); return; }
+          if (!res.ok) { say(FAIL_RETRY, 'bad'); return; }
+          const firstName = data.name.split(/\s+/)[0];
           form.reset();
-          say('Thanks, ' + data.name.split(' ')[0] + '. Ali will email you to find a time.', 'ok');
+          requestId = newId();
+          say('Thanks, ' + firstName + '. Your request has been received, and Ali will email you to find a time.', 'ok');
         } catch (err) {
-          say('That didn\'t send. Check your connection and try again.', 'bad');
+          say(err && err.name === 'AbortError' ? 'That took too long, so it may not have sent. What you typed is still here; please try again.' : FAIL_RETRY, 'bad');
         } finally {
-          submit.disabled = false;
+          if (timer) clearTimeout(timer);
+          busy(false);
         }
         return;
       }
-      if (mailto) {
+      if (mailto && /^[^\s@?&#]+@[^\s@?&#]+\.[a-z]{2,}$/i.test(mailto)) {
         const body = 'Name: ' + data.name + '\nEmail: ' + data.email + (data.topic ? '\nWould like to see: ' + data.topic : '');
         window.location.href = 'mailto:' + mailto + '?subject=' + encodeURIComponent('PharmLedger private demo') + '&body=' + encodeURIComponent(body);
-        say('Your email app should open with the request ready to send.', 'ok');
+        say('Your email app should open with the request written out. It isn\'t sent until you press Send there. If no email app opened, write to ' + mailto + '.', '');
         return;
       }
-      // No endpoint configured yet: say so plainly rather than pretend it was sent.
-      say('Demo requests aren\'t connected yet, so nothing was sent. Please try again soon.', 'bad');
+      // Not configured yet: say so plainly rather than pretend it was sent, and keep what they typed.
+      say('Demo requests aren\'t connected yet, so nothing was sent. What you typed is still here.', 'bad');
+    });
+  })();
+
+  (function phoneReveal() {
+    const btn = document.getElementById('phone-reveal');
+    const stage = document.getElementById('phone-stage');
+    if (!btn || !stage) return;
+    btn.addEventListener('click', () => {
+      const open = !stage.classList.contains('is-open');
+      stage.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Hide the interactive phone' : 'Try the interactive phone';
+      if (open) stage.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     });
   })();
 

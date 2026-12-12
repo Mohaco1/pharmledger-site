@@ -66,7 +66,7 @@ async function openPage(browser, vp, opts = {}) {
   const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1, reducedMotion: opts.reducedMotion || 'no-preference' });
   const page = await context.newPage();
   const errors = [];
-  page.on('console', (m) => { if (m.type() === 'error') errors.push('console.error: ' + m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error') errors.push('console.error: ' + m.text() + (m.location() && m.location().url ? ' @ ' + m.location().url : '')); });
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
   await page.goto(BASE, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
@@ -121,6 +121,18 @@ async function interactions(page, vp, errors) {
   check(!pub.words.length && !pub.appLinks && !pub.qr && pub.demoLinks.includes('Request demo') && pub.demoLinks.includes('Request a private demo'),
     `${tag} private-demo only: 0 self-serve words ${JSON.stringify(pub.words)}, ${pub.appLinks} app links, QR/install ${pub.qr}; demo links: ${pub.demoLinks.join(' · ')}`);
 
+  // Phones (<= 920px) see Today in the peek, so the full interactive phone waits behind "Try the interactive phone".
+  if (vp.width <= 920) {
+    const before = await page.evaluate(() => ({ stage: getComputedStyle(document.getElementById('phone-stage')).display, btn: document.getElementById('phone-reveal').getAttribute('aria-expanded') }));
+    await page.click('#phone-reveal'); await page.waitForTimeout(500);
+    const after = await page.evaluate(() => ({ stage: getComputedStyle(document.getElementById('phone-stage')).display, btn: document.getElementById('phone-reveal').getAttribute('aria-expanded'), label: document.getElementById('phone-reveal').textContent }));
+    check(before.stage === 'none' && before.btn === 'false' && after.stage !== 'none' && after.btn === 'true' && /Hide/.test(after.label),
+      `${tag} hero phone: collapsed on phones until "Try the interactive phone" (${before.stage} -> ${after.stage}, aria-expanded ${before.btn} -> ${after.btn})`);
+  } else {
+    const d = await page.evaluate(() => ({ stage: getComputedStyle(document.getElementById('phone-stage')).display, btn: getComputedStyle(document.getElementById('phone-reveal')).display }));
+    check(d.stage !== 'none' && d.btn === 'none', `${tag} hero phone: always shown on desktop, no expand button (${JSON.stringify(d)})`);
+  }
+
   // Hero phone tabs
   const seen = [];
   for (const scr of ['reviews', 'actions', 'inspect', 'more', 'today']) {
@@ -163,7 +175,12 @@ async function interactions(page, vp, errors) {
     await page.screenshot({ path: path.join(OUT, `${tag}-walkthrough-${i + 1}.png`) });
   }
   const quiet = await page.evaluate(() => document.getElementById('loop-panel-3').innerText.replace(/\s+/g, ' '));
-  check(Math.abs(wtTop) < 90 && steps.every(Boolean) && counts[0] === '1 of 4 · Spot an issue' && /^4 of 4/.test(counts[3]) && /Nothing overdue\./.test(quiet) && /Closed 12 Dec/.test(quiet),
+  // Phones: heading, progress, the step, Previous/Next, Play, from top to bottom.
+  if (vp.width <= 920) {
+    const order = await page.evaluate(() => ['.sec-head h2', '#wt-count', '.wt-dots', '.loop-stage', '#wt-next', '#loop-play'].map((q) => Math.round(document.querySelector('#walkthrough ' + q).getBoundingClientRect().top)));
+    check(order.every((t, i) => i === 0 || t > order[i - 1]), `${tag} walkthrough order on phones: heading, progress, step, Prev/Next, Play (tops ${order.join(' < ')})`);
+  }
+  check(Math.abs(wtTop) < 90 && steps.every(Boolean) && counts[0] === '1 of 4 · Spot an issue' && /^4 of 4/.test(counts[3]) && /Nothing overdue\./.test(quiet) && /\bclosed 12 Dec\b/i.test(quiet),
     `${tag} walkthrough: ${JSON.stringify(counts)}, "See how it works" lands (top ${wtTop}px), 4 steps each show one panel with loaded photos ${JSON.stringify(steps)}`);
 
   // A4 sign-off toggle + Locum tab
@@ -206,11 +223,113 @@ async function interactions(page, vp, errors) {
     && e1.name && e1.email && e1.focus === 'demo-name' && !e2.name && !e2.email && !vis1,
     `${tag} demo form: single/multi pre-fill (${f1.topic.slice(0, 16)}… / ${f2.slice(0, 15)}…), lands at ${f1.top}px focused, typed words kept, both inline errors then cleared`);
   await page.screenshot({ path: path.join(OUT, `${tag}-form-filled.png`) });
+  if (vp.name === 'mobile') await demoFormMocked(page, tag, errors);
 
   const m = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth);
   check(m <= 0 && errors.length === 0, `${tag} after all interactions: ${Math.max(0, m)}px horizontal overflow, ${errors.length} errors ${errors.splice(0).join(' | ')}`);
 }
 
+
+// Demo form against mocked endpoints only (nothing leaves this machine): every route below is fulfilled by Playwright.
+async function demoFormMocked(page, tag, errors) {
+  const MOCK = 'https://demo-endpoint.invalid/requests';
+  const st = () => page.evaluate(() => { const s = document.getElementById('demo-status'); return { text: s.hidden ? '' : s.textContent, tone: s.dataset.tone || '' }; });
+  const vals = () => page.evaluate(() => ['demo-name', 'demo-email', 'demo-topic'].map((id) => document.getElementById(id).value));
+  const fillAll = async (n = 'Sam Example', e = 'sam@example.com', t = 'Show me the S8 stocktake') => { await page.fill('#demo-name', n); await page.fill('#demo-email', e); await page.fill('#demo-topic', t); };
+  const setCfg = (endpoint, mailto = '') => page.evaluate(([a, b]) => { const f = document.getElementById('demo-form'); f.dataset.endpoint = a; f.dataset.mailto = b; }, [endpoint, mailto]);
+  let hits = [];
+  let reply = async (route) => route.fulfill({ status: 202, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"accepted":true}' });
+  await page.route(MOCK, async (route) => {
+    const req = route.request();
+    if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type, accept' } });
+    hits.push(JSON.parse(req.postData() || '{}'));
+    return reply(route);
+  });
+
+  // 1. Not configured: honest, nothing sent, words kept.
+  await setCfg(''); await fillAll(); await page.click('#demo-submit'); await page.waitForTimeout(100);
+  const c1 = await st(), v1 = await vals();
+  check(/nothing was sent/.test(c1.text) && c1.tone === 'bad' && v1[0] === 'Sam Example' && hits.length === 0, `${tag} demo form (mock): unconfigured says nothing was sent and keeps the words ("${c1.text}")`);
+
+  // 2. Whitespace-only and malformed email rejected before any request.
+  await setCfg(MOCK); await fillAll('   ', 'sam@example', '');
+  await page.click('#demo-submit'); await page.waitForTimeout(100);
+  const e = await page.evaluate(() => ({ n: !document.getElementById('demo-name-err').hidden, m: !document.getElementById('demo-email-err').hidden }));
+  const bad = [];
+  for (const addr of ['sam@@example.com', 'sam example@x.com', 'sam@example.c', '.sam@example.com', 'sam@-x.com']) { await page.fill('#demo-name', 'Sam'); await page.fill('#demo-email', addr); await page.click('#demo-submit'); await page.waitForTimeout(40); if (await page.evaluate(() => document.getElementById('demo-email-err').hidden)) bad.push(addr); }
+  check(e.n && e.m && bad.length === 0 && hits.length === 0, `${tag} demo form (mock): whitespace-only name and 6 malformed emails refused, 0 requests${bad.length ? ' :: accepted ' + bad.join(', ') : ''}`);
+
+  // 3. Genuine acceptance: one request, sending state while it waits, success only after 2xx, form cleared.
+  let release; const gate = new Promise((r) => { release = r; });
+  reply = async (route) => { await gate; return route.fulfill({ status: 202, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"accepted":true}' }); };
+  await fillAll('Sam Example', 'Sam@Example.com.au', '  Show me the S8 stocktake  ');
+  await page.click('#demo-submit');
+  await page.evaluate(() => { const f = document.getElementById('demo-form'); f.requestSubmit(); f.requestSubmit(); }); // double submit while sending
+  await page.waitForTimeout(150);
+  const mid = await page.evaluate(() => ({ dis: document.getElementById('demo-submit').disabled, label: document.getElementById('demo-submit').textContent, busy: document.getElementById('demo-form').getAttribute('aria-busy'), text: document.getElementById('demo-status').textContent }));
+  release(); await page.waitForTimeout(300);
+  const c3 = await st(), v3 = await vals();
+  check(hits.length === 1 && mid.dis && /Sending/.test(mid.label) && mid.busy === 'true' && !/Thanks/.test(mid.text) && /Thanks, Sam\. Your request has been received/.test(c3.text) && c3.tone === 'ok' && v3.join('') === ''
+    && hits[0].name === 'Sam Example' && hits[0].email === 'Sam@Example.com.au' && hits[0].topic === 'Show me the S8 stocktake' && /^[0-9a-f-]{20,}$/i.test(hits[0].requestId),
+    `${tag} demo form (mock): 1 request for 3 submits, "${mid.label}" while waiting, success only after 202, form cleared`);
+
+  // 4. Server error, 4xx and 429: no success, words kept, retry works, same requestId on retry.
+  hits = [];
+  for (const [code, re] of [[500, /didn't send/], [400, /wasn't accepted/], [429, /Too many requests/]]) {
+    reply = async (route) => route.fulfill({ status: code, headers: { 'access-control-allow-origin': '*' }, body: '{}' });
+    await fillAll(); await page.click('#demo-submit'); await page.waitForTimeout(250);
+    const c = await st(), v = await vals();
+    check(re.test(c.text) && c.tone === 'bad' && v[0] === 'Sam Example' && v[2] === 'Show me the S8 stocktake' && !(await page.evaluate(() => document.getElementById('demo-submit').disabled)), `${tag} demo form (mock): HTTP ${code} shows "${c.text}" and keeps the words`);
+  }
+  reply = async (route) => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '*' }, body: '' });
+  await page.click('#demo-submit'); await page.waitForTimeout(200);
+  reply = async (route) => route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{}' });
+  await page.click('#demo-submit'); await page.waitForTimeout(250);
+  const c4 = await st(); const last = hits.slice(-2);
+  check(/received/.test(c4.text) && last.length === 2 && last[0].requestId === last[1].requestId, `${tag} demo form (mock): retry after a failure succeeds and reuses the request id`);
+
+  // 5. Network failure and offline.
+  reply = async (route) => route.abort('failed');
+  await fillAll(); await page.click('#demo-submit'); await page.waitForTimeout(250);
+  const c5 = await st();
+  await page.context().setOffline(true);
+  hits = [];
+  await page.click('#demo-submit'); await page.waitForTimeout(150);
+  const c6 = await st(), v6 = await vals();
+  await page.context().setOffline(false);
+  check(/didn't send/.test(c5.text) && /offline/.test(c6.text) && hits.length === 0 && v6[0] === 'Sam Example', `${tag} demo form (mock): network failure and offline both say nothing was sent and keep the words`);
+
+  // 6. Spam trap: a filled hidden field sends nothing and claims nothing.
+  reply = async (route) => route.fulfill({ status: 202, headers: { 'access-control-allow-origin': '*' }, body: '{}' });
+  await page.evaluate(() => { document.getElementById('demo-fax').value = 'bot'; });
+  await page.click('#demo-submit'); await page.waitForTimeout(150);
+  const c7 = await st(); await page.evaluate(() => { document.getElementById('demo-fax').value = ''; });
+  const trap = await page.evaluate(() => { const t = document.getElementById('demo-fax'); const r = t.getBoundingClientRect(); return { off: r.right < 0 || r.left > innerWidth, tab: t.tabIndex, hidden: t.closest('[aria-hidden="true"]') !== null }; });
+  check(hits.length === 0 && !/received/.test(c7.text) && trap.off && trap.tab === -1 && trap.hidden, `${tag} demo form (mock): spam trap off-screen, unfocusable, hidden from screen readers; filled trap sends nothing`);
+
+  // 7. Input limits and safe output: limits on the fields, markup in a name is shown as text, never parsed.
+  const lim = await page.evaluate(() => ['demo-name', 'demo-email', 'demo-topic'].map((id) => document.getElementById(id).maxLength));
+  await fillAll('<img src=x onerror="window.__xss=1">Sam', 'sam@example.com', 'x');
+  await page.click('#demo-submit'); await page.waitForTimeout(250);
+  const xss = await page.evaluate(() => ({ flag: window.__xss === 1, imgs: document.querySelectorAll('#demo-status img').length, text: document.getElementById('demo-status').textContent }));
+  check(lim.join(',') === '100,254,1000' && !xss.flag && xss.imgs === 0 && /Thanks, <img/.test(xss.text), `${tag} demo form (mock): maxlength 100/254/1000, markup in a name stays plain text`);
+
+  // 8. Mailto fallback is honest that the visitor must press Send.
+
+  await setCfg('', 'requests@example.invalid');
+  await fillAll();
+  await page.click('#demo-submit'); await page.waitForTimeout(200);
+  const c8 = await st();
+  check(/isn't sent until you press Send/.test(c8.text) && c8.tone !== 'ok', `${tag} demo form (mock): mailto fallback says it isn't sent until the visitor presses Send ("${c8.text}")`);
+  await setCfg('', '');
+  await page.unroute(MOCK);
+  // The browser logs each refused mock request (500/400/429/network) as a console error. Those are the failures this
+  // block causes on purpose; drop exactly those, by their mock URL, and keep every other error for the final check.
+  const mine = errors.filter((x) => x.includes(MOCK));
+  for (const x of mine) errors.splice(errors.indexOf(x), 1);
+  check(mine.length === 5, `${tag} demo form (mock): the 5 deliberate failures were the only resource errors logged (${mine.length})`);
+  await page.fill('#demo-name', ''); await page.fill('#demo-email', ''); await page.fill('#demo-topic', '');
+}
 
 // ---- run -----------------------------------------------------------------
 fs.mkdirSync(OUT, { recursive: true });
@@ -236,7 +355,7 @@ try {
         };
       });
       const problems = [];
-      if (Math.max(m.sw, m.bw) > m.iw + 1) problems.push(`horizontal overflow ${Math.max(m.sw, m.bw)} > ${m.iw}`);
+      if (Math.max(m.sw, m.bw) > m.iw) problems.push(`horizontal overflow ${Math.max(m.sw, m.bw)} > ${m.iw}`);
       if (errors.length) problems.push(errors.splice(0).join(' | '));
       if (m.fontsStatus !== 'loaded' || !m.sans || !m.mono) problems.push(`fonts not loaded (status=${m.fontsStatus}, DM Sans=${m.sans}, Plex Mono=${m.mono})`);
       if (vp.name === 'desktop' && (pct === 0 || pct === 100)) {
@@ -272,5 +391,5 @@ try {
 }
 
 const failed = results.filter((r) => !r).length;
-console.log(failed ? `=== SCROLLSHOT: ${failed} FAIL of ${results.length}` : `=== SCROLLSHOT: ALL PASS (${results.length} checks, 10 checkpoints + interactive states)`);
+console.log(failed ? `=== SCROLLSHOT: ${failed} FAIL of ${results.length}` : `=== SCROLLSHOT: ALL PASS (${results.length} checks, ${VIEWPORTS.length * STOPS.length} checkpoints + interactive states)`);
 process.exit(failed ? 1 : 0);
