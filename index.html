@@ -2216,6 +2216,7 @@
   /* Spam trap: off-screen, never focusable, hidden from assistive tech. */
   .df-trap { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
   .demo-form { position: relative; }
+  .df-off { margin-top: 8px; font-size: 0.9rem; color: var(--ink-2, #3a4150); }
   .df-status { margin: 0; font-size: 14.5px; line-height: 1.45; padding: 10px 12px; border: 1px solid var(--hair-strong); border-radius: 2px; color: var(--ink-2); }
   .df-status[data-tone="ok"] { color: var(--ok); background: var(--ok-bg); border-color: rgba(21, 128, 61, 0.32); }
   .df-status[data-tone="bad"] { color: var(--bad); background: var(--bad-bg); border-color: rgba(185, 28, 28, 0.32); }
@@ -2587,7 +2588,7 @@
           <article class="reg-card">
             <div class="reg-num">A4 packs for any period &amp; dated photos</div>
             <div class="reg-strip"><span class="reg-seg" aria-label="Evidence pack period"><span>3m</span><span>6m</span><span class="on">12m</span><span>All</span></span><span class="reg-stamp">04 DEC 2026 · WATTLE GROVE</span></div>
-            <p>Print only the period you need, with every premises photo date-stamped on your phone as it is taken.</p>
+            <p>Print only the period you need, with every premises photo date-stamped on your phone when you add it.</p>
           </article>
           <article class="reg-card">
             <div class="reg-num">Calendar &amp; WhatsApp handover</div>
@@ -2656,7 +2657,7 @@
     <div class="wrap">
       <div class="quote-inner">
         <p class="quote-text">Built for the three minutes between finishing the last script and locking the dispensary door.</p>
-        <div class="quote-cap">Designed by a practising NSW community pharmacist: calm enough to use every week, thorough enough to hand straight to an inspector.</div>
+        <div class="quote-cap">Designed by a practising NSW community pharmacist: calm enough to use every week, with an A4 pack ready to print for inspection day.</div>
       </div>
     </div>
   </section>
@@ -2666,7 +2667,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Grounded in current NSW community pharmacy rules.</h2>
-        <p class="sec-sub">Built specifically around NSW Medicines, Poisons and Therapeutic Goods requirements rather than generic overseas checklists. Where a date or record is set by law, PharmLedger names the section; spot-checks and the A4 pack are good-practice tools, not legal requirements.</p>
+        <p class="sec-sub">Built specifically around NSW Medicines, Poisons and Therapeutic Goods requirements rather than generic overseas checklists. Where a date or record is set by law, PharmLedger names the law it comes from (section numbers are still being checked against the official text); spot-checks and the A4 pack are good-practice tools, not legal requirements.</p>
       </div>
       <div class="nsw-grid">
         <div class="nsw-row">
@@ -2756,6 +2757,7 @@
         <div class="df-head">
           <h3>Request a private demo</h3>
           <p>A 10-minute walkthrough, at a time that suits you.</p>
+          <p class="df-off" id="df-off">Demo requests can’t be sent from this page yet. Nothing you type here is sent anywhere.</p>
         </div>
         <div class="df-field">
           <label for="demo-name">Your name</label>
@@ -3057,11 +3059,11 @@
       `;
     } else if (state.screen === 'ask') {
       const items = state.askMode === 'pharmacy' ? [
-        { q: 'Who can witness an S8 destruction?', a: 'Requires an independent pharmacist, medical practitioner or nurse practitioner not employed or engaged at this pharmacy, not family, and with no financial interest in it (Regulation 2026, s 148(2)(a)(i)) — none of your active staff list can witness here.' },
+        { q: 'Who can witness an S8 destruction?', a: 'Requires an independent pharmacist, medical practitioner or nurse practitioner not employed or engaged at this pharmacy, not family, and with no financial interest in it — none of your active staff list can witness here.' },
         { q: 'What is overdue right now?', a: '0 overdue actions · 1 open action: the technician fitted a new fridge door seal on 7 Dec, so confirm the repair by tomorrow, 13 Dec.' }
       ] : [
         { q: 'Electronic publications for locums', a: 'The Locum Day-1 Sheet lists where your reference texts are, such as eTG, AMH and AusDI/MIMS, and how a locum gets in. Check the current NSW rules for which texts you must hold.' },
-        { q: 'S8 stocktake frequency (Nov 2026)', a: 'Schedule 8 stocktakes are required at least every 3 months under the Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), s 111 (commenced 5 Nov 2026).' }
+        { q: 'S8 stocktake frequency (Nov 2026)', a: 'Schedule 8 stocktakes are required at least every 3 months under the Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), which commenced on 5 Nov 2026.' }
       ];
       body.innerHTML = `
         <div class="p-band micro-grid">
@@ -3305,7 +3307,7 @@
         <div class="a4-sec">
           <div class="a4-sec-title mono">Reference texts access</div>
           <table class="a4-table">
-            <tr><td><strong>eTG, AMH, AusDI/MIMS, NSW Schedules &amp; Legislation</strong> · Bookmarked on Dispensary PC 1 &amp; PC 2; locum workstation licence active; on-premises login folder in dispensary if prompted.</td><td class="mono">Mandatory</td></tr>
+            <tr><td><strong>eTG, AMH, AusDI/MIMS, NSW Schedules &amp; Legislation</strong> · Bookmarked on Dispensary PC 1 &amp; PC 2; locum workstation licence active; on-premises login folder in dispensary if prompted.</td><td class="mono">Reference</td></tr>
           </table>
         </div>
 
@@ -3791,6 +3793,8 @@
   (function demoRequest() {
     const form = document.getElementById('demo-form');
     if (!form) return;
+    // 12 Dec: say before the form, not only after Send, when no destination is set (DEMO-FORM.md).
+    { const off = document.getElementById('df-off'); const ep = (form.dataset.endpoint || '').trim(), mt = (form.dataset.mailto || '').trim(); if (off && ((ep && /^https:\/\//i.test(ep)) || mt)) off.remove(); }
     const name = document.getElementById('demo-name');
     const email = document.getElementById('demo-email');
     const topic = document.getElementById('demo-topic');
