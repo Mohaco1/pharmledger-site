@@ -7,14 +7,17 @@
 // pageerror, web fonts loaded (document.fonts.ready + DM Sans / IBM Plex Mono),
 // and saves a screenshot to qa-shots/ (git-ignored). On desktop it also checks
 // that the 2px brass scroll hairline grows from 0% to 100% and that the
-// segmented-track header is intact and unclipped. At both viewports it then
-// taps through the interactive states: hero phone tabs, the 4-step fridge-seal
-// walkthrough, the A4 sign-off toggle, and the demo form (topic pre-fill from
-// the proprietor cards, inline errors, never overwriting typed words). It also
-// checks the private-demo page carries no public self-serve links or QR code.
+// segmented-track header is intact and unclipped. At every viewport it then checks the hero's first screen (audience,
+// job, benefit and the private-demo step, via lib/first-screen.mjs), the quiet week beside one exception, the 8 straight
+// answers, the hero CTAs, the 4-screen walkthrough, the static signed A4 record, and the demo form (topic pre-fill from
+// the proprietor cards, inline errors, never overwriting typed words, mocked endpoints). It also checks the
+// private-demo page carries no public self-serve links or QR code.
+// 12 Dec 2026 (landing candidates): the home page is now candidate A. Checks tied to removed content (interactive hero
+// phone, dock tabs, Today peek, autoplay, A4 sign-off toggle and Locum tab, phone-screen story sources) were replaced;
+// each replacement is marked in place and listed in the pilot folder's site/COMPARISON.md.
 // Site checks (12 Dec 2026 website review): no third-party requests (fonts are self-hosted), favicon / robots / sitemap /
 // share image served, JSON-LD parses, the fictional fridge-seal story agrees with itself everywhere (weekday of every
-// "Ddd N Dec" date, A4 vs phone spot-check status, closed counts, service-gated rows), and the Terms/Privacy notice keeps
+// "Ddd N Dec" date, due date, waiting line, one action, signed record, no ungated services), and the Terms/Privacy notice keeps
 // Tab inside and gives focus back to the footer button that opened it.
 //
 // The page is served from the repo root by a tiny built-in static server.
@@ -25,6 +28,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { firstScreen } from './lib/first-screen.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'qa-shots');
@@ -126,43 +130,40 @@ async function interactions(page, vp, errors) {
   check(!pub.words.length && !pub.appLinks && !pub.qr && pub.demoLinks.includes('Request demo') && pub.demoLinks.includes('Request a private demo'),
     `${tag} private-demo only: 0 self-serve words ${JSON.stringify(pub.words)}, ${pub.appLinks} app links, QR/install ${pub.qr}; demo links: ${pub.demoLinks.join(' · ')}`);
 
-  // Phones (<= 920px) see Today in the peek, so the full interactive phone waits behind "Try the interactive phone".
-  if (vp.width <= 920) {
-    const before = await page.evaluate(() => ({ stage: getComputedStyle(document.getElementById('phone-stage')).display, btn: document.getElementById('phone-reveal').getAttribute('aria-expanded') }));
-    await page.click('#phone-reveal'); await page.waitForTimeout(500);
-    const after = await page.evaluate(() => ({ stage: getComputedStyle(document.getElementById('phone-stage')).display, btn: document.getElementById('phone-reveal').getAttribute('aria-expanded'), label: document.getElementById('phone-reveal').textContent }));
-    check(before.stage === 'none' && before.btn === 'false' && after.stage !== 'none' && after.btn === 'true' && /Hide/.test(after.label),
-      `${tag} hero phone: collapsed on phones until "Try the interactive phone" (${before.stage} -> ${after.stage}, aria-expanded ${before.btn} -> ${after.btn})`);
-  } else {
-    const d = await page.evaluate(() => ({ stage: getComputedStyle(document.getElementById('phone-stage')).display, btn: getComputedStyle(document.getElementById('phone-reveal')).display }));
-    check(d.stage !== 'none' && d.btn === 'none', `${tag} hero phone: always shown on desktop, no expand button (${JSON.stringify(d)})`);
-  }
+  // [Changed 12 Dec 2026, landing candidates: the interactive hero phone, its 5 dock tabs and the Today peek were removed.]
+  // Hero first screen (scripted, lib/first-screen.mjs): audience, job, benefit and the private-demo step all fully inside
+  // the first viewport, at every viewport size this script runs.
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(200);
+  const fs1 = await page.evaluate(firstScreen);
+  check(fs1.allFour && fs1.headerDemo, `${tag} hero first screen: audience ${fs1.audience}, job ${fs1.job} ("${fs1.h1}"), benefit ${fs1.benefit}, private-demo step ${fs1.nextStep}, header demo ${fs1.headerDemo} (${fs1.words} words)`);
 
-  // Hero phone tabs
-  const seen = [];
-  for (const scr of ['reviews', 'actions', 'inspect', 'more', 'today']) {
-    await page.click(`.p-dock button[data-screen="${scr}"]`);
-    await frames(page);
-    seen.push(await page.evaluate((s) => document.querySelector(`.p-dock button[data-screen="${s}"]`).getAttribute('aria-selected') === 'true' && document.getElementById('phone-body').innerText.trim().length > 20, scr));
-  }
-  check(seen.every(Boolean), `${tag} hero phone: 5 dock tabs switch screens ${JSON.stringify(seen)}`);
-
-  // Hero (12 Dec design sprint): the compact Wattle Grove Today sits under the headline and is above the fold on phones.
-  await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(200);
-  const peek = await page.evaluate(() => {
-    const el = document.getElementById('hero-peek'); const r = el.getBoundingClientRect(); const t = el.innerText.replace(/\s+/g, ' ');
-    const line = el.querySelector('.hp-line'); const lr = line ? line.getBoundingClientRect() : { bottom: 1e9 };
-    const rows = [...el.querySelectorAll('.hp-row')].map((b) => b.getBoundingClientRect().bottom);
-    return { shown: r.height > 0, lineFold: lr.bottom <= innerHeight, rowFold: rows.length > 0 && rows[0] <= innerHeight, text: t };
+  // Hero: a quiet week beside one exception (fictional Wattle Grove), both above the fold on phones.
+  const wk = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll('.hero .wk')];
+    return { n: cards.length, text: cards.map((c) => c.innerText.replace(/\s+/g, ' ')), fold: cards.every((c) => { const r = c.getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }) };
   });
-  if (vp.width <= 920) check(peek.shown && peek.lineFold && peek.rowFold && /Nothing overdue\. One follow-up due tomorrow\./.test(peek.text) && /Confirm fridge seal replacement · Tomorrow, 13 Dec/.test(peek.text) && /S8 stocktake · Fri 18 Dec/.test(peek.text),
-    `${tag} hero: Wattle Grove Today above the fold ${JSON.stringify(peek)}`);
-  const cta = await page.evaluate(() => [...document.querySelectorAll('.hero .cta-row a')].map((a) => a.textContent.trim() + (a.classList.contains('btn-primary') ? ' (primary)' : '')).join(' | '));
-  check(cta === 'See how it works (primary) | Request a private demo', `${tag} hero CTAs: ${cta}`);
+  check(wk.n === 2 && (vp.width > 920 || wk.fold) && /MON 7 DEC · ONE EXCEPTION/i.test(wk.text[0]) && /Vaccine fridge door seal worn/.test(wk.text[0]) && /Due Sun 13 Dec/.test(wk.text[0]) && /Waiting on: Seal technician · visit booked 7 Dec/.test(wk.text[0])
+    && /MON 14 DEC · A QUIET WEEK/i.test(wk.text[1]) && /Nothing overdue\. Nothing else due until Fri 18 Dec\./.test(wk.text[1]),
+    `${tag} hero: one exception (Mon 7 Dec) beside a quiet week (Mon 14 Dec)${vp.width <= 920 ? ', both above the fold' : ''} ${JSON.stringify(wk.text)}`);
 
-  // See how it works -> 4 sequential steps
+  // [Replaces the 5 dock tabs check] Straight answers: 8 questions, each opens and closes from the keyboard.
+  const qa = [];
+  for (const d of await page.locator('#questions summary').all()) {
+    await d.focus(); await page.keyboard.press('Enter');
+    const open = await d.evaluate((s) => s.parentElement.open && s.parentElement.querySelector('p').getBoundingClientRect().height > 0);
+    await page.keyboard.press('Enter');
+    qa.push(open && !(await d.evaluate((s) => s.parentElement.open)));
+  }
+  const topics = await page.evaluate(() => [...document.querySelectorAll('#questions details')].map((d) => d.dataset.topic).join(','));
+  check(qa.length === 8 && qa.every(Boolean), `${tag} straight answers: ${qa.length} questions open and close with Enter (${topics})`);
+
+  const cta = await page.evaluate(() => [...document.querySelectorAll('.hero .cta-row a')].map((a) => a.textContent.trim() + (a.classList.contains('btn-primary') ? ' (primary)' : '')).join(' | '));
+  check(cta === 'Request a private demo (primary) | See how a week works', `${tag} hero CTAs: ${cta}`);
+
+  // See how a week works -> 4 static screens, Previous / Next (no autoplay)
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.click('.hero a[href="#walkthrough"]');
-  await page.waitForTimeout(900);
+  await page.waitForTimeout(1400);
   const wtTop = await page.evaluate(() => Math.round(document.getElementById('walkthrough').getBoundingClientRect().top));
   const steps = [];
   const counts = [];
@@ -179,30 +180,25 @@ async function interactions(page, vp, errors) {
     }, i));
     await page.screenshot({ path: path.join(OUT, `${tag}-walkthrough-${i + 1}.png`) });
   }
+  const ends = await page.evaluate(() => ({ prev: document.getElementById('wt-prev').disabled, next: document.getElementById('wt-next').disabled }));
   const quiet = await page.evaluate(() => document.getElementById('loop-panel-3').innerText.replace(/\s+/g, ' '));
-  // Phones: heading, progress, the step, Previous/Next, Play, from top to bottom.
+  // Phones: heading, progress, dots, Previous/Next, then the screen, from top to bottom (Next stays put as the screen changes).
   if (vp.width <= 920) {
-    const order = await page.evaluate(() => ['.sec-head h2', '#wt-count', '.wt-dots', '.loop-stage', '#wt-next', '#loop-play'].map((q) => Math.round(document.querySelector('#walkthrough ' + q).getBoundingClientRect().top)));
-    check(order.every((t, i) => i === 0 || t > order[i - 1]), `${tag} walkthrough order on phones: heading, progress, step, Prev/Next, Play (tops ${order.join(' < ')})`);
+    const order = await page.evaluate(() => ['.sec-head h2', '#wt-count', '.wt-dots', '#wt-next', '.loop-stage'].map((q) => Math.round(document.querySelector('#walkthrough ' + q).getBoundingClientRect().top)));
+    check(order.every((t, i) => i === 0 || t > order[i - 1]), `${tag} walkthrough order on phones: heading, progress, dots, Prev/Next, screen (tops ${order.join(' < ')})`);
   }
-  check(Math.abs(wtTop) < 90 && steps.every(Boolean) && counts[0] === '1 of 4 · Spot an issue' && /^4 of 4/.test(counts[3]) && /Nothing overdue\./.test(quiet) && /\bclosed 12 Dec\b/i.test(quiet),
-    `${tag} walkthrough: ${JSON.stringify(counts)}, "See how it works" lands (top ${wtTop}px), 4 steps each show one panel with loaded photos ${JSON.stringify(steps)}`);
+  check(Math.abs(wtTop) < 90 && steps.every(Boolean) && counts[0] === '1 of 4 · Spotted at the site visit' && /^4 of 4 · A quiet week/.test(counts[3]) && ends.next && !ends.prev && /Nothing overdue\./.test(quiet) && /\bclosed 12 Dec\b/i.test(quiet),
+    `${tag} walkthrough: ${JSON.stringify(counts)}, "See how a week works" lands (top ${wtTop}px), 4 screens each show alone with loaded photos, Next disabled on the last ${JSON.stringify(steps)}`);
 
-  // A4 sign-off toggle + Locum tab
-  await page.click('#paper [data-a4="evidence"]');
-  const sealOf = () => page.evaluate(() => { const s = document.getElementById('a4-seal'); return s ? s.className : ''; });
-  const s0 = await sealOf();
-  await page.click('#a4-signoff-btn'); await page.waitForTimeout(250);
-  const s1 = await sealOf();
-  await page.screenshot({ path: path.join(OUT, `${tag}-a4-signed.png`) });
-  await page.click('#a4-signoff-btn'); await page.waitForTimeout(250);
-  const s2 = await sealOf();
-  await page.click('#paper [data-a4="locum"]'); await page.waitForTimeout(150);
-  const locum = await page.evaluate(() => /Locum/i.test(document.getElementById('a4-preview').innerText));
-  await page.click('#paper [data-a4="evidence"]');
-  check(/is-draft/.test(s0) && /is-signed/.test(s1) && /is-draft/.test(s2) && locum,
-    `${tag} A4: sign-off toggles draft -> signed -> draft, Locum Day-1 Sheet tab renders`);
-
+  // [Replaces the A4 sign-off toggle and Locum tab] The record: a static, signed A4 excerpt with both photos loaded.
+  const rec = await page.evaluate(() => {
+    const a = document.querySelector('#record .a4'); const t = a.innerText.replace(/\s+/g, ' ');
+    const imgs = [...a.querySelectorAll('img')];
+    return { t: /Wattle Grove Pharmacy · Evidence Pack/.test(t) && /SIGNED · PROPRIETOR/.test(t) && /Jordan Avery, proprietor/.test(t) && /Patient identifiers: 0/.test(t),
+      imgs: imgs.length === 2 && imgs.every((i) => i.complete && i.naturalWidth > 0 && /grayscale/.test(getComputedStyle(i).filter)), fits: a.scrollWidth <= a.clientWidth + 1, buttons: a.querySelectorAll('button, input').length };
+  });
+  check(rec.t && rec.imgs && rec.fits && rec.buttons === 0, `${tag} record: static signed A4 excerpt, Wattle Grove, 0 patient identifiers, both photos loaded in greyscale, fits the width ${JSON.stringify(rec)}`);
+  await page.screenshot({ path: path.join(OUT, `${tag}-record.png`) });
   // Demo form: pre-fill, inline errors, typed words kept
   await page.click('#proprietors [data-demo-topic="single"]');
   await page.waitForTimeout(900);
@@ -270,42 +266,35 @@ async function siteChecks(browser) {
     `${tag}: favicon, share image, robots, sitemap, font licences served ${JSON.stringify(files)}; head ok (title ${head.title.length}, description ${head.desc.length} chars, JSON-LD ${head.ld})`);
 
   // The fictional fridge-seal story, read from every place that tells it.
+  // [Changed 12 Dec 2026, landing candidates: the phone screens and the interactive A4 that used to tell it were removed.
+  //  It is now told by the hero's two Mondays, the 4 walkthrough screens, the static A4 record and the answers.]
   const texts = [await page.evaluate(() => document.body.innerText)];
-  const screen = async (s) => { await page.click(`.p-dock [data-screen="${s}"]`); await page.waitForTimeout(150); return page.evaluate(() => document.getElementById('phone-body').innerText); };
-  const reviews = await screen('reviews');
-  await page.click('#phone-agenda-btn'); await page.waitForTimeout(150);
-  const agenda = await page.evaluate(() => document.getElementById('phone-body').innerText);
-  const actionsOpen = await screen('actions');
-  await page.click('[data-actions-tab="closed"]'); await page.waitForTimeout(150);
-  const actionsClosed = await page.evaluate(() => document.getElementById('phone-body').innerText);
-  const more = await screen('more'); const inspect = await screen('inspect'); await screen('today');
-  await page.click('#phone-ask-btn'); await page.waitForTimeout(150);
-  const ask = await page.evaluate(() => document.getElementById('phone-body').innerText);
-  await page.click('#paper [data-a4="evidence"]'); await page.waitForTimeout(150);
-  const a4 = await page.evaluate(() => document.getElementById('a4-preview').innerText);
-  await page.click('#paper [data-a4="locum"]'); await page.waitForTimeout(150);
-  const locum = await page.evaluate(() => document.getElementById('a4-preview').innerText);
-  await page.click('#paper [data-a4="evidence"]');
   const walk = await page.evaluate(() => [0, 1, 2, 3].map((n) => document.getElementById('loop-panel-' + n).textContent.replace(/\s+/g, ' ')).join(' | '));
-  texts.push(reviews, agenda, actionsOpen, actionsClosed, more, inspect, ask, a4, locum, walk);
+  const hero = await page.evaluate(() => document.querySelector('.hero .week').innerText.replace(/\s+/g, ' '));
+  const a4 = await page.evaluate(() => document.querySelector('#record').innerText.replace(/\s+/g, ' '));
+  const answers = await page.evaluate(() => document.getElementById('questions').textContent.replace(/\s+/g, ' '));
+  texts.push(walk, hero, a4, answers);
   const all = texts.join('\n');
   const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const wrongDays = [...all.matchAll(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:day|sday|nesday|rsday|urday)?\.?,?[ \t]+(\d{1,2})[ \t]+(Dec|Nov)\b/gi)]
     .filter((m) => WD[new Date(Date.UTC(2026, /dec/i.test(m[3]) ? 11 : 10, Number(m[2]))).getUTCDay()].toLowerCase() !== m[1].slice(0, 3).toLowerCase()).map((m) => m[0]);
   check(wrongDays.length === 0, `${tag} story: every "weekday date" in 2026 is the right weekday (${wrongDays.length ? 'wrong: ' + wrongDays.join(', ') : 'checked ' + [...all.matchAll(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+\d{1,2}\s+(Dec|Nov)\b/g)].length})`);
   const story = {
-    seal: /3 Dec/.test(walk) && /7 Dec/.test(walk) && /closed 12 Dec/i.test(walk) && /14 Dec/.test(walk) && /spotted 3 Dec 2026/.test(a4) && /new seal 7 Dec 2026/.test(a4) && /closed 12 Dec 2026/.test(a4) && /replaced by the technician 7 Dec 2026, repair confirmed 12 Dec 2026/.test(locum),
-    openUntilClosed: /confirm by 13 Dec/.test(actionsOpen) && /13 Dec/.test(ask) && /Tomorrow, 13 Dec/.test(texts[0]),
-    s8: /Fri 18 Dec/.test(texts[0]) && /Due Fri 18 Dec 2026/.test(reviews),
-    pharmacy: /Wattle Grove Pharmacy/.test(a4) && !/Sample NSW Community Pharmacy/.test(all),
-    // The phone shows December's spot-check not done yet, so the A4 can only list an earlier month's results.
-    spotMonth: /Dec 2026 · Script & OTP review/.test(reviews) && /0 of \d+ checked/.test(reviews) && !/\b\d{1,2} Dec 2026 · [^\n]*(scripts|recon|meetings)[^\n]*Satisfactory/i.test(a4) && /30 Nov 2026 · Random S8/.test(a4),
-    // Rows for services the pharmacy doesn't offer (medicinal cannabis here) don't appear, as in the app.
-    gated: /Enabled services: S8 · DAA · OTP · Vaccination/.test(locum) && !/cannabis/i.test(a4),
-    closedCount: (() => { const n = Number((actionsOpen.match(/Closed \((\d+)\)/) || [])[1]); const a = Number((agenda.match(/(\d+) actions? closed in last 30 days/) || [])[1]); return n > 0 && n === a; })(),
-    briefed: /3 of 4/.test(more) && /Briefed: 3 of 4/.test(a4),
+    seal: /Thu 3 Dec/.test(walk) && /Vaccine fridge door seal worn at the lower corner\./.test(walk) && /visit booked 7 Dec/.test(walk) && /Replacement seal fitted 7 Dec; door closes firmly\./.test(walk) && /closed 12 Dec/i.test(walk) && /Mon 14 Dec/.test(walk)
+      && /spotted 3 Dec 2026/.test(a4) && /new seal 7 Dec 2026/.test(a4) && /closed 12 Dec 2026/.test(a4) && /Before · 3 Dec 2026/.test(a4) && /After · 12 Dec 2026/.test(a4),
+    // Replaces openUntilClosed: the action is due Sun 13 Dec everywhere it shows a due date, and waits on the technician.
+    dueAndWaiting: [...all.matchAll(/\bDue (?:Sun )?(\d+) Dec/g)].every((m) => m[1] === '13') && /Due Sun 13 Dec/.test(hero) && /Waiting on: Seal technician · visit booked 7 Dec/.test(hero) && /Waiting on: Seal technician · visit booked 7 Dec/.test(walk),
+    s8: /Fri 18 Dec/.test(texts[0]) && /S8 stocktake/.test(walk) && /every 3 months \(last 18 Sep\)/.test(walk),
+    pharmacy: /Wattle Grove Pharmacy/.test(a4) && !/Sample NSW Community Pharmacy|Wattle Grove South/.test(all),
+    // Replaces gated: the page never lists a service the sample pharmacy doesn't offer (S8 · DAA · OTP · Vaccination).
+    gated: !/cannabis/i.test(all) && /only relevant checks show/.test(answers),
+    // Replaces closedCount: the A4 shows one action raised at the visit, and the walkthrough follows exactly one action.
+    oneAction: /Actions raised 1/.test(a4) && /Actions · Open \(1\)/.test(walk),
+    // Replaces briefed: the visit is signed by the fictional proprietor, never by a real person.
+    signed: /Signed off Jordan Avery, proprietor/.test(a4) && /SIGNED · PROPRIETOR/.test(a4),
+    later: /12 Jun 2027/.test(a4),
   };
-  check(Object.values(story).every(Boolean), `${tag} story: fridge seal 3 -> 7 -> 12 -> 14 Dec, S8 18 Dec, one pharmacy name, spot-check month, service-gated rows, closed counts and briefings agree ${JSON.stringify(story)}`);
+  check(Object.values(story).every(Boolean), `${tag} story: fridge seal 3 -> 7 -> 12 -> 14 Dec, due Sun 13 Dec, S8 Fri 18 Dec (last 18 Sep), one pharmacy name, one action, signed record, retrieved 12 Jun 2027 ${JSON.stringify(story)}`);
   const nsw = await page.evaluate(() => [...document.querySelectorAll('#nsw .nsw-row')].map((r) => r.querySelector('.nsw-badge').textContent.trim() + ' | ' + r.querySelector('h3').textContent.trim()));
   check(nsw.some((r) => /^RECOMMENDED \| Monthly script/.test(r)), `${tag}: NSW rules section labels the monthly spot-check as recommended, not law ${JSON.stringify(nsw)}`);
 
