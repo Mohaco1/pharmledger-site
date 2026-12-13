@@ -194,10 +194,17 @@ async function interactions(page, vp, errors) {
   const rec = await page.evaluate(() => {
     const a = document.querySelector('#record .a4'); const t = a.innerText.replace(/\s+/g, ' ');
     const imgs = [...a.querySelectorAll('img')];
-    return { t: /Wattle Grove Pharmacy · Evidence Pack/.test(t) && /SIGNED · PROPRIETOR/.test(t) && /Jordan Avery, proprietor/.test(t) && /Patient identifiers: 0/.test(t),
+    return { t: /Wattle Grove Pharmacy · Evidence Pack/.test(t) && /SIGNED · PROPRIETOR/.test(t) && /Jordan Avery, proprietor/.test(t) && /Check notes for patient details before sharing · Photo location data removed/.test(t),
       imgs: imgs.length === 2 && imgs.every((i) => i.complete && i.naturalWidth > 0 && /grayscale/.test(getComputedStyle(i).filter)), fits: a.scrollWidth <= a.clientWidth + 1, buttons: a.querySelectorAll('button, input').length };
   });
-  check(rec.t && rec.imgs && rec.fits && rec.buttons === 0, `${tag} record: static signed A4 excerpt, Wattle Grove, 0 patient identifiers, both photos loaded in greyscale, fits the width ${JSON.stringify(rec)}`);
+  check(rec.t && rec.imgs && rec.fits && rec.buttons === 0, `${tag} record: static signed A4 excerpt, Wattle Grove, patient-details reminder, both photos loaded in greyscale, fits the width ${JSON.stringify(rec)}`);
+  // 13 Dec 2026 (sprint I, G4-08/G4-09, I1-02): the A4 mock used to say "Patient identifiers: 0", which the app can't
+  // certify (it only asks owners to keep patient details out), so the assertion above now pins the app's own reminder.
+  // The page must also not say the app "holds no" scripts or patient details, or name a "person responsible" for an
+  // action: the app has no such field (the technician is recorded as who you're waiting on).
+  const over = await page.evaluate(() => { const t = document.body.textContent.replace(/\s+/g, ' ');
+    return ['Patient identifiers: 0', 'holds no scripts', 'person responsible'].filter((w) => t.toLowerCase().includes(w.toLowerCase())); });
+  check(!over.length, `${tag} claims: no "Patient identifiers: 0", "holds no scripts" or "person responsible" ${JSON.stringify(over)}`);
   await page.screenshot({ path: path.join(OUT, `${tag}-record.png`) });
   // Demo form: pre-fill, inline errors, typed words kept
   await page.click('#proprietors [data-demo-topic="single"]');
