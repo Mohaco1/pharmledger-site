@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "qa": "node scripts/scrollshot.mjs",
-    "qa:overflow": "node scripts/overflow-sweep.mjs"
+    "qa:overflow": "node scripts/overflow-sweep.mjs",
+    "qa:candidates": "node scripts/candidate-qa.mjs candidates/a-weekly-question.html candidates/b-fridge-seal.html index.html"
   },
   "devDependencies": {
     "playwright": "1.63.0"

@@ -4,7 +4,7 @@
 //   npm run qa:overflow          (SCROLLBARS=1 npm run qa:overflow shows classic 15px scrollbars)
 // Widths 320-1440, normal text and 150% root text, and browser zoom emulated as a narrower CSS viewport at a higher pixel
 // ratio (125% of 412/430, 200% of 768/1280, 400% of 1280). Each case also opens the menu, steps the walkthrough, switches
-// the phone tabs and A4 tabs, signs the A4 and shows the form errors. No overflow-x: hidden anywhere is relied on.
+// the phone tabs and A4 tabs and signs the A4 (where the page has them), opens the answers and shows the form errors. No overflow-x: hidden anywhere is relied on.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -37,8 +37,13 @@ for (const c of cases) {
   for (let i = 0; i < 3; i++) { await p.evaluate(() => document.getElementById('wt-next').click()); await p.waitForTimeout(60); await at('walkthrough ' + (i + 2)); }
   for (const t of await p.locator('.p-dock button').all()) { await t.evaluate(e => e.click()); await p.waitForTimeout(40); }
   await at('phone tabs');
-  await p.evaluate(() => document.querySelector('#paper [data-a4="locum"]').click()); await at('A4 locum');
-  await p.evaluate(() => document.querySelector('#paper [data-a4="evidence"]').click()); await p.evaluate(() => document.getElementById('a4-signoff-btn').click()); await at('A4 signed');
+  // 12 Dec 2026 (landing candidates): the A4 tabs and sign-off toggle were removed from the home page; when they're absent
+  // the answers are opened instead. The guards keep the sweep running against either page.
+  if (await p.evaluate(() => !!document.querySelector('#paper [data-a4="locum"]'))) {
+    await p.evaluate(() => document.querySelector('#paper [data-a4="locum"]').click()); await at('A4 locum');
+    await p.evaluate(() => document.querySelector('#paper [data-a4="evidence"]').click()); await p.evaluate(() => document.getElementById('a4-signoff-btn').click()); await at('A4 signed');
+  }
+  if (await p.evaluate(() => document.querySelectorAll('details').length)) { await p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; })); await at('answers open'); }
   await p.evaluate(() => document.getElementById('demo-submit').click()); await at('form errors');
   if (errs.length) fails.push('errors: ' + errs.join(' | '));
   if (fails.length) bad++;

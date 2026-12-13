@@ -11,6 +11,8 @@ sets **one** value on the `<form>` tag. Nothing secret lives in the page.
 | `data-mailto` | Fallback only: an inbox address. The visitor's own email app opens with the request written out, and the page tells them it is **not sent until they press Send**. |
 
 Both are empty today, so the form says "Demo requests aren't connected yet, so nothing was sent" and keeps what was typed.
+While both are empty, a note under the button (`#demo-config-note`) also says so before anyone types; it hides itself once
+either value is set.
 If both are set, `data-endpoint` wins. No address or service has been chosen on the owner's behalf.
 
 ## What the endpoint receives
