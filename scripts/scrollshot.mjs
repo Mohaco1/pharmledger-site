@@ -15,6 +15,8 @@
 // 12 Dec 2026 (landing candidates): the home page is now candidate A. Checks tied to removed content (interactive hero
 // phone, dock tabs, Today peek, autoplay, A4 sign-off toggle and Locum tab, phone-screen story sources) were replaced;
 // each replacement is marked in place and listed in the pilot folder's site/COMPARISON.md.
+// 15 Dec 2026: the founder asked for the interactive hero phone back. It sits beside the copy on desktop and under the
+// hero on phones, rebuilt to match the current app; the phone check is marked [Added 15 Dec 2026] in interactions().
 // Site checks (12 Dec 2026 website review): no third-party requests (fonts are self-hosted), favicon / robots / sitemap /
 // share image served, JSON-LD parses, the fictional fridge-seal story agrees with itself everywhere (weekday of every
 // "Ddd N Dec" date, due date, waiting line, one action, signed record, no ungated services), and the Terms/Privacy notice keeps
@@ -159,6 +161,50 @@ async function interactions(page, vp, errors) {
 
   const cta = await page.evaluate(() => [...document.querySelectorAll('.hero .cta-row a')].map((a) => a.textContent.trim() + (a.classList.contains('btn-primary') ? ' (primary)' : '')).join(' | '));
   check(cta === 'Request a private demo (primary) | See how a week works', `${tag} hero CTAs: ${cta}`);
+
+  // [Added 15 Dec 2026, founder's request: the interactive hero phone is back, rebuilt to match the current app.]
+  // 5 dock tabs switch the screen by click and by arrow keys; the day switch moves between the two Mondays; + Log refuses
+  // an empty title and keeps a new action on the page only; Ask finds the fridge seal; the phone never overflows.
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  const ph = { tabs: [], keys: [], day: '', log: '', ask: '', overflow: [] };
+  const phoneState = () => page.evaluate(() => {
+    const sel = document.querySelector('#phone [role="tab"][aria-selected="true"]');
+    const body = document.getElementById('p-body');
+    const fr = document.getElementById('phone').getBoundingClientRect();
+    const over = [...document.querySelectorAll('#phone *')].filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && (r.right > fr.right + 1 || r.left < fr.left - 1); }).length;
+    return { tab: sel && sel.dataset.tab, focus: document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.tab || '' : '', text: body.innerText.replace(/\s+/g, ' '), labelled: body.getAttribute('aria-labelledby'), over, stage: Math.round(document.getElementById('phone-stage').getBoundingClientRect().right) <= innerWidth };
+  });
+  const want = { today: /Nothing overdue/, reviews: /Required by law/, actions: /Open \(\d\)/, inspect: /Counter view \(read-only\)/, more: /Text size/ };
+  for (const t of Object.keys(want)) {
+    await page.click(`#phone [data-tab="${t}"]`);
+    const st = await phoneState();
+    ph.tabs.push(st.tab === t && want[t].test(st.text) && st.labelled === 'p-tab-' + t);
+    if (st.over || !st.stage) ph.overflow.push(t);
+  }
+  await page.focus('#p-tab-today'); await page.click('#p-tab-today');
+  for (const [key, t] of [['ArrowRight', 'reviews'], ['ArrowRight', 'actions'], ['End', 'more'], ['ArrowRight', 'today'], ['ArrowLeft', 'more'], ['Home', 'today']]) {
+    await page.keyboard.press(key);
+    const st = await phoneState();
+    ph.keys.push(st.tab === t && st.focus === t);
+  }
+  await page.keyboard.press('3'); ph.keys.push((await phoneState()).tab === 'actions');
+  await page.click('#p-tab-today');
+  await page.click('.phone-day-b[data-day="7"]');
+  const d7 = await phoneState();
+  ph.day = /MON 7 DEC/.test(d7.text) && /Waiting on: Seal technician · visit booked 7 Dec/.test(d7.text) && /Due Sun 13 Dec/.test(d7.text) ? 'ok' : d7.text.slice(0, 120);
+  await page.click('.phone-day-b[data-day="14"]');
+  await page.click('#p-log'); await page.click('#phone [data-go="save"]');
+  const err = await page.evaluate(() => { const e = document.getElementById('p-log-e'); return e && e.textContent; });
+  await page.fill('#p-log-t', 'Check fridge log'); await page.click('#phone [data-go="save"]');
+  const logged = await phoneState();
+  ph.log = err === 'The action needs a title.' && logged.tab === 'actions' && /Check fridge log/.test(logged.text) && /Open \(1\)/.test(logged.text) ? 'ok' : `${err} / ${logged.text.slice(0, 80)}`;
+  await page.click('#p-ask'); await page.fill('#p-q', 'fridge');
+  const asked = await phoneState();
+  ph.ask = /Vaccine fridge door seal worn/.test(asked.text) && /Nothing you type here is saved/.test(asked.text) ? 'ok' : asked.text.slice(0, 80);
+  await page.click('#phone [data-go="back"]');
+  await page.click('#p-tab-today');
+  check(ph.tabs.length === 5 && ph.tabs.every(Boolean) && ph.keys.every(Boolean) && ph.day === 'ok' && ph.log === 'ok' && ph.ask === 'ok' && !ph.overflow.length,
+    `${tag} hero phone: 5 tabs ${ph.tabs.map((b) => (b ? 'ok' : 'x')).join(' ')}, keys ${ph.keys.map((b) => (b ? 'ok' : 'x')).join(' ')}, Mon 7 Dec ${ph.day}, + Log ${ph.log}, Ask ${ph.ask}, overflow ${ph.overflow.join(',') || 'none'}`);
 
   // See how a week works -> 4 static screens, Previous / Next (no autoplay)
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
