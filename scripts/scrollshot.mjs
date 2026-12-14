@@ -174,7 +174,7 @@ async function interactions(page, vp, errors) {
     const over = [...document.querySelectorAll('#phone *')].filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && (r.right > fr.right + 1 || r.left < fr.left - 1); }).length;
     return { tab: sel && sel.dataset.tab, focus: document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.tab || '' : '', text: body.innerText.replace(/\s+/g, ' '), labelled: body.getAttribute('aria-labelledby'), over, stage: Math.round(document.getElementById('phone-stage').getBoundingClientRect().right) <= innerWidth };
   });
-  const want = { today: /Nothing overdue/, reviews: /Required by law/, actions: /Open \(\d\)/, inspect: /Counter view \(read-only\)/, more: /Text size/ };
+  const want = { today: /Nothing overdue/, reviews: /Required by law/i, actions: /Open \(\d\)/, inspect: /Counter view \(read-only\)/, more: /Text size/i };
   for (const t of Object.keys(want)) {
     await page.click(`#phone [data-tab="${t}"]`);
     const st = await phoneState();
