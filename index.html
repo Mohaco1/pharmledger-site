@@ -307,6 +307,61 @@
   .phone-day-l { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute); }
   .phone-day-b { min-height: 36px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink-2); background: #FFFFFF; border: 1px solid var(--hair-strong); border-radius: 2px; cursor: pointer; }
   .phone-day-b.is-on { color: #FFFFFF; background: var(--navy); border-color: var(--navy); }
+  /* 15 Dec 2026 (founder): the graph-paper grid and the tilted A4 "Inspection log" sheet behind the demo phone come back,
+     in soft navy. Both were on the page until landing A (13 Dec) rebuilt it. Decoration only: aria-hidden, no clicks. */
+  .sec.band, .p-roll-head {
+    background-image:
+      linear-gradient(to right, rgba(38, 48, 61, 0.026) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(38, 48, 61, 0.026) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .hero { overflow-x: clip; }
+  .phone-deck { position: relative; }
+  .phone-deck::before {
+    content: ''; position: absolute; inset: -26px -44px -20px -56px; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(38, 48, 61, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(38, 48, 61, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    -webkit-mask-image: radial-gradient(ellipse 68% 66% at 50% 52%, #000 42%, transparent 96%);
+            mask-image: radial-gradient(ellipse 68% 66% at 50% 52%, #000 42%, transparent 96%);
+  }
+  .phone-deck .phone-frame { position: relative; z-index: 2; }
+  .hero-ledger-sheet {
+    position: absolute; left: -74px; bottom: 22px; width: 228px; height: 276px; z-index: 1;
+    display: flex; flex-direction: column; padding: 13px 13px 14px;
+    background: #FFFFFF; border: 1px solid var(--hair-strong); border-radius: 2px;
+    box-shadow: 0 14px 30px -16px rgba(38, 48, 61, 0.22), 0 2px 6px rgba(38, 48, 61, 0.07);
+    transform: rotate(-7.5deg); transform-origin: bottom right; pointer-events: none; user-select: none;
+  }
+  .hero-ledger-sheet::before { content: ''; position: absolute; inset: 5px; border: 1px solid rgba(38, 48, 61, 0.05); pointer-events: none; }
+  .hls-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 7px; border-bottom: 1.5px solid var(--navy);
+    font-family: var(--mono); font-size: 8.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); }
+  .hls-sub { font-size: 8px; font-weight: 500; letter-spacing: 0.05em; color: var(--mute); }
+  .hls-meta { display: flex; justify-content: space-between; padding: 6px 0 5px; border-bottom: 1px solid var(--hair);
+    font-family: var(--mono); font-size: 7.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mute); }
+  .hls-grid { flex: 1; display: flex; flex-direction: column; gap: 12px; padding-top: 6px;
+    background-image:
+      linear-gradient(to right, transparent 38px, rgba(58, 90, 140, 0.14) 38px, rgba(58, 90, 140, 0.14) 39px, transparent 39px),
+      repeating-linear-gradient(to bottom, transparent 0, transparent 21px, rgba(38, 48, 61, 0.08) 21px, rgba(38, 48, 61, 0.08) 22px); }
+  .hls-row { display: flex; align-items: center; gap: 10px; height: 10px; }
+  .hls-row::before { content: ''; flex-shrink: 0; width: 24px; height: 3.5px; border-radius: 1px; background: rgba(38, 48, 61, 0.22); }
+  .hls-row::after { content: ''; width: var(--w, 62%); height: 3.5px; border-radius: 1px; background: rgba(38, 48, 61, 0.12); }
+  @media (max-width: 1080px) { .hero-ledger-sheet { left: -34px; width: 200px; height: 252px; transform: rotate(-6deg); } }
+  @media (max-width: 767.98px) { .hero-ledger-sheet { display: none; } .phone-deck::before { inset: -16px -12px -12px -12px; } }
+  /* The app's All pharmacies | Single switch (shown in the app with 2 or more pharmacies) and its side-by-side rollup. */
+  .p-scope { display: flex; margin: 0 0 8px; padding: 2px; background: var(--band); border: 1px solid var(--hair); border-radius: 2px; }
+  .p-scope button { flex: 1; min-height: 34px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink-2); background: transparent; border: 0; border-radius: 2px; cursor: pointer; }
+  .p-scope button[aria-pressed="true"] { color: var(--navy); background: #FFFFFF; box-shadow: 0 0 0 1px var(--hair-strong); }
+  .p-roll { margin: 8px 0 4px; border: 1px solid var(--hair); border-radius: 2px; font-size: 13px; }
+  .p-roll-head, .p-roll-row { display: grid; grid-template-columns: minmax(0, 1.5fr) 0.6fr 0.9fr 0.9fr; gap: 6px; align-items: center; padding: 7px 9px; }
+  .p-roll-head { font-size: 11.5px; font-weight: 600; color: var(--mute); border-bottom: 1px solid var(--hair); background-color: var(--band); }
+  .p-roll-row { width: 100%; font: inherit; font-size: 13px; text-align: left; color: var(--ink); background: #FFFFFF; border: 0; border-top: 1px solid var(--hair); }
+  .p-roll-row:first-of-type { border-top: 0; }
+  button.p-roll-row { cursor: pointer; }
+  .p-roll-name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .p-roll-n { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .p-roll-note { margin: 6px 0 0; font-size: 12px; color: var(--mute); }
   .phone-frame { padding: 8px; background: #FFFFFF; border: 1px solid var(--hair-strong); border-radius: 28px; box-shadow: 0 10px 30px rgba(38, 48, 61, 0.10), var(--lift); }
   .phone-screen { display: flex; flex-direction: column; min-height: 600px; overflow: hidden; background: #FFFFFF; border: 1px solid var(--hair); border-radius: 21px; color: var(--ink); font-size: 14px; line-height: 1.4; }
   .p-status { display: flex; justify-content: space-between; align-items: center; padding: 7px 16px 3px; font-size: 12.5px; font-weight: 600; color: var(--ink); }
@@ -484,6 +539,19 @@
           <button type="button" class="phone-day-b" data-day="7" aria-pressed="false">Mon 7 Dec</button>
           <button type="button" class="phone-day-b is-on" data-day="14" aria-pressed="true">Mon 14 Dec</button>
         </div>
+        <div class="phone-deck">
+          <div class="hero-ledger-sheet" aria-hidden="true">
+            <div class="hls-head"><span>Inspection log</span><span class="hls-sub">A4</span></div>
+            <div class="hls-meta"><span>Date</span><span>Check / Proof</span></div>
+            <div class="hls-grid">
+              <div class="hls-row" style="--w:66%"></div>
+              <div class="hls-row" style="--w:54%"></div>
+              <div class="hls-row" style="--w:72%"></div>
+              <div class="hls-row" style="--w:48%"></div>
+              <div class="hls-row" style="--w:60%"></div>
+              <div class="hls-row" style="--w:52%"></div>
+            </div>
+          </div>
         <div class="phone-frame" id="phone" role="region" aria-label="Interactive PharmLedger phone, fictional Wattle Grove Pharmacy">
           <div class="phone-screen">
             <div class="p-status" aria-hidden="true"><span class="mono">9:41</span><span class="p-status-dots"><i></i><i></i><i></i></span></div>
@@ -516,6 +584,7 @@
               <button type="button" role="tab" id="p-tab-more" data-tab="more" aria-selected="false" aria-controls="p-body" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="4.5" cy="10" r="1.05"/><circle cx="10" cy="10" r="1.05"/><circle cx="15.5" cy="10" r="1.05"/></svg>More</button>
             </div>
           </div>
+        </div>
         </div>
         <p class="phone-hint">A fictional pharmacy. Tap around: nothing you do here is saved or sent.<span class="phone-keys"> On a keyboard, arrow keys or 1 to 5 switch tabs.</span></p>
       </div>
@@ -997,7 +1066,7 @@
     const stage = document.getElementById('phone-stage');
     const tabs = Array.from(frame.querySelectorAll('.p-dock [role="tab"]'));
     const askBtn = document.getElementById('p-ask');
-    const S = { day: '14', tab: 'today', view: null, from: null, actions: 'open', looked: {}, s8: false, spot: { scripts: false, otp: false }, logged: [], logErr: false, logText: '', q: '', large: false };
+    const S = { day: '14', scope: 'single', tab: 'today', view: null, from: null, actions: 'open', looked: {}, s8: false, spot: { scripts: false, otp: false }, logged: [], logErr: false, logText: '', q: '', large: false };
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const say = (t) => { toast.textContent = ''; window.setTimeout(() => { toast.textContent = t; }, 30); };
     const d7 = () => S.day === '7';
@@ -1016,7 +1085,26 @@
     const screens = {
       today() {
         const looked = S.looked[S.day];
-        let h = dateBar();
+        // 15 Dec 2026 (founder): the app's All pharmacies | Single switch. Harbour View and Bayside are made-up example
+        // pharmacies for this demo; their counts and dates are fictional, like Wattle Grove.
+        const sw = '<div class="p-scope" role="group" aria-label="Show">' + [['all', 'All pharmacies'], ['single', 'Single']].map(([k, l]) => '<button type="button" data-go="scope:' + k + '" aria-pressed="' + (S.scope === k) + '">' + l + '</button>').join('') + '</div>';
+        if (S.scope === 'all') {
+          const rows = [
+            { n: 'Wattle Grove', open: String(openCount()), s8: '18 Dec', visit: '3 Dec', go: true },
+            { n: 'Harbour View', open: '0', s8: '2 Feb', visit: '19 Nov' },
+            { n: 'Bayside', open: '1', s8: '20 Jan', visit: '12 Nov' }
+          ];
+          let a = sw + '<p class="p-date mono">MON ' + S.day + ' DEC 2026 · All pharmacies</p>';
+          a += '<p class="p-calm">0 overdue and 1 more this week, across 3 pharmacies.</p>';
+          a += '<div class="p-roll" role="table" aria-label="Pharmacies side by side"><div class="p-roll-head" role="row"><span role="columnheader">Pharmacy</span><span role="columnheader">Open</span><span role="columnheader">S8 due</span><span role="columnheader">Last visit</span></div>';
+          rows.forEach((r) => {
+            const cells = '<span class="p-roll-name" role="cell">' + r.n + '</span><span class="p-roll-n" role="cell">' + r.open + '</span><span role="cell">' + r.s8 + '</span><span role="cell">' + r.visit + '</span>';
+            a += r.go ? '<button type="button" class="p-roll-row" role="row" data-go="scope:single" aria-label="Open ' + r.n + ' Today: ' + r.open + ' open, S8 due ' + r.s8 + ', last visit ' + r.visit + '">' + cells + '</button>' : '<div class="p-roll-row" role="row">' + cells + '</div>';
+          });
+          a += '</div><p class="p-roll-note">Harbour View and Bayside are made-up examples. Tap Wattle Grove to open it.</p>';
+          return a;
+        }
+        let h = sw + dateBar();
         if (d7()) h += '<p class="p-calm">Nothing overdue.</p><p class="p-calm-sub">Waiting on someone: 1 follow-up</p>';
         else h += '<p class="p-calm">Nothing overdue. Nothing else due until Fri 18 Dec.</p>';
         h += '<div class="p-week"><p class="p-week-h">This week · ' + (d7() ? '7–13 Dec' : '14–20 Dec') + '</p>';
@@ -1200,6 +1288,7 @@
       if (go.indexOf('tab:') === 0) return goTab(go.slice(4));
       if (go.indexOf('view:') === 0) return openView(go.slice(5));
       if (go.indexOf('list:') === 0) { S.actions = go.slice(5); return render('[data-go="' + go + '"]'); }
+      if (go.indexOf('scope:') === 0) { S.scope = go.slice(6); return render('[data-go="scope:' + S.scope + '"]'); }
       if (go.indexOf('size:') === 0) { S.large = go === 'size:large'; return render('[data-go="' + go + '"]'); }
       if (go.indexOf('spot:') === 0) {
         const k = go.slice(5); S.spot[k] = !S.spot[k];
