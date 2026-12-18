@@ -465,6 +465,26 @@
     .p-ask, .p-log { padding: 0 8px; }
     .p-dock button { font-size: 12px; }
   }
+
+  /* 18 Dec 2026 (draft, Kite-inspired): one highlighted word per heading, a grey tail on two-part headings,
+     and on desktop the heading pinned left with the product beside it. Square corners and soft navy kept. */
+  .hl { padding: 0 0.12em; margin: 0 -0.04em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+        background: linear-gradient(to bottom, transparent 14%, var(--hl, #F3E6C2) 14%, var(--hl, #F3E6C2) 90%, transparent 90%); }
+  .hl-brass { --hl: #F3E6C2; } .hl-blue { --hl: #DCE5F2; } .hl-green { --hl: #DCEEE2; }
+  .h-tail { color: #7A8392; }
+  .stage { position: relative; padding: clamp(14px, 3vw, 32px) clamp(14px, 3vw, 32px) 40px; background-color: var(--oxford-soft); border: 1px solid #D3DCEA;
+    background-image: linear-gradient(to right, rgba(46, 74, 117, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(46, 74, 117, 0.06) 1px, transparent 1px);
+    background-size: 20px 20px; }
+  .stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; pointer-events: none; border-top: 1px solid #C4D0E2;
+    background-image: repeating-linear-gradient(to right, rgba(46, 74, 117, 0.45) 0 1px, transparent 1px 10px), repeating-linear-gradient(to right, rgba(46, 74, 117, 0.6) 0 1px, transparent 1px 100px);
+    background-size: 100% 5px, 100% 9px; background-repeat: no-repeat; background-position: 0 0, 0 0; }
+  .stage .a4 { margin: 0 auto; box-shadow: 0 10px 28px rgba(38, 48, 61, 0.12); }
+  @media (min-width: 921px) {
+    .split { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); column-gap: clamp(32px, 5vw, 64px); align-items: start; }
+    .split > .sec-head { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: 104px; margin-bottom: 0; }
+    .split > :not(.sec-head) { grid-column: 2; }
+    .split .nsw-grid { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>
 </head>
 <body>
@@ -510,7 +530,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow" data-fold="audience">For NSW community pharmacy owners</p>
-        <h1 id="hero-h" data-fold="job">What still needs your attention this week?</h1>
+        <h1 id="hero-h" data-fold="job">What still needs your attention <span class="hl hl-brass">this week</span>?</h1>
         <p class="lead" data-fold="benefit">PharmLedger answers it on your phone: what's due, what's still open from site visits, and a dated record of what you checked.</p>
       </div>
       <div class="week" role="group" aria-label="Two Mondays at Wattle Grove Pharmacy, a fictional pharmacy">
@@ -595,7 +615,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Your week, screen by screen</p>
-        <h2 id="walk-h">How one exception becomes a quiet week again.</h2>
+        <h2 id="walk-h">How one exception becomes a <span class="hl hl-green">quiet week</span> again.</h2>
         <p class="sec-sub">Four fixed screens from a fictional pharmacy: the worn fridge seal from the 3 Dec site visit, followed up and closed.</p>
       </div>
       <div class="loop" id="loop">
@@ -685,12 +705,13 @@
   </section>
 
   <section class="sec" id="record" aria-labelledby="record-h">
-    <div class="wrap">
+    <div class="wrap split">
       <div class="sec-head">
         <p class="eyebrow">The record it leaves</p>
-        <h2 id="record-h">Closed actions land on the record, next to the site visit you signed.</h2>
+        <h2 id="record-h">Closed actions land on <span class="hl hl-blue">the record</span>, <span class="h-tail">next to the site visit you signed.</span></h2>
         <p class="sec-sub">From the A4 Evidence Pack: the 3 Dec site visit and the fridge-seal action, with both photos. Black and white, like the print.</p>
       </div>
+      <div class="stage">
       <article class="a4" aria-label="Excerpt from the Wattle Grove Pharmacy Evidence Pack (fictional)">
         <div class="a4-head"><b>Wattle Grove Pharmacy · Evidence Pack</b><span>Site visits &amp; actions · excerpt</span></div>
         <p class="a4-sec">Site visit</p>
@@ -712,6 +733,7 @@
         </div>
         <div class="a4-sign"><span>Check notes for patient details before sharing · Photo location data removed</span><span class="a4-seal">SIGNED · PROPRIETOR</span></div>
       </article>
+      </div>
       <p class="a4-note">Months later (say 12 Jun 2027) the signed visit and the closed action are still in History and in the Evidence Pack for any period: 3, 6 or 12 months, or all. Fictional pharmacy; the sign-off is the owner's own, not a certification.</p>
     </div>
   </section>
@@ -720,7 +742,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Straight answers</p>
-        <h2 id="qa-h">What owners ask first.</h2>
+        <h2 id="qa-h">What owners <span class="hl hl-brass">ask first</span>.</h2>
       </div>
       <div class="qa-list">
         <details data-topic="dispensing"><summary>Does it replace my dispensing software?</summary>
@@ -747,7 +769,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Built for proprietors</p>
-        <h2 id="aud-h">One pharmacy, or several with partners.</h2>
+        <h2 id="aud-h"><span class="hl hl-blue">One pharmacy</span>, <span class="h-tail">or several with partners.</span></h2>
       </div>
       <div class="aud-grid">
         <article class="aud-card">
@@ -774,10 +796,10 @@
   </section>
 
   <section class="sec band" id="nsw" aria-labelledby="nsw-h">
-    <div class="wrap">
+    <div class="wrap split">
       <div class="sec-head">
         <p class="eyebrow">What it keeps track of</p>
-        <h2 id="nsw-h">The owner's side of the counter, in NSW terms.</h2>
+        <h2 id="nsw-h">The <span class="hl hl-brass">owner's side</span> of the counter, <span class="h-tail">in NSW terms.</span></h2>
         <p class="sec-sub">Where a date is set by NSW law, PharmLedger says so. Spot-checks and the A4 pack are good-practice tools, not legal requirements.</p>
       </div>
       <div class="nsw-grid">
@@ -807,7 +829,7 @@
     <div class="wrap demo-grid">
       <div>
         <p class="eyebrow">Private demo</p>
-        <h2 id="demo-h">See it on a pharmacy like yours.</h2>
+        <h2 id="demo-h">See it on a pharmacy <span class="hl hl-green">like yours</span>.</h2>
         <p class="sec-sub">A 10-minute walkthrough with Ali on the fictional Wattle Grove Pharmacy. You're welcome to bring a partner.</p>
         <h3 class="steps-h" style="margin-top:22px">What happens after you ask</h3>
         <ol class="next-steps">
