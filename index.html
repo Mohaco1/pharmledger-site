@@ -1467,7 +1467,14 @@
           timer = window.setTimeout(() => {
             if (!on || !el.isConnected) { timer = window.setTimeout(tick, 300); return; }
             ptr.classList.add('is-tap'); st.run(el);
-            window.setTimeout(() => ptr.classList.remove('is-tap'), 260);
+            window.setTimeout(() => {
+              ptr.classList.remove('is-tap');
+              if (!on) return;
+              // If the tap replaced what was tapped (e.g. opening the fridge-seal action), glide to the
+              // next target now rather than resting over empty space; otherwise follow the element.
+              if (el.isConnected) place(el);
+              else { const nx = steps[i % steps.length]().el; if (nx) place(nx); }
+            }, 260);
             timer = window.setTimeout(tick, 2200);
           }, reduced() ? 300 : 900);
         } else timer = window.setTimeout(tick, 600);
