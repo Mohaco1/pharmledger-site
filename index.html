@@ -485,6 +485,27 @@
     .split > :not(.sec-head) { grid-column: 2; }
     .split .nsw-grid { grid-template-columns: minmax(0, 1fr); }
   }
+
+  /* 18 Dec 2026 (draft, Kite-inspired): footer drawn like a measured drawing, and the phone's self-playing tour. */
+  footer.site-footer { position: relative; padding: 28px 0 56px; background-color: var(--band);
+    background-image: linear-gradient(to right, rgba(38, 48, 61, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(38, 48, 61, 0.035) 1px, transparent 1px);
+    background-size: 20px 20px; }
+  footer.site-footer::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; pointer-events: none; border-top: 1px solid var(--hair-strong); background-color: #FFFFFF;
+    background-image: repeating-linear-gradient(to right, rgba(46, 74, 117, 0.40) 0 1px, transparent 1px 10px), repeating-linear-gradient(to right, rgba(46, 74, 117, 0.55) 0 1px, transparent 1px 50px), repeating-linear-gradient(to right, rgba(46, 74, 117, 0.75) 0 1px, transparent 1px 100px);
+    background-size: 100% 5px, 100% 9px, 100% 14px; background-repeat: no-repeat; }
+  .foot-draw { margin-bottom: 18px; }
+  .foot-mark { display: block; width: 200px; height: auto; }
+  .phone-stage { position: relative; }
+  .tour-ptr { position: absolute; left: 0; top: 0; z-index: 5; display: flex; align-items: flex-start; gap: 2px; pointer-events: none; opacity: 0; transform: translate(-40px, -40px);
+    transition: transform 0.75s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.25s; }
+  .tour-ptr.is-on { opacity: 1; }
+  .tour-ptr svg { filter: drop-shadow(0 1px 2px rgba(38, 48, 61, 0.35)); transition: transform 0.15s; }
+  .tour-ptr.is-tap svg { transform: scale(0.82); }
+  .tour-ptr span { margin-top: 14px; padding: 2px 6px; font-family: var(--mono); font-size: 11px; font-weight: 600; color: #FFFFFF; background: var(--navy); }
+  .tour-btn { display: block; margin: 10px auto 0; min-height: 36px; padding: 0 12px; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--oxford); background: #FFFFFF; border: 1px solid var(--hair-strong); border-radius: 2px; cursor: pointer; }
+  .tour-btn[hidden] { display: none; }
+  .tour-btn:focus-visible { outline: 2px solid var(--oxford); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .tour-ptr, .tour-ptr svg { transition: none; } }
 </style>
 </head>
 <body>
@@ -606,6 +627,8 @@
           </div>
         </div>
         </div>
+        <div class="tour-ptr" id="tour-ptr" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M3 2l13 7.2-6 1.4-3.1 5.6z" fill="#2E4A75" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Tour</span></div>
+        <button type="button" class="tour-btn" id="tour-btn" hidden>Pause the tour</button>
         <p class="phone-hint">A fictional pharmacy. Tap around: nothing you do here is saved or sent.<span class="phone-keys"> On a keyboard, arrow keys or 1 to 5 switch tabs.</span></p>
       </div>
     </div>
@@ -878,6 +901,27 @@
 </main>
 
 <footer class="site-footer">
+  <div class="wrap foot-draw" aria-hidden="true">
+    <svg class="foot-mark" viewBox="0 -8 160 120" width="200" height="150" focusable="false">
+      <g fill="none" stroke="#9AA6B8" stroke-width="1">
+        <path d="M24 8H88" /><path d="M24 4v8M88 4v8" />
+        <path d="M100 20v64" /><path d="M96 20h8M96 84h8" />
+        <circle cx="56" cy="52" r="40" stroke-dasharray="2 3" />
+        <path d="M24 20h64v64H24z" stroke-dasharray="3 3" />
+      </g>
+      <g transform="translate(24 20) scale(2.2857)" fill="none">
+        <path d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#2E4A75" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#2E4A75" stroke-width="1.6"/>
+        <path d="M19.5 16.5V23.5M16 20H23" stroke="#C9A55C" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g fill="#5A6473" font-family="IBM Plex Mono, monospace" font-size="9">
+        <text x="56" y="0" text-anchor="middle">28</text>
+        <text x="108" y="55">28</text>
+        <text x="24" y="106">28 × 28</text>
+      </g>
+      <g fill="#2E4A75"><rect x="22" y="18" width="4" height="4"/><rect x="86" y="18" width="4" height="4"/><rect x="22" y="82" width="4" height="4"/><rect x="86" y="82" width="4" height="4"/></g>
+    </svg>
+  </div>
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <svg width="18" height="18" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false">
@@ -1388,6 +1432,60 @@
       });
     });
     render();
+
+    // 18 Dec 2026 (draft): the phone plays a short tour by itself, with a pointer, until the visitor
+    // touches it, presses a key in it or presses Pause. Off under prefers-reduced-motion (Play starts it).
+    (function tour() {
+      const ptr = document.getElementById('tour-ptr');
+      const btn = document.getElementById('tour-btn');
+      if (!ptr || !btn || !stage) return;
+      const dayBtn = (d) => document.querySelector('.phone-day-b[data-day="' + d + '"]');
+      const tabBtn = (t) => tabs.find((x) => x.dataset.tab === t);
+      const q = (sel) => body.querySelector(sel);
+      // Each step: what the pointer moves to, then what tapping it does. Steps set the phone's state
+      // directly (never focus), so the tour can't move a visitor's keyboard focus or scroll the page.
+      const steps = [
+        () => ({ el: dayBtn('7'), run: (el) => el.click() }),
+        () => ({ el: q('.p-row[data-go="action"]'), run: () => { S.from = S.tab; S.view = 'action'; render(); } }),
+        () => ({ el: q('.p-back'), run: () => { S.view = null; render(); } }),
+        () => ({ el: q('[data-go="scope:all"]'), run: () => { S.scope = 'all'; render(); } }),
+        () => ({ el: q('[data-go="scope:single"]'), run: () => { S.scope = 'single'; render(); } }),
+        () => ({ el: dayBtn('14'), run: (el) => el.click() }),
+      ];
+      let i = 0, timer = 0, on = false, seen = false, stopped = false;
+      const place = (el) => {
+        const a = stage.getBoundingClientRect(), b = el.getBoundingClientRect();
+        ptr.style.transform = 'translate(' + Math.round(b.left - a.left + b.width / 2) + 'px,' + Math.round(b.top - a.top + b.height / 2) + 'px)';
+      };
+      const tick = () => {
+        if (!on) return;
+        const st = steps[i % steps.length]();
+        const el = st.el;
+        i += 1;
+        if (el) {
+          place(el);
+          timer = window.setTimeout(() => {
+            if (!on || !el.isConnected) { timer = window.setTimeout(tick, 300); return; }
+            ptr.classList.add('is-tap'); st.run(el);
+            window.setTimeout(() => ptr.classList.remove('is-tap'), 260);
+            timer = window.setTimeout(tick, 2200);
+          }, reduced() ? 300 : 900);
+        } else timer = window.setTimeout(tick, 600);
+      };
+      const start = () => { if (on || stopped) return; on = true; ptr.classList.add('is-on'); btn.textContent = 'Pause the tour'; tick(); };
+      const pause = () => { on = false; window.clearTimeout(timer); ptr.classList.remove('is-on', 'is-tap'); btn.textContent = 'Play the tour'; };
+      btn.hidden = false;
+      btn.addEventListener('click', () => { if (on) { stopped = true; pause(); } else { stopped = false; start(); } });
+      const yours = (e) => { if (e.isTrusted && on && e.target !== btn) { stopped = true; pause(); } };
+      ['pointerdown', 'keydown'].forEach((t) => stage.addEventListener(t, yours, true));
+      if (reduced()) { btn.textContent = 'Play the tour'; return; }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((es) => es.forEach((e) => {
+          if (e.isIntersecting && e.intersectionRatio > 0.5) { if (!seen) { seen = true; window.setTimeout(start, 1200); } else start(); }
+          else if (on) { pause(); btn.textContent = 'Play the tour'; }
+        }), { threshold: [0, 0.5, 0.6] }).observe(frame);
+      }
+    })();
   })();
 
   (function demoRequest() {
