@@ -421,7 +421,7 @@
     <div class="wrap-narrow">
       <p class="eyebrow">NSW community pharmacy proprietors</p>
       <h1 id="hero-h">Inspection readiness <span class="hl hl-brass">self-check</span></h1>
-      <p class="lead">20 plain-English checks grounded in NSW pharmacy law and national standards. Answer Yes, No or Not sure to get a scored summary and practical next steps.</p>
+      <p class="lead">20 plain-English checks grounded in NSW pharmacy law and national standards. Answer Yes, No or Not sure to get a scored summary and practical next steps. Answer Yes only if every part of a question is true.</p>
       <p class="hero-meta">
         <span>20 questions</span><span class="sep" aria-hidden="true">&middot;</span>
         <span>7 areas</span><span class="sep" aria-hidden="true">&middot;</span>
@@ -525,7 +525,7 @@
           <div id="email-report-placeholder" data-placeholder="email-me-my-report" hidden aria-hidden="true"></div>
 
           <p class="rep-print-disclaimer">
-            General information only — not legal, regulatory or professional advice. PharmLedger is an independent tool and is not affiliated with or endorsed by the Pharmacy Council of NSW, NSW Health, or the Pharmacy Board of Australia. Always verify current statutory requirements against the linked official sources.
+            General information only — not legal, regulatory or professional advice. PharmLedger is an independent tool and is not affiliated with or endorsed by the Pharmacy Council of NSW, NSW Health, or the Pharmacy Board of Australia. The score is a self-assessment, not a prediction of any inspection outcome. Always verify current statutory requirements against the linked official sources.
           </p>
         </article>
       </div>
@@ -597,7 +597,7 @@
       sourceLabel: 'Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), ss 108–110',
       sourceUrl: 'https://legislation.nsw.gov.au/view/html/inforce/current/sl-2026-0330',
       why: 'Inspectors compare physical S8 stock directly against your drug register on the day of a visit. Delayed entries or mixing brands, strengths or expired stock on one page quickly create unexplained discrepancies.',
-      nextStep: 'Cross-check your last 10 S8 entries against wholesaler invoices and dispensing records today, and confirm expired and patient-returned S8 stock sit on separate pages.'
+      nextStep: 'Cross-check your last 10 S8 entries against wholesaler invoices and dispensing records today, and confirm expired S8 stock is kept on its own page.'
     },
     {
       id: 's8-stocktake',
@@ -622,11 +622,11 @@
     {
       id: 's8-receipts',
       group: 's8',
-      text: 'When an S8 delivery arrives, is it entered into the register straight away with written or electronic notice of receipt sent to the supplier within 24 hours (and a signed written order sent within 14 days for phone, fax or email orders)?',
+      text: 'When an S8 delivery arrives, is it entered into the register straight away with written or electronic notice of receipt sent to the supplier within 24 hours (and, for phone, fax or email orders, a written order that reaches the supplier within 14 days of supply)?',
       shortTitle: 'S8 order receipts within 24 hours',
       sourceLabel: 'Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), s 194; NSW Health: Management of Schedule 8 medicines',
       sourceUrl: 'https://www.health.nsw.gov.au/pharmaceutical/Pages/schedule-8-medicines.aspx',
-      why: 'Confirming receipt to the wholesaler within 24 hours and following up phone, fax or email orders with a written order within 14 days keeps supplier records aligned with your drug register.',
+      why: 'Confirming receipt to the wholesaler within 24 hours and making sure a written order for any phone, fax or email order reaches the supplier within 14 days keeps supplier records aligned with your drug register.',
       nextStep: 'Spot-check your last five S8 wholesaler invoices against signed receipt confirmations and register entries, and clarify who signs off S8 deliveries on busy shifts.'
     },
 
@@ -636,20 +636,20 @@
       group: 'cold-chain',
       text: 'Are vaccines stored in a purpose-built vaccine refrigerator (never a domestic or bar fridge) with minimum, maximum and current temperatures checked, recorded and reset twice daily?',
       shortTitle: 'Purpose-built vaccine fridge and twice-daily temperature logs',
-      sourceLabel: 'National Vaccine Storage Guidelines "Strive for 5" (4th ed.), s 2.6 & Temperature Chart; NSW Health: Vaccine storage and cold chain management',
-      sourceUrl: 'https://www.health.gov.au/resources/publications/national-vaccine-storage-guidelines-strive-for-5',
+      sourceLabel: 'NSW Health: Vaccine storage and cold chain management; National Vaccine Storage Guidelines (Strive for 5)',
+      sourceUrl: 'https://www.health.nsw.gov.au/immunisation/Pages/cold-chain-management.aspx',
       why: 'Vaccines lose potency permanently outside +2 °C to +8 °C, including from silent freezing. Twice-daily min/max readings with a thermometer reset are the baseline evidence that cold chain held between shifts.',
       nextStep: 'Review this month\'s fridge chart for missed AM/PM readings or un-reset min/max values, and make sure the Strive for 5 chart and breach steps are posted on the fridge door.'
     },
     {
       id: 'cc-logger',
       group: 'cold-chain',
-      text: 'Does your vaccine fridge have a continuous data logger (recording at 5-minute intervals) whose readings and graphs are downloaded, reviewed and saved weekly, and is your annual vaccine storage self-audit current?',
-      shortTitle: 'Weekly data-logger reviews and annual cold-chain self-audit',
-      sourceLabel: 'National Vaccine Storage Guidelines "Strive for 5" (4th ed.), Appendix 2; NSW Health: Vaccine storage and cold chain management',
+      text: 'Is your vaccine fridge continuously monitored by a data logger whose readings you download and review regularly (weekly is common practice), and has your vaccine storage self-audit been completed in the last 12 months?',
+      shortTitle: 'Data-logger reviews and 12-monthly vaccine storage self-audit',
+      sourceLabel: 'NSW Health: Vaccine storage and cold chain management',
       sourceUrl: 'https://www.health.nsw.gov.au/immunisation/Pages/cold-chain-management.aspx',
-      why: 'Twice-daily checks can miss overnight temperature excursions or a failing door seal. Weekly logger downloads catch drift early, and an annual self-audit verifies fridge servicing and probe placement.',
-      nextStep: 'Download and inspect the last 7 days of data-logger readings today, save the file with a clear date, and complete the Strive for 5 Appendix 2 self-audit if it is over 12 months old.'
+      why: 'Twice-daily checks can miss overnight temperature excursions or a failing door seal. Regular logger downloads catch drift early, and NSW Health requires a vaccine storage self-audit at least every 12 months.',
+      nextStep: 'Download and inspect the last 7 days of data-logger readings today, save the file with a clear date, and complete the vaccine storage self-audit if the last one is more than 12 months old.'
     },
     {
       id: 'cc-breach',
@@ -670,7 +670,7 @@
       shortTitle: 'Dispensary layout, hot/cold sink and barcode scanners',
       sourceLabel: 'Health Practitioner Regulation (New South Wales) Regulation 2025, s 11(1)(c) & s 11(2)(a)–(d)',
       sourceUrl: 'https://legislation.nsw.gov.au/view/whole/html/inforce/current/sl-2025-0430',
-      why: 'The Pharmacy Council of NSW highlights lack of hot and cold running water at the dispensary sink and missing or disconnected barcode scanners as recurring routine-inspection findings.',
+      why: 'The Pharmacy Council of NSW lists a dispensary sink without hot and cold running water among its most common routine-inspection failures. A barcode scanner connected to each dispensing station is a separate legal requirement under s 11(2)(d).',
       nextStep: 'Walk the dispensary today: test hot and cold water at the sink, clear clutter off the 1 m² working bench space, and check that every dispensing computer has a working barcode scanner.'
     },
     {
@@ -690,7 +690,7 @@
       shortTitle: 'Schedule 4 dispensary equipment and displayed names',
       sourceLabel: 'Health Practitioner Regulation (New South Wales) Regulation 2025, s 11(1)(e) & Schedule 4 s 1; Pharmacy Council of NSW: The Guide (Note 24)',
       sourceUrl: 'https://legislation.nsw.gov.au/view/whole/html/inforce/current/sl-2025-0430',
-      why: 'Council inspectors check physical equipment against Schedule 4 (including National Measurement Act stamping on scales and measures) and verify that proprietor names are displayed at the entrance and the pharmacist-on-duty name is shown near the dispensary.',
+      why: 'Council inspectors check physical equipment against Schedule 4 (including stamping on scales and measures, as the Council Guide expects) and verify that proprietor names are displayed at the entrance and the pharmacist-on-duty name is shown near the dispensary.',
       nextStep: 'Check your dispensary cupboard item by item against Schedule 4, verify stamping and condition of scales and measures, and confirm today\'s pharmacist-on-duty sign is accurate.'
     },
 
@@ -698,7 +698,7 @@
     {
       id: 'rec-2yr',
       group: 'records',
-      text: 'Are dispensed prescriptions, paper copies of S8 and Schedule 4D anabolic steroid prescriptions (filed separately from other scripts), emergency supply records and urgent-use orders kept on the premises for at least 2 years and producible without delay?',
+      text: 'Are dispensed prescriptions, paper copies of S8 and Schedule 4D anabolic steroid prescriptions (filed separately from other scripts), emergency supply records and urgent-use orders kept for at least 2 years and available to show an authorised officer on request?',
       shortTitle: '2-year statutory prescription and supply records',
       sourceLabel: 'Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), ss 57, 115–116 & 185',
       sourceUrl: 'https://legislation.nsw.gov.au/view/html/inforce/current/sl-2026-0330',
@@ -730,7 +730,7 @@
     {
       id: 'staff-reg',
       group: 'staff',
-      text: 'Have you checked that every pharmacist and intern working at the pharmacy (including locums) holds current Ahpra registration without undisclosed conditions, meets annual renewal (by 30 November) and CPD (40 credits by 30 September), and has valid professional indemnity insurance (at least $20 million)?',
+      text: 'Have you checked that every pharmacist and intern working at the pharmacy (including locums) holds current Ahpra registration, that you know about any conditions on it, and that each pharmacist meets annual renewal (by 30 November), CPD (40 credits each year to 30 September) and professional indemnity insurance (at least $20 million) requirements?',
       shortTitle: 'Pharmacist Ahpra registration, CPD and PII verification',
       sourceLabel: 'Pharmacy Board of Australia: Registration Renewal, CPD Registration Standard & PII Registration Standard',
       sourceUrl: 'https://www.pharmacyboard.gov.au/Registration/Registration-Renewal',
@@ -776,8 +776,8 @@
       shortTitle: 'OTP photo ID, written authorities, returned doses and self-audit',
       sourceLabel: 'NSW Health: OTP Clinical Companion for Community Pharmacists (Oct 2026); Pharmacy Council of NSW: Proprietor oversight audit areas',
       sourceUrl: 'https://www.health.nsw.gov.au/aod/professionals/Publications/opioid-treatment-companion-pharmacist.pdf',
-      why: 'Acting on verbal dose changes, dosing without a current photo ID on file, or returning take-away doses to stock are high-risk patient-safety and regulatory breaches. The Pharmacy Council recommends auditing at least 15% of OTP patients every 6–12 months.',
-      nextStep: 'Sample at least 15% of active OTP patient files this week to check colour photo IDs, current prescriptions and written dose-change authorities, and complete the NSW Health OTP self-audit tool.'
+      why: 'Acting on verbal dose changes, dosing without a current photo ID on file, or returning take-away doses to stock are high-risk patient-safety and regulatory breaches. The Pharmacy Council of NSW lists OTP among the areas proprietors should audit.',
+      nextStep: 'Sample a set of active OTP patient files this week to check colour photo IDs, current prescriptions and written dose-change authorities, and complete the NSW Health OTP self-audit tool.'
     },
 
     // Group 7: Privacy
@@ -798,7 +798,7 @@
       shortTitle: 'Health record retention (7 years / age 25) and 30-day data breach assessment',
       sourceLabel: 'Health Records and Information Privacy Act 2002 (NSW), s 25; Privacy Act 1988 (Cth), Part IIIC (s 26WH)',
       sourceUrl: 'https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-2002-071',
-      why: 'While dispensing records under the medicines regulation have a 2-year minimum, NSW health records (such as vaccination consents and clinical records) must be kept for 7 years (or until age 25 for minors). Suspected breaches must be assessed within 30 calendar days under the Notifiable Data Breaches scheme.',
+      why: 'Medicines law sets a 2-year minimum for dispensing records, but NSW health privacy law requires private health service providers to keep health records (such as vaccination consents and clinical notes) for 7 years after the last service (or until age 25 for information collected as a child). Suspected breaches must be assessed within 30 calendar days under the Notifiable Data Breaches scheme.',
       nextStep: 'Confirm your digital and paper retention settings cover 7 years (and age 25 for child records), and keep the OAIC quick-reference data breach response guide in your dispensary manager folder.'
     }
   ];
@@ -807,7 +807,7 @@
     {
       min: 85,
       range: '85–100',
-      label: 'Ready',
+      label: 'Mostly in place',
       cls: 'tag-ok',
       summary: 'Most core checks are in place. Close any remaining items below and keep dated evidence ready.'
     },
@@ -1007,7 +1007,7 @@
     elRepSummary.textContent = band.summary;
     elRepCounts.textContent =
       `${yesCount} of ${total} confirmed · ${noItems.length} ${noItems.length === 1 ? 'gap' : 'gaps'} · ${unsureItems.length} not sure` +
-      (state.skipOtp ? ' · OTP skipped' : '');
+      (state.skipOtp ? ' · OTP skipped' : '') + (unsureItems.length ? ' · Not sure counts the same as No' : '');
 
     // Group breakdown rows
     elRepBreakdown.innerHTML = GROUPS.map((g) => {
@@ -1024,7 +1024,7 @@
       const hasNo = qs.some((q) => state.answers[q.id] === 'no');
       const hasUnsure = qs.some((q) => state.answers[q.id] === 'unsure');
       let statusCls = 'tag-ok';
-      let statusTxt = 'Ready';
+      let statusTxt = 'In place';
       if (hasNo) { statusCls = 'tag-bad'; statusTxt = 'Gap'; }
       else if (hasUnsure) { statusCls = 'tag-due'; statusTxt = 'Check'; }
       return `
