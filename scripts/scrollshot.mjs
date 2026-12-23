@@ -139,14 +139,14 @@ async function interactions(page, vp, errors) {
   const fs1 = await page.evaluate(firstScreen);
   check(fs1.allFour && fs1.headerDemo, `${tag} hero first screen: audience ${fs1.audience}, job ${fs1.job} ("${fs1.h1}"), benefit ${fs1.benefit}, private-demo step ${fs1.nextStep}, header demo ${fs1.headerDemo} (${fs1.words} words)`);
 
-  // Hero: a quiet week beside one exception (fictional Wattle Grove), both above the fold on phones.
-  const wk = await page.evaluate(() => {
-    const cards = [...document.querySelectorAll('.hero .wk')];
-    return { n: cards.length, text: cards.map((c) => c.innerText.replace(/\s+/g, ' ')), fold: cards.every((c) => { const r = c.getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }) };
-  });
-  check(wk.n === 2 && (vp.width > 920 || wk.fold) && /MON 7 DEC · ONE EXCEPTION/i.test(wk.text[0]) && /Vaccine fridge door seal worn/.test(wk.text[0]) && /Due Sun 13 Dec/.test(wk.text[0]) && /Waiting on: Seal technician · visit booked 7 Dec/.test(wk.text[0])
-    && /MON 14 DEC · A QUIET WEEK/i.test(wk.text[1]) && /Nothing overdue\. Nothing else due until Fri 18 Dec\./.test(wk.text[1]),
-    `${tag} hero: one exception (Mon 7 Dec) beside a quiet week (Mon 14 Dec)${vp.width <= 920 ? ', both above the fold' : ''} ${JSON.stringify(wk.text)}`);
+  // [Changed 23 Dec 2026, design audit stage 4: the two Monday cards and the tilted A4 sheet left the first screen. The
+  //  phone shows both Mondays (its day switch), and only the main heading keeps a highlighted phrase.]
+  const wk = await page.evaluate(() => ({ cards: document.querySelectorAll('.hero .wk, .hero .week').length, sheet: document.querySelectorAll('.hero-ledger-sheet').length,
+    days: [...document.querySelectorAll('.phone-day-b')].map((b) => b.textContent.trim()), hl: [...document.querySelectorAll('.hl')].map((e) => e.closest('h1, h2')?.id || '?'),
+    today: (document.getElementById('p-body')?.innerText || '').replace(/\s+/g, ' ') }));
+  check(wk.cards === 0 && wk.sheet === 0 && wk.days.join('|') === 'Mon 7 Dec|Mon 14 Dec' && wk.hl.join('|') === 'hero-h'
+    && /Nothing overdue\. (Nothing else due until Fri 18 Dec|One action due on Sun 13 Dec)\./.test(wk.today) && !/Waiting on others|Overdue None/.test(wk.today),
+    `${tag} hero: no Monday cards or paper sheet; the phone shows both Mondays and today's summary sentence; one highlighted phrase ${JSON.stringify(wk)}`);
 
   // [Replaces the 5 dock tabs check] Straight answers: 8 questions, each opens and closes from the keyboard.
   const qa = [];
@@ -191,7 +191,7 @@ async function interactions(page, vp, errors) {
   await page.click('#p-tab-today');
   await page.click('.phone-day-b[data-day="7"]');
   const d7 = await phoneState();
-  ph.day = /MON 7 DEC/.test(d7.text) && /Waiting on: Seal technician · visit booked 7 Dec/.test(d7.text) && /Due Sun 13 Dec/.test(d7.text) ? 'ok' : d7.text.slice(0, 120);
+  ph.day = /Mon 7 Dec/i.test(d7.text) && /Nothing overdue\. One action due on Sun 13 Dec\./.test(d7.text) && /Coming up · 2/.test(d7.text) && /Waiting on: Seal technician · visit booked 7 Dec/.test(d7.text) && /Due Sun 13 Dec/.test(d7.text) ? 'ok' : d7.text.slice(0, 120);
   await page.click('.phone-day-b[data-day="14"]');
   await page.click('#p-log'); await page.click('#phone [data-go="save"]');
   const err = await page.evaluate(() => { const e = document.getElementById('p-log-e'); return e && e.textContent; });
@@ -320,10 +320,14 @@ async function siteChecks(browser) {
 
   // The fictional fridge-seal story, read from every place that tells it.
   // [Changed 12 Dec 2026, landing candidates: the phone screens and the interactive A4 that used to tell it were removed.
-  //  It is now told by the hero's two Mondays, the 4 walkthrough screens, the static A4 record and the answers.]
+  //  It is now told by the hero's two Mondays, the 4 walkthrough screens, the static A4 record and the answers.
+  //  23 Dec 2026: the two Mondays are the phone's Today on Mon 7 Dec, not cards.]
   const texts = [await page.evaluate(() => document.body.innerText)];
   const walk = await page.evaluate(() => [0, 1, 2, 3].map((n) => document.getElementById('loop-panel-' + n).textContent.replace(/\s+/g, ' ')).join(' | '));
-  const hero = await page.evaluate(() => document.querySelector('.hero .week').innerText.replace(/\s+/g, ' '));
+  // [Changed 23 Dec 2026: the hero's two Monday cards were removed; the phone's Mon 7 Dec Today tells that part now.]
+  await page.click('#p-tab-today'); await page.click('.phone-day-b[data-day="7"]');
+  const hero = await page.evaluate(() => document.getElementById('p-body').innerText.replace(/\s+/g, ' '));
+  await page.click('.phone-day-b[data-day="14"]');
   const a4 = await page.evaluate(() => document.querySelector('#record').innerText.replace(/\s+/g, ' '));
   const answers = await page.evaluate(() => document.getElementById('questions').textContent.replace(/\s+/g, ' '));
   texts.push(walk, hero, a4, answers);
