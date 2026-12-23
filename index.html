@@ -277,40 +277,27 @@
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); grid-template-areas: "copy side" "actions side"; column-gap: clamp(32px, 5vw, 64px); row-gap: 0; align-items: start; }
   .hero-copy { grid-area: copy; }
   .hero-actions { grid-area: actions; }
-  .week, .journey { grid-area: side; align-self: center; }
+  .journey { grid-area: side; align-self: center; }
   @media (max-width: 920px) {
     .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "side" "actions"; row-gap: 14px; }
     .hero .cta-row { margin-top: 2px; }
   }
   @media (max-width: 520px) { .hero h1 { font-size: 31px; } .hero .lead { margin-top: 8px; } .hero .cta-row { gap: 8px; } .hero .btn-lg { min-height: 48px; } .hero .cta-note { margin-top: 8px; font-size: 13.5px; } }
-  /* A: two Mondays */
-  .week { display: grid; gap: 10px; }
-  .wk { background: #FFFFFF; border: 1px solid var(--hair-strong); border-left-width: 3px; border-radius: 6px; padding: 9px 14px 10px; box-shadow: var(--lift); }
-  .wk-ex { border-left-color: var(--due); }
-  .wk-quiet { border-left-color: var(--ok); }
-  .wk-when { margin: 0 0 3px; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mute); }
-  .wk-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .wk-title { font-weight: 650; font-size: 15.5px; line-height: 1.3; min-width: 0; }
-  .wk-sub { margin: 2px 0 0; font-size: 14px; color: var(--ink-2); line-height: 1.35; }
-  .wk-line { margin: 0; font-weight: 650; color: var(--navy); font-size: 15.5px; line-height: 1.35; }
-  @media (min-width: 921px) { .wk { padding: 16px 20px; } .wk-title, .wk-line { font-size: 18px; } .wk-sub { font-size: 15px; } }
-  .wk-when { font-weight: 500; }
 
   /* ---------- Interactive hero phone (15 Dec 2026, founder's request; landing A had removed it on 13 Dec) ----------
      Matches the current app: white top bar with a 1px light rule, soft navy "+ Log", outlined Ask, white dock with a navy
      active-tab underline, 2px corners, status badges in the app's colours. Fictional Wattle Grove data only. */
-  .hero-a .hero-grid { grid-template-areas: "copy phone" "week phone" "actions phone"; grid-template-rows: auto auto 1fr; }
-  .hero-a .week { grid-area: week; align-self: start; margin-top: 22px; }
+  /* 23 Dec 2026 (design audit): the two Monday cards left the first screen; the phone shows both Mondays. */
+  .hero-a .hero-grid { grid-template-areas: "copy phone" "actions phone"; grid-template-rows: auto 1fr; }
   .hero-a .hero-actions { align-self: start; }
   .hero-a .hero-actions .cta-row { margin-top: 22px; }
-  @media (min-width: 921px) { .hero-a .wk { padding: 11px 16px 12px; } .hero-a .wk-title, .hero-a .wk-line { font-size: 16.5px; } .hero-a .wk-sub { font-size: 14.5px; } }
   .phone-stage { grid-area: phone; min-width: 0; width: 100%; max-width: 360px; justify-self: center; }
   .phone-day { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; margin: 0 0 12px; }
   .phone-day-l { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute); }
   .phone-day-b { min-height: 36px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink-2); background: #FFFFFF; border: 1px solid var(--hair-strong); border-radius: 2px; cursor: pointer; }
   .phone-day-b.is-on { color: #FFFFFF; background: var(--navy); border-color: var(--navy); }
-  /* 15 Dec 2026 (founder): the graph-paper grid and the tilted A4 "Inspection log" sheet behind the demo phone come back,
-     in soft navy. Both were on the page until landing A (13 Dec) rebuilt it. Decoration only: aria-hidden, no clicks. */
+  /* 15 Dec 2026 (founder): the graph-paper grid behind the demo phone, in soft navy. Decoration only. The tilted A4
+     "Inspection log" sheet beside it left the first screen on 23 Dec (design audit). */
   .sec.band, .p-roll-head {
     background-image:
       linear-gradient(to right, rgba(38, 48, 61, 0.026) 1px, transparent 1px),
@@ -329,28 +316,7 @@
             mask-image: radial-gradient(ellipse 68% 66% at 50% 52%, #000 42%, transparent 96%);
   }
   .phone-deck .phone-frame { position: relative; z-index: 2; }
-  .hero-ledger-sheet {
-    position: absolute; left: -74px; bottom: 22px; width: 228px; height: 276px; z-index: 1;
-    display: flex; flex-direction: column; padding: 13px 13px 14px;
-    background: #FFFFFF; border: 1px solid var(--hair-strong); border-radius: 2px;
-    box-shadow: 0 14px 30px -16px rgba(38, 48, 61, 0.22), 0 2px 6px rgba(38, 48, 61, 0.07);
-    transform: rotate(-7.5deg); transform-origin: bottom right; pointer-events: none; user-select: none;
-  }
-  .hero-ledger-sheet::before { content: ''; position: absolute; inset: 5px; border: 1px solid rgba(38, 48, 61, 0.05); pointer-events: none; }
-  .hls-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 7px; border-bottom: 1.5px solid var(--navy);
-    font-family: var(--mono); font-size: 8.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); }
-  .hls-sub { font-size: 8px; font-weight: 500; letter-spacing: 0.05em; color: var(--mute); }
-  .hls-meta { display: flex; justify-content: space-between; padding: 6px 0 5px; border-bottom: 1px solid var(--hair);
-    font-family: var(--mono); font-size: 7.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mute); }
-  .hls-grid { flex: 1; display: flex; flex-direction: column; gap: 12px; padding-top: 6px;
-    background-image:
-      linear-gradient(to right, transparent 38px, rgba(58, 90, 140, 0.14) 38px, rgba(58, 90, 140, 0.14) 39px, transparent 39px),
-      repeating-linear-gradient(to bottom, transparent 0, transparent 21px, rgba(38, 48, 61, 0.08) 21px, rgba(38, 48, 61, 0.08) 22px); }
-  .hls-row { display: flex; align-items: center; gap: 10px; height: 10px; }
-  .hls-row::before { content: ''; flex-shrink: 0; width: 24px; height: 3.5px; border-radius: 1px; background: rgba(38, 48, 61, 0.22); }
-  .hls-row::after { content: ''; width: var(--w, 62%); height: 3.5px; border-radius: 1px; background: rgba(38, 48, 61, 0.12); }
-  @media (max-width: 1080px) { .hero-ledger-sheet { left: -34px; width: 200px; height: 252px; transform: rotate(-6deg); } }
-  @media (max-width: 767.98px) { .hero-ledger-sheet { display: none; } .phone-deck::before { inset: -16px -12px -12px -12px; } }
+  @media (max-width: 767.98px) { .phone-deck::before { inset: -16px -12px -12px -12px; } }
   /* The app's All pharmacies | Single switch (shown in the app with 2 or more pharmacies) and its side-by-side rollup. */
   .p-scope { display: flex; margin: 0 0 8px; padding: 2px; background: var(--band); border: 1px solid var(--hair); border-radius: 2px; }
   .p-scope button { flex: 1; min-height: 34px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink-2); background: transparent; border: 0; border-radius: 2px; cursor: pointer; }
@@ -384,14 +350,6 @@
   .p-h { margin: 0 0 2px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
   .p-lede { margin: 0 0 6px; font-size: 13.5px; color: var(--ink-2); }
   .p-grp { margin: 12px 0 2px; font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute); }
-  .p-week { margin-top: 10px; padding: 8px 10px 10px; background: var(--band); border: 1px solid var(--hair); border-left: 2px solid var(--oxford); border-radius: 2px; }
-  .p-week-h { margin: 0 0 4px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
-  .p-wk { display: flex; width: 100%; justify-content: space-between; align-items: baseline; gap: 8px; min-height: 34px; padding: 6px 0; margin: 0; font: inherit; font-size: 13.5px; text-align: left; color: var(--ink); background: none; border: 0; border-top: 1px solid var(--hair); }
-  .p-wk:first-of-type { border-top: 0; }
-  button.p-wk { cursor: pointer; }
-  .p-wk-k { flex: none; color: var(--ink-2); }
-  .p-wk-v { min-width: 0; text-align: right; font-weight: 600; }
-  .p-wk-v.is-none { font-weight: 400; color: var(--mute); }
   .p-btn { display: flex; width: 100%; align-items: center; justify-content: center; min-height: 44px; margin-top: 10px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 600; color: var(--oxford); background: #FFFFFF; border: 1px solid var(--oxford); border-radius: 2px; cursor: pointer; }
   .p-btn.is-primary { color: #FFFFFF; background: var(--oxford); }
   .p-done { margin: 10px 0 0; font-size: 13.5px; color: var(--ok); }
@@ -446,7 +404,7 @@
   .phone-frame .p-dock button:focus-visible { outline-offset: -4px; }
   .phone-frame.is-large .phone-screen { font-size: 16px; }
   .phone-frame.is-large .p-row-t, .phone-frame.is-large .p-calm { font-size: 16.5px; }
-  .phone-frame.is-large .p-row-s, .phone-frame.is-large .p-wk, .phone-frame.is-large .p-detail, .phone-frame.is-large .p-tl li, .phone-frame.is-large .p-cv li { font-size: 15px; }
+  .phone-frame.is-large .p-row-s, .phone-frame.is-large .p-detail, .phone-frame.is-large .p-tl li, .phone-frame.is-large .p-cv li { font-size: 15px; }
   .phone-hint { margin: 10px 4px 0; font-size: 13.5px; line-height: 1.45; color: var(--mute); text-align: center; }
   @media (hover: none) { .phone-keys { display: none; } }
   @media (prefers-reduced-motion: no-preference) {
@@ -454,8 +412,7 @@
     @keyframes p-in { from { opacity: 0.4; } to { opacity: 1; } }
   }
   @media (max-width: 920px) {
-    .hero-a .hero-grid { grid-template-areas: "copy" "week" "actions" "phone"; grid-template-rows: none; }
-    .hero-a .week { margin-top: 0; }
+    .hero-a .hero-grid { grid-template-areas: "copy" "actions" "phone"; grid-template-rows: none; }
     .hero-a .hero-actions .cta-row { margin-top: 2px; }
     .phone-stage { margin-top: 18px; }
     .phone-screen { min-height: 560px; }
@@ -508,6 +465,44 @@
   .tour-btn[hidden] { display: none; }
   .tour-btn:focus-visible { outline: 2px solid var(--oxford); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .tour-ptr, .tour-ptr svg { transition: none; } }
+
+  /* ---------- 23 Dec 2026 (owner, design audit stage 4): readable sizes, a phone preview that matches the app ----------
+     1. No text under 13 px and no button under 44 px tall, in the page and in the phone preview.
+     2. The phone's Today: a small date, the summary sentence as the headline, one grouped list with one tag per row,
+        plain group headings, and the weekly look-over as a quiet line at the end (as the app shows it).
+     3. A shorter page on phones: less space between sections. The site's colours, fonts and corners stay as they are. */
+  .eyebrow, .phone-day-l, .tag, .lbl, .a4-sec, .a4-seal, .nsw-badge, .aud-tag, .p-pill, .p-dock button, .p-roll-head, .p-roll-note, .p-status, .p-ro { font-size: 13px; }
+  .btn.header-cta { min-height: 44px; height: 44px; }
+  .nav-toggle { width: 44px; height: 44px; }
+  .phone-day-b, .p-ask, .p-log, .p-scope button, .tour-btn, .footer-link-btn, .p-seg button, .p-mark, .p-back, .p-chip { min-height: 44px; }
+  .btn.header-cta { white-space: nowrap; }
+  @media (max-width: 760px) { .btn.header-cta { padding: 0 12px; } .nav-toggle { width: 44px; height: 44px; } }
+  @media (max-width: 380px) { .btn.header-cta { padding: 0 10px; font-size: 13px; } }
+  @media (min-width: 921px) { .phone-screen { min-height: 540px; } }
+  .p-date { margin: 0 0 2px; font-size: 13px; letter-spacing: 0; color: var(--mute); }
+  .p-calm { font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
+  .phone-frame.is-large .p-calm { font-size: 20px; }
+  .p-tlist { margin-top: 10px; padding: 0 10px; border: 1px solid var(--hair-strong); border-radius: 2px; }
+  .p-tlist .p-row:last-child, .p-tlist .p-detail:last-child { border-bottom: 0; }
+  .p-grp { margin: 10px 0 0; font-family: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--mute); }
+  .p-tlist + .p-row { margin-top: 4px; }
+  .p-weekline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 10px; margin: 8px 0 0; font-size: 13.5px; color: var(--mute); }
+  .p-weekline .p-link { min-height: 44px; padding: 0 2px; }
+  .a4-head span, .a4-photos figure { font-size: 13px; }
+  .a4-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 140px)); }
+  .a4-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  @media (max-width: 700px) {
+    .sec { padding: 36px 0; }
+    .hero { padding-bottom: 28px; }
+    .phone-stage { margin-top: 12px; }
+    .phone-screen { min-height: 470px; }
+    .phone-hint { margin-top: 8px; }
+    .nsw-grid { gap: 0; border-top: 1px solid var(--hair-strong); }
+    .nsw-row { padding: 12px 0; background: none; border: 0; border-bottom: 1px solid var(--hair-strong); border-radius: 0; }
+    .nsw-row p { font-size: 14.5px; }
+    .aud-grid { gap: 10px; }
+    .aud-card { gap: 8px; padding: 16px; }
+  }
 </style>
 </head>
 <body>
@@ -547,7 +542,8 @@
 <main id="main">
 <div id="top"></div>
   <!-- HERO (candidate A, "weekly question") with the interactive phone back beside it (15 Dec 2026, founder's request).
-       Phones: copy, the two Mondays and the private demo stay in the first screen; the phone follows straight after.
+       Phones: copy and the private demo stay in the first screen; the phone follows straight after. 23 Dec 2026: the two
+       Monday cards and the tilted A4 sheet left the first screen; the phone's day switch shows both Mondays.
        Desktop: the phone sits beside the copy. Everything in the phone is the fictional Wattle Grove Pharmacy. -->
   <section class="hero hero-a" aria-labelledby="hero-h">
     <div class="wrap hero-grid">
@@ -555,17 +551,6 @@
         <p class="eyebrow" data-fold="audience">For NSW community pharmacy owners</p>
         <h1 id="hero-h" data-fold="job">What still needs your attention <span class="hl hl-brass">this week</span>?</h1>
         <p class="lead" data-fold="benefit">PharmLedger answers it on your phone: what's due, what's still open from site visits, and a dated record of what you checked.</p>
-      </div>
-      <div class="week" role="group" aria-label="Two Mondays at Wattle Grove Pharmacy, a fictional pharmacy">
-        <div class="wk wk-ex">
-          <p class="wk-when">Mon 7 Dec · One exception</p>
-          <div class="wk-row"><span class="wk-title">Vaccine fridge door seal worn</span><span class="tag tag-due">Due Sun 13 Dec</span></div>
-          <p class="wk-sub">Waiting on: Seal technician · visit booked 7 Dec</p>
-        </div>
-        <div class="wk wk-quiet">
-          <p class="wk-when">Mon 14 Dec · A quiet week</p>
-          <p class="wk-line">Nothing overdue. Nothing else due until Fri 18 Dec.</p>
-        </div>
       </div>
       <div class="hero-actions">
         <div class="cta-row">
@@ -578,23 +563,11 @@
       <!-- Interactive phone: the app's five tabs, + Log and Ask, on the fictional Wattle Grove Pharmacy. Nothing is saved or sent. -->
       <div class="phone-stage" id="phone-stage">
         <div class="phone-day" role="group" aria-label="Which Monday the phone shows">
-          <span class="phone-day-l" aria-hidden="true">Show the phone on</span>
+          <span class="phone-day-l" aria-hidden="true">Phone shows</span>
           <button type="button" class="phone-day-b" data-day="7" aria-pressed="false">Mon 7 Dec</button>
           <button type="button" class="phone-day-b is-on" data-day="14" aria-pressed="true">Mon 14 Dec</button>
         </div>
         <div class="phone-deck">
-          <div class="hero-ledger-sheet" aria-hidden="true">
-            <div class="hls-head"><span>Inspection log</span><span class="hls-sub">A4</span></div>
-            <div class="hls-meta"><span>Date</span><span>Check / Proof</span></div>
-            <div class="hls-grid">
-              <div class="hls-row" style="--w:66%"></div>
-              <div class="hls-row" style="--w:54%"></div>
-              <div class="hls-row" style="--w:72%"></div>
-              <div class="hls-row" style="--w:48%"></div>
-              <div class="hls-row" style="--w:60%"></div>
-              <div class="hls-row" style="--w:52%"></div>
-            </div>
-          </div>
         <div class="phone-frame" id="phone" role="region" aria-label="Interactive PharmLedger phone, fictional Wattle Grove Pharmacy">
           <div class="phone-screen">
             <div class="p-status" aria-hidden="true"><span class="mono">9:41</span><span class="p-status-dots"><i></i><i></i><i></i></span></div>
@@ -615,7 +588,7 @@
             </div>
             <div class="p-body" id="p-body" role="tabpanel" aria-labelledby="p-tab-today" tabindex="-1">
               <!-- Without script: the quiet week, as the app shows it. -->
-              <p class="p-date mono">MON 14 DEC 2026 · Wattle Grove Pharmacy</p>
+              <p class="p-date">Mon 14 Dec 2026 · Wattle Grove Pharmacy</p>
               <p class="p-calm">Nothing overdue. Nothing else due until Fri 18 Dec.</p>
             </div>
             <p class="p-toast" id="p-toast" role="status" aria-live="polite"></p>
@@ -640,7 +613,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Your week, screen by screen</p>
-        <h2 id="walk-h">How one exception becomes a <span class="hl hl-green">quiet week</span> again.</h2>
+        <h2 id="walk-h">How one exception becomes a quiet week again.</h2>
         <p class="sec-sub">Four fixed screens from a fictional pharmacy: the worn fridge seal from the 3 Dec site visit, followed up and closed.</p>
       </div>
       <div class="loop" id="loop">
@@ -733,7 +706,7 @@
     <div class="wrap split">
       <div class="sec-head">
         <p class="eyebrow">The record it leaves</p>
-        <h2 id="record-h">Closed actions land on <span class="hl hl-blue">the record</span>, <span class="h-tail">next to the site visit you signed.</span></h2>
+        <h2 id="record-h">Closed actions land on the record, <span class="h-tail">next to the site visit you signed.</span></h2>
         <p class="sec-sub">From the A4 Evidence Pack: the 3 Dec site visit and the fridge-seal action, with both photos. Black and white, like the print.</p>
       </div>
       <div class="stage">
@@ -767,7 +740,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Straight answers</p>
-        <h2 id="qa-h">What owners <span class="hl hl-brass">ask first</span>.</h2>
+        <h2 id="qa-h">What owners ask first.</h2>
       </div>
       <div class="qa-list">
         <details data-topic="dispensing"><summary>Does it replace my dispensing software?</summary>
@@ -794,7 +767,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Built for proprietors</p>
-        <h2 id="aud-h"><span class="hl hl-blue">One pharmacy</span>, <span class="h-tail">or several with partners.</span></h2>
+        <h2 id="aud-h">One pharmacy, <span class="h-tail">or several with partners.</span></h2>
       </div>
       <div class="aud-grid">
         <article class="aud-card">
@@ -824,7 +797,7 @@
     <div class="wrap split">
       <div class="sec-head">
         <p class="eyebrow">What it keeps track of</p>
-        <h2 id="nsw-h">The <span class="hl hl-brass">owner's side</span> of the counter, <span class="h-tail">in NSW terms.</span></h2>
+        <h2 id="nsw-h">The owner's side of the counter, <span class="h-tail">in NSW terms.</span></h2>
         <p class="sec-sub">Where a date is set by NSW law, PharmLedger says so. Spot-checks and the A4 pack are good-practice tools, not legal requirements.</p>
       </div>
       <div class="nsw-grid">
@@ -854,7 +827,7 @@
     <div class="wrap demo-grid">
       <div>
         <p class="eyebrow">Private demo</p>
-        <h2 id="demo-h">See it on a pharmacy <span class="hl hl-green">like yours</span>.</h2>
+        <h2 id="demo-h">See it on a pharmacy like yours.</h2>
         <p class="sec-sub">A 10-minute walkthrough with Ali on the fictional Wattle Grove Pharmacy. You're welcome to bring a partner.</p>
         <h3 class="steps-h" style="margin-top:22px">What happens after you ask</h3>
         <ol class="next-steps">
@@ -1143,7 +1116,7 @@
       if (o.go) return '<button type="button" class="p-row" data-go="' + o.go + '"' + (o.exp !== undefined ? ' aria-expanded="' + o.exp + '"' : '') + '>' + inner + '</button>';
       return '<div class="p-row">' + inner + '</div>';
     };
-    const dateBar = () => '<p class="p-date mono">MON ' + S.day + ' DEC 2026 · Wattle Grove Pharmacy</p>';
+    const dateBar = () => '<p class="p-date">Mon ' + S.day + ' Dec 2026 · Wattle Grove Pharmacy</p>';
     const back = (label) => '<button type="button" class="p-back" data-go="back">‹ ' + label + '</button>';
     const sealOpen = () => d7();
     const openCount = () => (sealOpen() ? 1 : 0) + S.logged.length;
@@ -1160,7 +1133,7 @@
             { n: 'Harbour View', open: '0', s8: '2 Feb', visit: '19 Nov' },
             { n: 'Bayside', open: '1', s8: '20 Jan', visit: '12 Nov' }
           ];
-          let a = sw + '<p class="p-date mono">MON ' + S.day + ' DEC 2026 · All pharmacies</p>';
+          let a = sw + '<p class="p-date">Mon ' + S.day + ' Dec 2026 · All pharmacies</p>';
           a += '<p class="p-calm">0 overdue and 1 more this week, across 3 pharmacies.</p>';
           a += '<div class="p-roll" role="table" aria-label="Pharmacies side by side"><div class="p-roll-head" role="row"><span role="columnheader">Pharmacy</span><span role="columnheader">Open</span><span role="columnheader">S8 due</span><span role="columnheader">Last visit</span></div>';
           rows.forEach((r) => {
@@ -1170,34 +1143,29 @@
           a += '</div><p class="p-roll-note">Harbour View and Bayside are made-up examples. Tap Wattle Grove to open it.</p>';
           return a;
         }
+        // 23 Dec 2026 (design audit): Today as the app shows it now. A small date, the summary sentence as the headline,
+        // then one grouped list where each row carries one status tag. No "This week" card; the weekly look-over is a
+        // quiet line at the end, as in the app.
         let h = sw + dateBar();
-        if (d7()) h += '<p class="p-calm">Nothing overdue.</p><p class="p-calm-sub">Waiting on someone: 1 follow-up</p>';
-        else h += '<p class="p-calm">Nothing overdue. Nothing else due until Fri 18 Dec.</p>';
-        h += '<div class="p-week"><p class="p-week-h">This week · ' + (d7() ? '7–13 Dec' : '14–20 Dec') + '</p>';
-        const line = (k, v, go) => {
-          const val = '<span class="p-wk-v' + (v ? '' : ' is-none') + '">' + (v || 'None') + '</span>';
-          return go ? '<button type="button" class="p-wk" data-go="' + go + '"><span class="p-wk-k">' + k + '</span>' + val + '</button>'
-            : '<p class="p-wk"><span class="p-wk-k">' + k + '</span>' + val + '</p>';
-        };
-        h += line('Overdue', '');
-        h += line('Waiting on others', d7() ? '1 · fridge seal' : '', d7() ? 'action' : '');
-        if (S.logged.length) h += line('Open on you', String(S.logged.length), 'tab:actions');
-        h += line('Next', d7() ? 'Fridge seal, Sun 13 Dec' : 'S8 stocktake, Fri 18 Dec');
+        const n = S.logged.length;
+        const more = n ? ' ' + n + (n === 1 ? ' new action is open.' : ' new actions are open.') : '';
+        if (d7()) h += '<p class="p-calm">Nothing overdue. One action due on Sun 13 Dec.' + more + '</p>';
+        else h += '<p class="p-calm">Nothing overdue. Nothing else due until Fri 18 Dec.' + more + '</p>';
+        const up = d7() ? 2 : 1;
+        h += '<div class="p-tlist">';
+        if (n) {
+          h += '<p class="p-grp">Open actions · ' + n + '</p>';
+          h += row({ t: n === 1 ? esc(S.logged[0]) : n + ' actions you logged', s: 'Logged on this page · not saved', pill: pill('is-quiet', 'Open'), go: 'tab:actions' });
+        }
+        h += '<p class="p-grp">Coming up · ' + up + '</p>';
+        if (d7()) h += row({ t: 'Vaccine fridge door seal worn', s: 'Waiting on: Seal technician · visit booked 7 Dec', pill: pill('is-due', 'Due Sun 13 Dec'), go: 'action' });
+        h += row({ t: 'S8 stocktake', s: 'Required by law, every 3 months · last 18 Sep', pill: pill(d7() ? 'is-quiet' : 'is-due', 'Due Fri 18 Dec'), go: 's8', exp: S.s8 });
+        if (S.s8) h += '<div class="p-detail" id="p-s8"><p>Required by law, every 3 months. Your DD book stays your register; PharmLedger only keeps the date in front of you.</p><button type="button" class="p-link" data-go="ics">Add to calendar (.ics)</button></div>';
         h += '</div>';
+        h += row({ t: 'See all scheduled items', go: 'tab:reviews' });
         h += looked
           ? '<p class="p-done"><b>That’s the week.</b> Looked over Mon ' + S.day + ' Dec · <button type="button" class="p-link" data-go="unlook">Undo</button></p>'
-          : '<button type="button" class="p-btn" data-go="look">I’ve looked over this week</button>';
-        if (d7()) {
-          h += '<p class="p-grp">Waiting on others</p>';
-          h += row({ t: 'Vaccine fridge door seal worn', s: 'Waiting on: Seal technician · visit booked 7 Dec', pill: pill('is-due', 'Due Sun 13 Dec'), go: 'action' });
-        }
-        h += '<p class="p-grp">Coming up</p>';
-        h += row({ t: 'S8 stocktake', s: 'Fri 18 Dec · every 3 months (last 18 Sep)', pill: pill('is-law', 'By law'), go: 's8', exp: S.s8 });
-        if (S.s8) h += '<div class="p-detail" id="p-s8"><p>Required by law, every 3 months. Your DD book stays your register; PharmLedger only keeps the date in front of you.</p><button type="button" class="p-link" data-go="ics">Add to calendar (.ics)</button></div>';
-        if (!d7()) {
-          h += '<p class="p-grp">Recently closed</p>';
-          h += row({ t: 'Vaccine fridge door seal worn', s: 'Repair confirmed and closed 12 Dec', pill: pill('is-ok', '✓ Closed'), go: 'action' });
-        }
+          : '<p class="p-weekline"><span>This week · ' + (d7() ? '7–13 Dec' : '14–20 Dec') + '</span><button type="button" class="p-link" data-go="look">I’ve looked over this week</button></p>';
         return h;
       },
       reviews() {
