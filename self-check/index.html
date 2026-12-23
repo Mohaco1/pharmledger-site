@@ -534,7 +534,10 @@
   ];
 
   // `duty` marks a check whose source is an Act or Regulation, and says that duty in plain words. The report leads with
-  // any of these answered No. A check without it rests on guidelines, standards or program rules.
+  // any of these answered No. A check without it rests on guidelines, standards or program rules. 23 Dec 2026: a check is
+  // a legal duty only where the PharmLedger app's own NSW rules list gives it an Act or Regulation, and the duty sentence
+  // names only the parts that list covers (the premises registration question and displayed names rest on the Council's
+  // pages there, so they are not called legal duties here).
   const QUESTIONS = [
     // Group 1: S8 and drugs of addiction registers
     {
@@ -573,7 +576,7 @@
     {
       id: 's8-receipts',
       group: 's8',
-      duty: 'Tell the supplier within 24 hours that a Schedule 8 delivery has arrived, and send a written order for any phone, fax or email order.',
+      duty: 'Tell the supplier within 24 hours that a Schedule 8 delivery has arrived, and make sure a written order for any phone, fax or email order reaches the supplier within 14 days.',
       text: 'When an S8 delivery arrives, is it entered into the register straight away with written or electronic notice of receipt sent to the supplier within 24 hours (and, for phone, fax or email orders, a written order that reaches the supplier within 14 days of supply)?',
       shortTitle: 'S8 order receipts within 24 hours',
       sourceLabel: 'Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), s 194; NSW Health: Management of Schedule 8 medicines',
@@ -618,7 +621,7 @@
     {
       id: 'prem-dispensary',
       group: 'premises',
-      duty: 'Have a dispensary that meets the NSW rules for size, light, bench space, hot and cold water, and a barcode scanner at every dispensing station.',
+      duty: 'Have a dispensary that is lit and ventilated, with a sink with hot and cold running water, a clear working bench, and a barcode scanner at every dispensing station.',
       text: 'Does your dispensary meet NSW premises requirements — at least 8 m² (unless approved by the Council), lit and ventilated, an impervious sink with hot and cold running water, a bench at least 40 cm wide with 1 m² clear working space, and a barcode scanner connected to every dispensing station?',
       shortTitle: 'Dispensary layout, hot/cold sink and barcode scanners',
       sourceLabel: 'Health Practitioner Regulation (New South Wales) Regulation 2025, s 11(1)(c) & s 11(2)(a)–(d)',
@@ -629,7 +632,7 @@
     {
       id: 'prem-refs',
       group: 'premises',
-      duty: 'Give every pharmacist, locums included, access to the current reference books and websites NSW requires, with written instructions on site.',
+      duty: 'Give every pharmacist, locums included, ready access to the current reference books and websites NSW requires.',
       text: 'Are current editions of all mandatory NSW reference publications (including digital Therapeutic Guidelines, Australian Medicines Handbook, AusDI or MIMS, Poisons Schedules and NSW medicines legislation) readily accessible to every pharmacist including locums, with written access instructions kept on site?',
       shortTitle: 'Current mandatory reference publications and locum access',
       sourceLabel: 'Health Practitioner Regulation (New South Wales) Regulation 2025, s 11(1)(f), s 13 & Schedule 4; Pharmacy Council of NSW: Passing your routine inspection',
@@ -640,7 +643,7 @@
     {
       id: 'prem-equip',
       group: 'premises',
-      duty: 'Have all the dispensary equipment NSW requires on site and in working order, and show the names that must be displayed.',
+      duty: 'Have all the dispensary equipment NSW requires on site and in working order.',
       text: 'Is all required Schedule 4 dispensary equipment on site and maintained (including stamped dispensing balance, scales to 1 kg, stamped 200/100/10/5 mL measures, mortars and pestles, spatulas, ointment slab and counting tray), and are proprietor names and the pharmacist-on-duty name displayed?',
       shortTitle: 'Schedule 4 dispensary equipment and displayed names',
       sourceLabel: 'Health Practitioner Regulation (New South Wales) Regulation 2025, s 11(1)(e) & Schedule 4 s 1; Pharmacy Council of NSW: The Guide (Note 24)',
@@ -697,10 +700,9 @@
     {
       id: 'staff-renewal',
       group: 'staff',
-      duty: 'Keep the pharmacy’s registration with the Pharmacy Council current, lodge every owner’s yearly financial-interest declaration, and tell the Council about changes.',
       text: 'Is your pharmacy premises registration current with the Pharmacy Council of NSW (renewed annually by 30 June), have all financial interest holders lodged their annual declarations, and have any ownership, trading name or structural changes been notified to the Council?',
       shortTitle: 'Pharmacy Council premises registration and annual declarations',
-      sourceLabel: 'Health Practitioner Regulation National Law (NSW), Schedule 5F cll 3, 4 & 15; Pharmacy Council of NSW: Annual renewals and financial interests declaration',
+      sourceLabel: 'Pharmacy Council of NSW: Annual renewals and financial interests declaration',
       sourceUrl: 'https://www.hpca.nsw.gov.au/councils/pharmacy/annual-renewals',
       why: 'Missing the 30 June premises renewal deadline, failing to lodge annual financial-interest declarations, or making unnotified ownership or dispensary changes can jeopardise premises registration.',
       nextStep: 'Locate your current Pharmacy Council premises registration receipt and confirm that every proprietor\'s financial-interest declaration, trading name and dispensary layout match the Council register.'
@@ -743,7 +745,7 @@
     {
       id: 'priv-consult',
       group: 'privacy',
-      duty: 'Have a consultation area where others can’t easily overhear, a current privacy policy and collection notice, and secure patient information.',
+      duty: 'Have a current privacy policy and collection notice, and keep patient information secure.',
       text: 'Does your pharmacy have a consultation area where a pharmacist\'s conversation is not reasonably likely to be overheard by others, a current privacy policy (APP 1) and collection notice (APP 5), and reasonable security protecting patient information (APP 11)?',
       shortTitle: 'Private consultation area and Australian Privacy Principles',
       sourceLabel: 'Health Practitioner Regulation (New South Wales) Regulation 2025, s 11(1)(d); Privacy Act 1988 (Cth), APPs 1, 5 & 11',

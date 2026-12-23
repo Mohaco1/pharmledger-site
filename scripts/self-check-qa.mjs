@@ -19,9 +19,9 @@ let fails = 0; let n = 0;
 const ok = (name, cond, extra = '') => { n++; if (!cond) fails++; console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${cond ? '' : ' :: ' + extra}`); };
 const shot = async (p, name) => { if (!process.env.SHOTS) return; fs.mkdirSync(process.env.SHOTS, { recursive: true }); await p.screenshot({ path: path.join(process.env.SHOTS, name + '.png') }); };
 
-// Every check on the page and whether its No is a breach of an Act or Regulation (from each question's own source).
-const LAW = ['s8-register', 's8-stocktake', 's8-storage', 's8-receipts', 'prem-dispensary', 'prem-refs', 'prem-equip', 'rec-2yr', 'rec-directions', 'staff-renewal', 'otp-reg', 'priv-consult', 'priv-retention'];
-const OTHER = ['cc-temp', 'cc-logger', 'cc-breach', 'rec-oversight', 'staff-reg', 'staff-supervision', 'otp-dosing'];
+// Every check on the page and whether its No is a breach of an Act or Regulation (an Act or Regulation in the PharmLedger app's NSW rules list).
+const LAW = ['s8-register', 's8-stocktake', 's8-storage', 's8-receipts', 'prem-dispensary', 'prem-refs', 'prem-equip', 'rec-2yr', 'rec-directions', 'otp-reg', 'priv-consult', 'priv-retention'];
+const OTHER = ['cc-temp', 'cc-logger', 'cc-breach', 'rec-oversight', 'staff-reg', 'staff-renewal', 'staff-supervision', 'otp-dosing'];
 
 const b = await chromium.launch();
 for (const w of [390, 1280]) {
