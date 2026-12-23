@@ -279,44 +279,22 @@
   .rep-top-title { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); }
   .rep-date { font-family: var(--mono); font-size: 12px; color: var(--mute); }
 
-  .rep-score-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px 24px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--hair-strong); }
-  .rep-score-box { min-width: 120px; padding: 12px 14px; background: var(--band); border: 1px solid var(--hair-strong); border-radius: 2px; text-align: center; }
-  .rep-score-num { display: block; font-family: var(--mono); font-size: clamp(32px, 5.5vw, 42px); font-weight: 600; line-height: 1; color: var(--navy); letter-spacing: -0.03em; }
-  .rep-score-of { display: block; margin-top: 4px; font-family: var(--mono); font-size: 11.5px; color: var(--mute); text-transform: uppercase; letter-spacing: 0.05em; }
-  .rep-band-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 6px; }
-  .rep-band-kicker { font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute); }
-  .rep-band-label { font-size: 22px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.2; }
-  .rep-band-tag { padding: 3px 9px; font-size: 11.5px; }
+  /* The result in words: no score, count, rating or status colour for the overall result (23 Dec 2026, owner). */
+  .rep-lead { padding: 16px 0 4px; }
+  .rep-lead-title { margin: 0 0 6px; font-size: 22px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.25; }
   .rep-summary { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
-  .rep-counts { margin: 6px 0 0; font-family: var(--mono); font-size: 12.5px; color: var(--mute); }
-  @media (max-width: 560px) {
-    .rep-score-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .rep-score-box { text-align: left; display: flex; align-items: baseline; gap: 8px; padding: 11px 14px; }
-    .rep-score-of { margin-top: 0; }
-  }
 
-  .rep-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 0 18px; border-bottom: 1px solid var(--hair); }
+  .rep-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 16px 0 0; border-top: 1px solid var(--hair); }
   @media (max-width: 520px) {
     .rep-actions .btn { flex: 1 1 100%; }
   }
 
   .rep-h { margin: 18px 0 8px; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); }
-  .rep-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
-  .rep-table th, .rep-table td { text-align: left; vertical-align: middle; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--hair); overflow-wrap: anywhere; }
-  .rep-table th { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute); border-bottom-color: var(--hair-strong); }
-  .rep-table .col-area { width: 52%; }
-  .rep-table .col-score { width: 22%; font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
-  .rep-table .col-status { width: 26%; text-align: right; padding-right: 0; }
-  @media (max-width: 390px) {
-    .rep-table { font-size: 13.5px; }
-    .rep-table .col-area { width: 50%; }
-    .rep-table .col-score { width: 24%; font-size: 12px; }
-    .rep-table .col-status { width: 26%; }
-  }
+  .rep-h[hidden] { display: none; }
 
   .gap-list { display: grid; gap: 12px; margin-top: 10px; }
-  .gap-card { padding: 14px 16px; border: 1px solid var(--hair-strong); border-left: 3px solid var(--bad); border-radius: 2px; background: #FFFFFF; break-inside: avoid; }
-  .gap-card.is-unsure { border-left-color: var(--due); }
+  .gap-card { padding: 14px 16px; border: 1px solid var(--hair-strong); border-left: 3px solid var(--hair-strong); border-radius: 2px; background: #FFFFFF; break-inside: avoid; }
+  .gap-card.is-law { border-left-color: var(--navy); }
   .gap-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-bottom: 6px; }
   .gap-area { font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mute); }
   .gap-title { margin: 0 0 8px; font-size: 16px; font-weight: 650; color: var(--ink); line-height: 1.35; }
@@ -324,8 +302,7 @@
   .gap-detail strong { color: var(--ink); font-weight: 600; }
   .gap-source { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--hair); font-size: 12.5px; line-height: 1.45; color: var(--mute); overflow-wrap: anywhere; }
   .gap-source a { color: var(--oxford); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
-  .all-clear { padding: 16px; background: var(--ok-soft); border: 1px solid rgba(42, 117, 80, 0.25); border-left: 3px solid var(--ok); border-radius: 2px; color: #1B4D34; font-size: 15px; line-height: 1.5; }
-  .all-clear strong { display: block; margin-bottom: 4px; color: var(--ok); }
+  .gap-tags { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 
   /* Single soft PharmLedger mention */
   .soft-note { margin: 26px 0 0; padding: 14px 16px; background: var(--band); border: 1px solid var(--hair); border-left: 3px solid var(--brass-line); border-radius: 2px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
@@ -379,19 +356,14 @@
     .stage::after { display: none !important; }
     .report-sheet { max-width: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; color: #111111 !important; }
     .rep-top { border-bottom: 2px solid #111111 !important; }
-    .rep-top-title, .rep-h, .rep-score-num { color: #111111 !important; }
-    .rep-date, .rep-counts, .rep-score-of, .rep-summary, .gap-area, .gap-detail, .gap-source, .q-source { color: #222222 !important; }
-    .rep-score-box { background: #FFFFFF !important; border: 1.5px solid #111111 !important; }
+    .rep-top-title, .rep-h, .rep-lead-title { color: #111111 !important; }
+    .rep-date, .rep-summary, .gap-area, .gap-detail, .gap-source, .q-source { color: #222222 !important; }
     .tag { background: #FFFFFF !important; color: #111111 !important; border: 1px solid #111111 !important; }
-    .rep-table th, .rep-table td { border-bottom-color: #BBBBBB !important; color: #111111 !important; }
     .gap-card { border: 1px solid #888888 !important; border-left: 3px solid #111111 !important; background: #FFFFFF !important; }
-    .gap-card.is-unsure { border-left-style: dashed !important; }
     .soft-note { background: #FFFFFF !important; border: 1px solid #888888 !important; border-left: 3px solid #111111 !important; color: #111111 !important; }
     .soft-note a, .gap-source a, .q-source a { color: #111111 !important; text-decoration: none !important; }
     .gap-source a::after, .q-source a::after { content: " (" attr(href) ")"; font-family: var(--mono); font-size: 8.5pt; color: #333333; word-break: break-all; }
     .rep-print-disclaimer { display: block !important; }
-    .all-clear { background: #FFFFFF !important; border: 1.5px solid #111111 !important; color: #111111 !important; }
-    .all-clear strong { color: #111111 !important; }
   }
 </style>
 </head>
@@ -421,7 +393,7 @@
     <div class="wrap-narrow">
       <p class="eyebrow">NSW community pharmacy proprietors</p>
       <h1 id="hero-h">Inspection readiness <span class="hl hl-brass">self-check</span></h1>
-      <p class="lead">20 plain-English checks grounded in NSW pharmacy law and national standards. Answer Yes, No or Not sure to get a scored summary and practical next steps. Answer Yes only if every part of a question is true.</p>
+      <p class="lead">20 plain-English checks grounded in NSW pharmacy law and national standards. Answer Yes, No or Not sure to see which legal duties to fix first, what else needs a look and practical next steps. Answer Yes only if every part of a question is true.</p>
       <p class="hero-meta">
         <span>20 quick questions</span><span class="sep" aria-hidden="true">&middot;</span>
         <span>About 3 minutes</span><span class="sep" aria-hidden="true">&middot;</span>
@@ -446,7 +418,7 @@
     <div class="wrap-narrow">
       <noscript>
         <div class="form-status" data-tone="bad" style="margin-bottom:20px;">
-          JavaScript is required to score this self-check in your browser. Nothing is ever sent to a server.
+          JavaScript is required to run this self-check in your browser. Nothing is ever sent to a server.
         </div>
       </noscript>
 
@@ -459,7 +431,7 @@
 
         <div class="submit-box no-print">
           <div class="submit-copy">
-            <p><strong>Ready for your report?</strong> Calculated instantly in your browser. No email, no sign-up, and nothing leaves this device.</p>
+            <p><strong>Ready for your report?</strong> Put together instantly in your browser. No email, no sign-up, and nothing leaves this device.</p>
           </div>
           <div class="submit-actions">
             <button type="submit" class="btn btn-primary btn-lg" id="btn-generate">View readiness report</button>
@@ -479,42 +451,20 @@
             <span class="rep-date" id="rep-date"></span>
           </div>
 
-          <div class="rep-score-grid">
-            <div class="rep-score-box">
-              <span class="rep-score-num" id="rep-score">0</span>
-              <span class="rep-score-of">out of 100</span>
-            </div>
-            <div>
-              <span class="rep-band-kicker">Readiness band</span>
-              <div class="rep-band-row">
-                <span class="rep-band-label" id="rep-band-label">—</span>
-                <span class="tag rep-band-tag" id="rep-band-tag">—</span>
-              </div>
-              <p class="rep-summary" id="rep-summary"></p>
-              <p class="rep-counts" id="rep-counts"></p>
-            </div>
+          <div class="rep-lead">
+            <h2 class="rep-lead-title" id="rep-lead-title"></h2>
+            <p class="rep-summary" id="rep-summary"></p>
           </div>
+          <div class="gap-list" id="rep-law"></div>
+
+          <h2 class="rep-h" id="rep-else-heading" hidden>What else needs a look</h2>
+          <div class="gap-list" id="rep-else"></div>
 
           <div class="rep-actions no-print">
             <button type="button" class="btn btn-primary" id="btn-print">Print / Save as PDF</button>
             <button type="button" class="btn btn-secondary" id="btn-edit">Edit answers</button>
             <button type="button" class="btn btn-secondary" id="btn-reset">Start over</button>
           </div>
-
-          <h2 class="rep-h">Summary by area</h2>
-          <table class="rep-table" aria-label="Score breakdown by area">
-            <thead>
-              <tr>
-                <th scope="col" class="col-area">Area</th>
-                <th scope="col" class="col-score">Score</th>
-                <th scope="col" class="col-status">Status</th>
-              </tr>
-            </thead>
-            <tbody id="rep-breakdown-body"></tbody>
-          </table>
-
-          <h2 class="rep-h" id="rep-gaps-heading">Gaps and items to check</h2>
-          <div id="rep-gaps-root"></div>
 
           <p class="soft-note">
             PharmLedger keeps these checks, follow-ups and dated inspection records in one place for NSW pharmacy owners — without patient details.
@@ -526,7 +476,7 @@
           <div id="email-report-placeholder" data-placeholder="email-me-my-report" hidden aria-hidden="true"></div>
 
           <p class="rep-print-disclaimer">
-            General information only — not legal, regulatory or professional advice. PharmLedger is an independent tool and is not affiliated with or endorsed by the Pharmacy Council of NSW, NSW Health, or the Pharmacy Board of Australia. The score is a self-assessment, not a prediction of any inspection outcome. Always verify current statutory requirements against the linked official sources.
+            General information only — not legal, regulatory or professional advice. PharmLedger is an independent tool and is not affiliated with or endorsed by the Pharmacy Council of NSW, NSW Health, or the Pharmacy Board of Australia. This report is a self-assessment, not a prediction of any inspection outcome. Always verify current statutory requirements against the linked official sources.
           </p>
         </article>
       </div>
@@ -583,11 +533,14 @@
     { id: 'privacy', title: 'Privacy' }
   ];
 
+  // `duty` marks a check whose source is an Act or Regulation, and says that duty in plain words. The report leads with
+  // any of these answered No. A check without it rests on guidelines, standards or program rules.
   const QUESTIONS = [
     // Group 1: S8 and drugs of addiction registers
     {
       id: 's8-register',
       group: 's8',
+      duty: 'Record every Schedule 8 receipt, supply, transfer and destruction in the drug register the same day, with a separate page for each substance, brand, strength and form.',
       text: 'Is every Schedule 8 receipt, supply, transfer and destruction entered in your drug register on the same day, with a separate page for each substance, brand, strength and form?',
       shortTitle: 'Same-day Schedule 8 drug register entries',
       sourceLabel: 'Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), ss 108–110',
@@ -598,6 +551,7 @@
     {
       id: 's8-stocktake',
       group: 's8',
+      duty: 'Count your Schedule 8 medicines at least every 3 months, and write the count in the drug register, dated and signed.',
       text: 'Has an accurate physical S8 inventory been completed, dated and signed in the drug register within the last 3 months (and immediately if someone took control of the pharmacy for 1 month or more)?',
       shortTitle: '3-monthly physical Schedule 8 stocktake',
       sourceLabel: 'Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), s 111',
@@ -608,6 +562,7 @@
     {
       id: 's8-storage',
       group: 's8',
+      duty: 'Keep Schedule 8 medicines locked in the S8 safe or S8 fridge, with the keys and codes held only by pharmacists.',
       text: 'Are all Schedule 8 medicines kept in a fixed, locked S8 safe (or dedicated locked S8 fridge holding only scheduled medicines), with keys held only by a pharmacist and safe codes restricted to pharmacists and updated when staff leave?',
       shortTitle: 'S8 safe storage, keys and access codes',
       sourceLabel: 'Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), s 122; NSW Medicine Storage Standards, Part 1',
@@ -618,6 +573,7 @@
     {
       id: 's8-receipts',
       group: 's8',
+      duty: 'Tell the supplier within 24 hours that a Schedule 8 delivery has arrived, and send a written order for any phone, fax or email order.',
       text: 'When an S8 delivery arrives, is it entered into the register straight away with written or electronic notice of receipt sent to the supplier within 24 hours (and, for phone, fax or email orders, a written order that reaches the supplier within 14 days of supply)?',
       shortTitle: 'S8 order receipts within 24 hours',
       sourceLabel: 'Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), s 194; NSW Health: Management of Schedule 8 medicines',
@@ -662,6 +618,7 @@
     {
       id: 'prem-dispensary',
       group: 'premises',
+      duty: 'Have a dispensary that meets the NSW rules for size, light, bench space, hot and cold water, and a barcode scanner at every dispensing station.',
       text: 'Does your dispensary meet NSW premises requirements — at least 8 m² (unless approved by the Council), lit and ventilated, an impervious sink with hot and cold running water, a bench at least 40 cm wide with 1 m² clear working space, and a barcode scanner connected to every dispensing station?',
       shortTitle: 'Dispensary layout, hot/cold sink and barcode scanners',
       sourceLabel: 'Health Practitioner Regulation (New South Wales) Regulation 2025, s 11(1)(c) & s 11(2)(a)–(d)',
@@ -672,6 +629,7 @@
     {
       id: 'prem-refs',
       group: 'premises',
+      duty: 'Give every pharmacist, locums included, access to the current reference books and websites NSW requires, with written instructions on site.',
       text: 'Are current editions of all mandatory NSW reference publications (including digital Therapeutic Guidelines, Australian Medicines Handbook, AusDI or MIMS, Poisons Schedules and NSW medicines legislation) readily accessible to every pharmacist including locums, with written access instructions kept on site?',
       shortTitle: 'Current mandatory reference publications and locum access',
       sourceLabel: 'Health Practitioner Regulation (New South Wales) Regulation 2025, s 11(1)(f), s 13 & Schedule 4; Pharmacy Council of NSW: Passing your routine inspection',
@@ -682,6 +640,7 @@
     {
       id: 'prem-equip',
       group: 'premises',
+      duty: 'Have all the dispensary equipment NSW requires on site and in working order, and show the names that must be displayed.',
       text: 'Is all required Schedule 4 dispensary equipment on site and maintained (including stamped dispensing balance, scales to 1 kg, stamped 200/100/10/5 mL measures, mortars and pestles, spatulas, ointment slab and counting tray), and are proprietor names and the pharmacist-on-duty name displayed?',
       shortTitle: 'Schedule 4 dispensary equipment and displayed names',
       sourceLabel: 'Health Practitioner Regulation (New South Wales) Regulation 2025, s 11(1)(e) & Schedule 4 s 1; Pharmacy Council of NSW: The Guide (Note 24)',
@@ -694,6 +653,7 @@
     {
       id: 'rec-2yr',
       group: 'records',
+      duty: 'Keep prescription and supply records for at least 2 years, ready to show an authorised officer.',
       text: 'Are dispensed prescriptions, paper copies of S8 and Schedule 4D anabolic steroid prescriptions (filed separately from other scripts), emergency supply records and urgent-use orders kept for at least 2 years and available to show an authorised officer on request?',
       shortTitle: '2-year statutory prescription and supply records',
       sourceLabel: 'Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), ss 57, 115–116 & 185',
@@ -704,6 +664,7 @@
     {
       id: 'rec-directions',
       group: 'records',
+      duty: 'Tell NSW Health when the prescription confirming an emergency phone, fax or email direction hasn’t arrived within 14 days.',
       text: 'When you supply on an emergency phone, fax or email direction from a prescriber, do you track the confirming prescription (due within 24 hours) and notify NSW Health if it has not arrived within 14 days?',
       shortTitle: 'Tracking and reporting unconfirmed emergency directions',
       sourceLabel: 'Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), s 34',
@@ -736,9 +697,10 @@
     {
       id: 'staff-renewal',
       group: 'staff',
+      duty: 'Keep the pharmacy’s registration with the Pharmacy Council current, lodge every owner’s yearly financial-interest declaration, and tell the Council about changes.',
       text: 'Is your pharmacy premises registration current with the Pharmacy Council of NSW (renewed annually by 30 June), have all financial interest holders lodged their annual declarations, and have any ownership, trading name or structural changes been notified to the Council?',
       shortTitle: 'Pharmacy Council premises registration and annual declarations',
-      sourceLabel: 'Pharmacy Council of NSW: Annual renewals and financial interests declaration',
+      sourceLabel: 'Health Practitioner Regulation National Law (NSW), Schedule 5F cll 3, 4 & 15; Pharmacy Council of NSW: Annual renewals and financial interests declaration',
       sourceUrl: 'https://www.hpca.nsw.gov.au/councils/pharmacy/annual-renewals',
       why: 'Missing the 30 June premises renewal deadline, failing to lodge annual financial-interest declarations, or making unnotified ownership or dispensary changes can jeopardise premises registration.',
       nextStep: 'Locate your current Pharmacy Council premises registration receipt and confirm that every proprietor\'s financial-interest declaration, trading name and dispensary layout match the Council register.'
@@ -758,6 +720,7 @@
     {
       id: 'otp-reg',
       group: 'otp',
+      duty: 'Hold a current NSW Health registration for opioid treatment that matches the owner, address and trading name.',
       text: 'Is your pharmacy\'s NSW Health OTP registration current for the exact current owner, address and trading name, are your dosing-point details accurate in SafeScript NSW, and has every employed pharmacist acknowledged reading the NSW OTP Standards?',
       shortTitle: 'OTP registration currency and pharmacist Standards acknowledgement',
       sourceLabel: 'Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW), s 81; NSW Health: OTP information for pharmacists',
@@ -780,6 +743,7 @@
     {
       id: 'priv-consult',
       group: 'privacy',
+      duty: 'Have a consultation area where others can’t easily overhear, a current privacy policy and collection notice, and secure patient information.',
       text: 'Does your pharmacy have a consultation area where a pharmacist\'s conversation is not reasonably likely to be overheard by others, a current privacy policy (APP 1) and collection notice (APP 5), and reasonable security protecting patient information (APP 11)?',
       shortTitle: 'Private consultation area and Australian Privacy Principles',
       sourceLabel: 'Health Practitioner Regulation (New South Wales) Regulation 2025, s 11(1)(d); Privacy Act 1988 (Cth), APPs 1, 5 & 11',
@@ -790,36 +754,13 @@
     {
       id: 'priv-retention',
       group: 'privacy',
+      duty: 'Keep patient health records for at least 7 years (or until age 25 for a child’s), and assess a suspected data breach within 30 days.',
       text: 'Are patient health records retained for at least 7 years after the last service (or until age 25 for information collected as a child), and does your team have a data-breach response plan to assess any suspected breach within 30 calendar days and notify the OAIC and affected people if eligible?',
       shortTitle: 'Health record retention (7 years / age 25) and 30-day data breach assessment',
       sourceLabel: 'Health Records and Information Privacy Act 2002 (NSW), s 25; Privacy Act 1988 (Cth), Part IIIC (s 26WH)',
       sourceUrl: 'https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-2002-071',
       why: 'Medicines law sets a 2-year minimum for dispensing records, but NSW health privacy law requires private health service providers to keep health records (such as vaccination consents and clinical notes) for 7 years after the last service (or until age 25 for information collected as a child). Suspected breaches must be assessed within 30 calendar days under the Notifiable Data Breaches scheme.',
       nextStep: 'Confirm your digital and paper retention settings cover 7 years (and age 25 for child records), and keep the OAIC quick-reference data breach response guide in your dispensary manager folder.'
-    }
-  ];
-
-  const BANDS = [
-    {
-      min: 85,
-      range: '85–100',
-      label: 'Mostly in place',
-      cls: 'tag-ok',
-      summary: 'Most core checks are in place. Close any remaining items below and keep dated evidence ready.'
-    },
-    {
-      min: 60,
-      range: '60–84',
-      label: 'A few gaps',
-      cls: 'tag-due',
-      summary: 'Solid foundations, with a handful of concrete gaps or unverified items to tidy up before an inspection.'
-    },
-    {
-      min: 0,
-      range: '0–59',
-      label: 'Needs work',
-      cls: 'tag-bad',
-      summary: 'Several key requirements are missing or unconfirmed. Start with S8 registers, cold chain and mandatory references first.'
     }
   ];
 
@@ -843,14 +784,11 @@
   const elJump = document.getElementById('jump-to-report');
   const elReportSection = document.getElementById('report-section');
   const elRepDate = document.getElementById('rep-date');
-  const elRepScore = document.getElementById('rep-score');
-  const elRepBandLabel = document.getElementById('rep-band-label');
-  const elRepBandTag = document.getElementById('rep-band-tag');
+  const elRepLeadTitle = document.getElementById('rep-lead-title');
   const elRepSummary = document.getElementById('rep-summary');
-  const elRepCounts = document.getElementById('rep-counts');
-  const elRepBreakdown = document.getElementById('rep-breakdown-body');
-  const elRepGapsHeading = document.getElementById('rep-gaps-heading');
-  const elRepGapsRoot = document.getElementById('rep-gaps-root');
+  const elRepLaw = document.getElementById('rep-law');
+  const elRepElseHeading = document.getElementById('rep-else-heading');
+  const elRepElse = document.getElementById('rep-else');
 
   const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -878,7 +816,7 @@
           <input type="checkbox" id="skip-otp" />
           <span>
             My pharmacy does not provide Opioid Treatment Program (OTP) dosing
-            <small>Excludes these ${qs.length} questions from your score.</small>
+            <small>Leaves these ${qs.length} questions out of your report.</small>
           </span>
         </label>` : '';
       const cardsHtml = qs.map((q) => {
@@ -978,93 +916,62 @@
     });
   }
 
-  function getBand(score) {
-    return BANDS.find((b) => score >= b.min) || BANDS[BANDS.length - 1];
+  function reportCard(q, lead) {
+    const g = groupById(q.group);
+    const tags = lead ? ['Required by law']
+      : [q.duty ? 'Required by law' : '', state.answers[q.id] === 'no' ? 'You said No' : 'Not sure'].filter(Boolean);
+    return `
+      <article class="gap-card${lead ? ' is-law' : ''}" data-qid="${q.id}">
+        <div class="gap-head">
+          <span class="gap-area">${escapeHtml(g ? g.title : q.group)}</span>
+          <span class="gap-tags">${tags.map((t) => `<span class="tag tag-later">${t}</span>`).join('')}</span>
+        </div>
+        <h3 class="gap-title">${escapeHtml(q.duty || q.shortTitle)}</h3>
+        <p class="gap-detail"><strong>Why it matters:</strong> ${escapeHtml(q.why)}</p>
+        <p class="gap-detail"><strong>Next step:</strong> ${escapeHtml(q.nextStep)}</p>
+        <p class="gap-source">
+          <strong>Source:</strong> ${escapeHtml(q.sourceLabel)} &middot;
+          <a href="${escapeHtml(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">Official source</a>
+        </p>
+      </article>`;
   }
 
+  // The report in words: legal duties answered No first, then everything else that needs a look. Never a score, a count,
+  // a rating or a status colour for the overall result.
   function renderReport() {
     const active = activeQuestions();
-    const total = active.length;
-    const yesCount = active.filter((q) => state.answers[q.id] === 'yes').length;
-    const noItems = active.filter((q) => state.answers[q.id] === 'no');
-    const unsureItems = active.filter((q) => state.answers[q.id] === 'unsure');
-    const score = total ? Math.round((yesCount / total) * 100) : 0;
-    const band = getBand(score);
+    const isNo = (q) => state.answers[q.id] === 'no';
+    const isUnsure = (q) => state.answers[q.id] === 'unsure';
+    const law = active.filter((q) => q.duty && isNo(q));
+    const lawUnsure = active.filter((q) => q.duty && isUnsure(q));
+    const rest = [...lawUnsure, ...active.filter((q) => !q.duty && isNo(q)), ...active.filter((q) => !q.duty && isUnsure(q))];
 
-    const todayStr = new Intl.DateTimeFormat('en-AU', {
+    elRepDate.textContent = new Intl.DateTimeFormat('en-AU', {
       day: 'numeric', month: 'short', year: 'numeric'
     }).format(new Date());
 
-    elRepDate.textContent = todayStr;
-    elRepScore.textContent = String(score);
-    elRepBandLabel.textContent = band.label;
-    elRepBandTag.textContent = band.range;
-    elRepBandTag.className = 'tag rep-band-tag ' + band.cls;
-    elRepSummary.textContent = band.summary;
-    elRepCounts.textContent =
-      `${yesCount} of ${total} confirmed · ${noItems.length} ${noItems.length === 1 ? 'gap' : 'gaps'} · ${unsureItems.length} not sure` +
-      (state.skipOtp ? ' · OTP skipped' : '') + (unsureItems.length ? ' · Not sure counts the same as No' : '');
-
-    // Group breakdown rows
-    elRepBreakdown.innerHTML = GROUPS.map((g) => {
-      if (state.skipOtp && g.id === 'otp') {
-        return `
-          <tr>
-            <td class="col-area">${escapeHtml(g.title)}</td>
-            <td class="col-score">N/A</td>
-            <td class="col-status"><span class="tag tag-later">Skipped</span></td>
-          </tr>`;
-      }
-      const qs = QUESTIONS.filter((q) => q.group === g.id);
-      const yes = qs.filter((q) => state.answers[q.id] === 'yes').length;
-      const hasNo = qs.some((q) => state.answers[q.id] === 'no');
-      const hasUnsure = qs.some((q) => state.answers[q.id] === 'unsure');
-      let statusCls = 'tag-ok';
-      let statusTxt = 'In place';
-      if (hasNo) { statusCls = 'tag-bad'; statusTxt = 'Gap'; }
-      else if (hasUnsure) { statusCls = 'tag-due'; statusTxt = 'Check'; }
-      return `
-        <tr>
-          <td class="col-area">${escapeHtml(g.title)}</td>
-          <td class="col-score">${yes} / ${qs.length}</td>
-          <td class="col-status"><span class="tag ${statusCls}">${statusTxt}</span></td>
-        </tr>`;
-    }).join('');
-
-    // Gaps & Not sure cards (No first, then Not sure)
-    const items = [
-      ...noItems.map((q) => ({ q, kind: 'no' })),
-      ...unsureItems.map((q) => ({ q, kind: 'unsure' }))
-    ];
-
-    if (!items.length) {
-      elRepGapsHeading.textContent = 'Gaps and items to check';
-      elRepGapsRoot.innerHTML = `
-        <div class="all-clear">
-          <strong>No gaps flagged</strong>
-          You answered Yes to all ${total} checks in this self-check. Keep your dated records, logs and training certificates current so they are easy to show during a routine visit.
-        </div>`;
+    let title;
+    let summary;
+    if (law.length) {
+      title = 'Start with what the law requires';
+      summary = law.length === 1
+        ? 'You answered No to this legal duty. A No can be about just one part of it.'
+        : 'You answered No to these legal duties. A No can be about just one part of a duty.';
+    } else if (rest.length) {
+      title = 'What needs a look';
+      summary = 'You didn’t answer No to any legal duty in this self-check.' +
+        (lawUnsure.length ? ' Check the ones you weren’t sure about first.' : '');
     } else {
-      elRepGapsHeading.textContent = `Gaps and items to check (${items.length})`;
-      elRepGapsRoot.innerHTML = `<div class="gap-list">${items.map(({ q, kind }) => {
-        const g = groupById(q.group);
-        const isUnsure = kind === 'unsure';
-        return `
-          <article class="gap-card${isUnsure ? ' is-unsure' : ''}">
-            <div class="gap-head">
-              <span class="gap-area">${escapeHtml(g ? g.title : q.group)}</span>
-              <span class="tag ${isUnsure ? 'tag-due' : 'tag-bad'}">${isUnsure ? 'Not sure' : 'Gap'}</span>
-            </div>
-            <h3 class="gap-title">${escapeHtml(q.shortTitle)}</h3>
-            <p class="gap-detail"><strong>Why it matters:</strong> ${escapeHtml(q.why)}</p>
-            <p class="gap-detail"><strong>Next step:</strong> ${escapeHtml(q.nextStep)}</p>
-            <p class="gap-source">
-              <strong>Source:</strong> ${escapeHtml(q.sourceLabel)} &middot;
-              <a href="${escapeHtml(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">Official source</a>
-            </p>
-          </article>`;
-      }).join('')}</div>`;
+      title = 'Nothing to follow up from your answers';
+      summary = 'You answered Yes to every question. Keep your dated records, logs and training certificates current so they are easy to show during a routine visit.';
     }
+    if (state.skipOtp) summary += ' The opioid treatment questions were left out.';
+
+    elRepLeadTitle.textContent = title;
+    elRepSummary.textContent = summary;
+    elRepLaw.innerHTML = law.map((q) => reportCard(q, true)).join('');
+    elRepElseHeading.hidden = !(law.length && rest.length);
+    elRepElse.innerHTML = rest.map((q) => reportCard(q, false)).join('');
   }
 
   function refreshLiveReport() {

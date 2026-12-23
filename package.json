@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "qa": "node scripts/scrollshot.mjs",
+    "qa:self-check": "node scripts/self-check-qa.mjs",
     "qa:overflow": "node scripts/overflow-sweep.mjs",
     "qa:candidates": "node scripts/candidate-qa.mjs candidates/a-weekly-question.html candidates/b-fridge-seal.html index.html"
   },
