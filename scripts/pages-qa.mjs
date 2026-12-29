@@ -29,8 +29,8 @@ for (const pg of PAGES) {
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } }); await p.goto(origin + '/self-check/'); await p.evaluate(() => { window.print = () => {}; }); await p.click('#btn-print-list');
   await p.emulateMedia({ media: 'print' }); const only = await p.evaluate(() => { const v = (s) => !!document.querySelector(s)?.getClientRects().length; return v('#checklist') && !v('#questions-section') && !v('#report-section') && !v('footer') && !v('.hero'); });
   const pdf = (await p.pdf({ format: 'A4', preferCSSPageSize: true })).toString('latin1'); const pages = (pdf.match(/\/Type\s*\/Page[^s]/g) || []).length;
-  await p.evaluate(() => window.dispatchEvent(new Event('afterprint'))); const plain = await p.evaluate(() => !document.querySelector('#checklist').getClientRects().length);
-  ok('checklist prints alone on one A4 page, and never with the report', pages === 1 && only && plain, JSON.stringify({ pages, only, plain })); await p.close(); }
+  await p.evaluate(() => window.dispatchEvent(new Event('afterprint'))); const plain = await p.evaluate(() => !document.body.classList.contains('print-list'));
+  ok('checklist prints alone on one A4 page, and the page goes back to normal after', pages === 1 && only && plain, JSON.stringify({ pages, only, plain })); await p.close(); }
 { const wide = []; for (const pg of [...FREE, '/no-such']) for (const w of [320, 344, 360, 414, 600, 640, 768, 920, 1024, 1440]) {
     const p = await b.newPage({ viewport: { width: w, height: 800 } }); await p.goto(origin + pg);
     const o = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (o > 0) wide.push(`${pg} ${w}: ${o}px`); await p.close(); }
