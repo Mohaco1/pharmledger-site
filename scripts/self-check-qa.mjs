@@ -82,6 +82,13 @@ for (const w of [390, 1280]) {
   ok(`${w}: no script errors`, !errs.length, errs.join(' | '));
   await ctx.close();
 }
+// 29 Dec 2026: the plain checklist in the page says the same as the questions: every check once, same title, same legal mark.
+{ const p = await b.newPage(); await p.goto(url, { waitUntil: 'load' });
+  const list = await p.evaluate(() => [...document.querySelectorAll('.cl-group li')].map((l) => [l.dataset.q, l.querySelector('.cl-t').textContent, !!l.querySelector('.cl-law')]));
+  const src = await (await p.request.get(url)).text(); const i = src.indexOf('const QUESTIONS = ['); const Q = new Function('return ' + src.slice(src.indexOf('[', i), src.indexOf('\n  ];', i) + 4))();
+  ok('the printable checklist matches the questions', JSON.stringify(list) === JSON.stringify(Q.map((q) => [q.id, q.shortTitle, !!q.duty])) && list.filter((l) => l[2]).map((l) => l[0]).join() === LAW.join(), JSON.stringify(list.slice(0, 3)));
+  await p.close(); }
+
 await b.close(); srv.close();
 console.log(fails ? `${fails} of ${n} FAILED` : `ALL PASS (${n})`);
 process.exit(fails ? 1 : 0);

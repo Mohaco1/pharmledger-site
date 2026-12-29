@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PharmLedger — What still needs your attention this week?</title>
+<title>PharmLedger: compliance records for NSW pharmacy owners</title>
 <meta name="theme-color" content="#FFFFFF" />
-<meta name="description" content="For NSW community pharmacy owners: see what&#39;s due, follow up open actions and keep a dated record of what you checked. No patient details needed." />
+<meta name="description" content="For NSW community pharmacy owners: see what&#39;s due, from S8 stocktakes to site visits, follow up open actions and keep a dated record. No patient details needed." />
 <link rel="canonical" href="https://pharmledger.com.au/" />
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -29,8 +29,8 @@
 <meta name="twitter:image:alt" content="PharmLedger: What still needs your attention this week? For NSW community pharmacy owners." />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"WebSite","@id":"https://pharmledger.com.au/#website","url":"https://pharmledger.com.au/","name":"PharmLedger","inLanguage":"en-AU"},
- {"@type":"Organization","@id":"https://pharmledger.com.au/#org","name":"PharmLedger","url":"https://pharmledger.com.au/","logo":"https://pharmledger.com.au/apple-touch-icon.png","founder":{"@type":"Person","name":"Ali Mohanna"}}
+ {"@type":"WebSite","@id":"https://pharmledger.com.au/#website","url":"https://pharmledger.com.au/","name":"PharmLedger","alternateName":["Pharm Ledger","pharmledger.com.au"],"inLanguage":"en-AU","publisher":{"@id":"https://pharmledger.com.au/#org"}},
+ {"@type":"Organization","@id":"https://pharmledger.com.au/#org","name":"PharmLedger","url":"https://pharmledger.com.au/","logo":"https://pharmledger.com.au/apple-touch-icon.png","description":"PharmLedger helps NSW community pharmacy owners see what is due, follow up open actions and keep a dated record of what they checked.","areaServed":{"@type":"State","name":"New South Wales"},"founder":{"@type":"Person","name":"Ali Mohanna"}}
 ]}
 </script>
 <!-- Home page, from landing candidate A, "weekly question" (12 Dec 2026). Leads with the owner's weekly question and a quiet week beside one exception.
@@ -250,8 +250,8 @@
   .footer-links { display: flex; gap: 6px; }
   .footer-link-btn { min-height: 40px; padding: 0 10px; font: inherit; font-size: 14px; color: var(--oxford); background: none; border: 1px solid transparent; border-radius: 2px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .footer-link-btn:focus-visible { outline: 2px solid var(--oxford); outline-offset: 2px; }
-  .footer-tool { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 13.5px; color: var(--mute); }
-  .footer-tool a { color: var(--oxford); text-underline-offset: 3px; }
+  .footer-tool { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 12px; padding-top: 6px; border-top: 1px solid var(--hair); font-size: 13.5px; color: var(--mute); }
+  .footer-tool a { display: inline-flex; align-items: center; min-height: 44px; color: var(--oxford); text-underline-offset: 3px; }
   .modal-backdrop { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(38, 48, 61, 0.45); }
   .modal-backdrop.open { display: flex; }
   .modal-card { width: 100%; max-width: 640px; max-height: calc(100vh - 32px); overflow: auto; background: #FFFFFF; border-radius: 2px; border: 1px solid var(--hair-strong); }
@@ -783,7 +783,7 @@
         <details data-topic="offline"><summary>Does it work offline? What are the limits?</summary>
           <p>Day-to-day use works without Wi-Fi: Today, logging an issue with a photo and closing an action. Sync to a partner's phone only happens once you're back online. Records live on your phone until you sync or export a backup, so clearing the browser's data, or losing the phone with neither, loses them.</p></details>
         <details data-topic="setup"><summary>How much setup is there?</summary>
-          <p>Not much. Setup is mostly your pharmacy's name, the services you offer (so only relevant checks show) and your S8 stocktake date. Nothing connects to your dispensing system, so there's no IT work. Ali goes through it with you in the demo.</p></details>
+          <p>Not much. Setup is mostly your pharmacy's name, the services you offer (so only relevant checks show) and your last S8 stocktake date. If you keep past stocktake dates in a spreadsheet, you can bring them in as a CSV file. Nothing connects to your dispensing system, so there's no IT work. Ali goes through it with you in the demo.</p></details>
         <details data-topic="after-demo"><summary>What happens after I request a demo?</summary>
           <p>Ali emails you to find a 10-minute time. The demo runs on the fictional Wattle Grove Pharmacy, so you don't share any of your own records, and you're welcome to bring a partner. Nothing is set up for your pharmacy unless you decide to go ahead.</p></details>
       </div>
@@ -828,10 +828,12 @@
         <p class="sec-sub">Where a date is set by NSW law, PharmLedger says so. Spot-checks and the A4 pack are good-practice tools, not legal requirements.</p>
       </div>
       <div class="nsw-grid">
-        <div class="nsw-row"><span class="nsw-badge">S8 · EVERY 3 MO</span><div><h3>S8 stocktake reminders</h3><p>The 3-month stocktake rhythm, with the next date in your calendar and a reminder 7 days before. Your DD book stays your register.</p></div></div>
+        <div class="nsw-row"><span class="nsw-badge">S8 · EVERY 3 MO</span><div><h3>S8 stocktake reminders</h3><p>The 3-month stocktake rhythm, with the next date in your calendar and a reminder 7 days before. Your DD book stays your register. <a href="/s8-stocktake/">Read the NSW rule</a></p></div></div>
         <div class="nsw-row"><span class="nsw-badge">RECOMMENDED</span><div><h3>Monthly script &amp; OTP spot-checks</h3><p>A recommended owner check, not a statutory deadline. Only the services you offer appear.</p></div></div>
         <div class="nsw-row"><span class="nsw-badge">SITE VISITS</span><div><h3>Site visits that raise actions</h3><p>What you spot gets a due date, can be marked as waiting on someone, and stays open until you close it.</p></div></div>
         <div class="nsw-row"><span class="nsw-badge">A4 PRINT</span><div><h3>Evidence Pack for inspection day</h3><p>Signed site visits, closed actions and dated photos on black-and-white A4. A Locum Day-1 Sheet prints the same way.</p></div></div>
+        <div class="nsw-row"><span class="nsw-badge">YOUR DATES</span><div><h3>Insurance, lease and other dates</h3><p>Add any date of your own, how often it repeats and how early you want to see it.</p></div></div>
+        <div class="nsw-row"><span class="nsw-badge">GUIDELINES</span><div><h3>A risk assessment for each service</h3><p>One short page in your own words, signed by you. The Pharmacy Board's guidelines say owners should assess these risks, and set no form.</p></div></div>
       </div>
     </div>
   </section>
@@ -935,7 +937,10 @@
     </div>
   </div>
   <div class="wrap footer-tool">
-    Free tool: <a href="/self-check/">NSW Pharmacy Inspection Readiness Self-Check</a>
+    <span>Free for NSW owners:</span>
+    <a href="/self-check/">Inspection self-check and checklist</a>
+    <a href="/s8-stocktake/">S8 stocktake rules and date</a>
+    <a href="/procedure-starter/">Cold chain breach procedure</a>
   </div>
 </footer>
 
