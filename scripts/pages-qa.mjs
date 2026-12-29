@@ -4,7 +4,7 @@
 import fs from 'node:fs'; import path from 'node:path';
 import { chromium, serve, reporter, ROOT } from './lib/page-kit.mjs';
 const { origin, close } = await serve(); const { ok, done } = reporter(); const SITE = 'https://pharmledger.com.au';
-const PAGES = ['/', '/self-check/', '/s8-stocktake/', '/procedure-starter/']; const FREE = PAGES.slice(1);
+const PAGES = ['/', '/self-check/', '/s8-stocktake/', '/procedure-starter/', '/locum-handover/']; const FREE = PAGES.slice(1);
 const locs = [...fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 ok('sitemap lists exactly the public pages', locs.sort().join() === PAGES.map((p) => SITE + p).sort().join(), locs.join());
 const b = await chromium.launch(); const seen = { title: new Set(), desc: new Set(), og: new Set() };
@@ -18,13 +18,13 @@ for (const pg of PAGES) {
   ok(`${pg} one h1, indexable, canonical and share address agree`, h.h1 === 1 && !/noindex/.test(h.robots) && h.canon === SITE + pg && h.url === SITE + pg);
   ok(`${pg} its own share picture, 1200 x 630, with title, words and alt text`, buf.readUInt32BE(16) === 1200 && buf.readUInt32BE(20) === 630 && h.tw === h.og && !seen.og.has(h.og) && !!h.ogT && !!h.ogD && h.alt.length > 20, h.og);
   ok(`${pg} structured data names the page's own address`, !!h.ld && JSON.stringify(h.ld).includes(SITE + pg) && (pg === '/' || h.ld.some((x) => x['@type'] === 'BreadcrumbList')));
-  ok(`${pg} footer links to all three free pages`, FREE.every((f) => h.foot.includes(f)), h.foot.join());
+  ok(`${pg} footer links to every free page`, FREE.every((f) => h.foot.includes(f)), h.foot.join());
   const dead = []; for (const l of new Set(h.links)) { const r = await p.request.get(origin + l); if (r.status() !== 200) dead.push(l); }
   ok(`${pg} every link inside the site works`, !dead.length, dead.join());
   seen.title.add(h.title); seen.desc.add(h.desc); seen.og.add(h.og); await p.close();
 }
 { const p = await b.newPage({ viewport: { width: 390, height: 844 } }); const r = await p.goto(origin + '/no/such/page');
-  ok('not-found page: 404, kept out of search, styled, links home and to the free pages', r.status() === 404 && await p.locator('meta[name=robots][content=noindex]').count() === 1 && await p.evaluate(() => document.fonts.ready.then(() => document.fonts.check('600 16px "DM Sans"'))) && await p.locator('.go a').count() === 4 && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await p.close(); }
+  ok('not-found page: 404, kept out of search, styled, links home and to the free pages', r.status() === 404 && await p.locator('meta[name=robots][content=noindex]').count() === 1 && await p.evaluate(() => document.fonts.ready.then(() => document.fonts.check('600 16px "DM Sans"'))) && await p.locator('.go a').count() === PAGES.length && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await p.close(); }
 { // The printed checklist: one A4 page, only the list, and the screen goes back to normal after.
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } }); await p.goto(origin + '/self-check/'); await p.evaluate(() => { window.print = () => {}; }); await p.click('#btn-print-list');
   await p.emulateMedia({ media: 'print' }); const only = await p.evaluate(() => { const v = (s) => !!document.querySelector(s)?.getClientRects().length; return v('#checklist') && !v('#questions-section') && !v('#report-section') && !v('footer') && !v('.hero'); });
