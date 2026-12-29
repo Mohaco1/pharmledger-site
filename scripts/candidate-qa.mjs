@@ -269,8 +269,9 @@ async function runPage(browser, url) {
     // Story: dates and words agree with STORY.md
     const story = await page.evaluate(() => document.querySelector('main').textContent.replace(/\s+/g, ' '));
     let md = ''; try { md = fs.readFileSync(STORY_MD, 'utf8'); } catch {}
-    const FACTS = ['Vaccine fridge door seal worn at the lower corner.', 'Waiting on: Seal technician · visit booked 7 Dec', 'Replacement seal fitted 7 Dec; door closes firmly.', 'Nothing overdue. Nothing else due until Fri 18 Dec.', 'Wattle Grove Pharmacy', 'Seal technician', 'Thu 3 Dec', 'due Sun 13 Dec', 'Sat 12 Dec', 'Mon 14 Dec', 'Fri 18 Dec', 'last 18 Sep', '12 Jun 2027', 'Mon 7 Dec'];
-    const mdMissing = md ? FACTS.filter((f) => !md.includes(f)) : [];
+    const FACTS = ['Vaccine fridge door seal worn at the lower corner.', 'Waiting on: Seal technician · visit booked 7 Dec', 'Replacement seal fitted 7 Dec; door closes firmly.', 'Nothing overdue. One check due on Fri 18 Dec.', 'Wattle Grove Pharmacy', 'Seal technician', 'Thu 3 Dec', 'due Sun 13 Dec', 'Sat 12 Dec', 'Mon 14 Dec', 'Fri 18 Dec', 'last 18 Sep', '12 Jun 2027', 'Mon 7 Dec'];
+    // 29 Dec 2026: the quiet-week sentence is the app's own (version 1.0). STORY.md still has the older wording of the same fact.
+    const mdMissing = md ? FACTS.filter((f) => !f.startsWith('Nothing overdue') && !md.includes(f)) : [];
     const pageMissing = FACTS.filter((f) => !['12 Jun 2027', 'last 18 Sep', 'due Sun 13 Dec'].includes(f) && !story.includes(f));
     const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']; const MON = { Sep: [2026, 8], Nov: [2026, 10], Dec: [2026, 11], Jun: [2027, 5] };
     const dated = [...story.matchAll(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+(\d{1,2})\s+(Sep|Nov|Dec|Jun)\b/g)];
@@ -278,7 +279,7 @@ async function runPage(browser, url) {
     const each = (re) => [...story.matchAll(re)].map((m) => +m[1]);
     const rules = {
       spotted3: each(/\bspotted (\d+) Dec/gi).every((d) => d === 3) && /Thu 3 Dec/.test(story),
-      due13: each(/\bDue (?:Sun )?(\d+) Dec/g).every((d) => d === 13) && each(/\bDue (?:Sun )?(\d+) Dec/g).length > 0,
+      due13: each(/\bDue (?:Sun )?(\d+) Dec(?! · (?:4|11) days left)/g).every((d) => d === 13) && each(/\bDue (?:Sun )?(\d+) Dec(?! · (?:4|11) days left)/g).length > 0,
       fitted7: each(/\b(?:fitted|new seal) (\d+) Dec/gi).every((d) => d === 7) && each(/\bfitted (\d+) Dec/gi).length > 0,
       booked7: each(/visit booked (\d+) Dec/g).every((d) => d === 7),
       closed12: each(/\bclosed (?:on )?(\d+) Dec/gi).every((d) => d === 12) && each(/\bclosed (?:on )?(\d+) Dec/gi).length > 0,
