@@ -536,8 +536,9 @@
   // `duty` marks a check whose source is an Act or Regulation, and says that duty in plain words. The report leads with
   // any of these answered No. A check without it rests on guidelines, standards or program rules. 23 Dec 2026: a check is
   // a legal duty only where the PharmLedger app's own NSW rules list gives it an Act or Regulation, and the duty sentence
-  // names only the parts that list covers (the premises registration question and displayed names rest on the Council's
-  // pages there, so they are not called legal duties here).
+  // names only the parts that list covers (the premises registration question rests on the Council's pages there, so it is
+  // not called a legal duty here). 29 Dec 2026: the Council's Guide (Note 14) gives the displayed names their law, the
+  // Health Practitioner Regulation National Law (NSW) s 139D(1)(c) and (d), so they are part of the duty.
   const QUESTIONS = [
     // Group 1: S8 and drugs of addiction registers
     {
@@ -609,12 +610,12 @@
     {
       id: 'cc-breach',
       group: 'cold-chain',
-      text: 'Do you have a clear cold-chain breach procedure (quarantine affected stock at +2 °C to +8 °C labelled "Do not use" and call the Public Health Unit on 1300 066 055) and current NSW Health cold-chain training certificates for at least two staff?',
+      text: 'Do you have a clear cold-chain breach procedure (quarantine affected stock at +2 °C to +8 °C labelled "Do not use" and call the Public Health Unit on 1300 066 055) and current NSW Health cold-chain training certificates for everyone responsible for vaccine storage (at least two for a new vaccine account)?',
       shortTitle: 'Cold-chain breach protocol and staff training certificates',
       sourceLabel: 'NSW Pharmacist Vaccination Standards, Part E; NSW Health: Cold chain breach protocol',
       sourceUrl: 'https://www.health.nsw.gov.au/immunisation/Pages/ccb-protocol.aspx',
-      why: 'Discarding or administering stock before Public Health Unit advice can waste funded vaccines or leave patients unprotected. NSW Health requires staff managing vaccine storage to complete its cold-chain training module (with at least two certificates for a vaccine account).',
-      nextStep: 'Confirm at least two current NSW Health cold-chain training certificates are on file (including backup cover) and check that your power-failure plan and PHU number (1300 066 055) are visible beside the fridge.'
+      why: 'Discarding or administering stock before Public Health Unit advice can waste funded vaccines or leave patients unprotected. NSW Health requires staff managing vaccine storage to complete its cold-chain training module (a new vaccine account needs at least two certificates).',
+      nextStep: 'Confirm a current NSW Health cold-chain training certificate is on file for everyone responsible for vaccine storage (including backup cover) and check that your power-failure plan and PHU number (1300 066 055) are visible beside the fridge.'
     },
 
     // Group 3: Premises and equipment
@@ -643,10 +644,10 @@
     {
       id: 'prem-equip',
       group: 'premises',
-      duty: 'Have all the dispensary equipment NSW requires on site and in working order.',
+      duty: 'Have all the dispensary equipment NSW requires on site and in working order, and display the owner’s name and the name of the pharmacist on duty.',
       text: 'Is all required Schedule 4 dispensary equipment on site and maintained (including stamped dispensing balance, scales to 1 kg, stamped 200/100/10/5 mL measures, mortars and pestles, spatulas, ointment slab and counting tray), and are proprietor names and the pharmacist-on-duty name displayed?',
       shortTitle: 'Schedule 4 dispensary equipment and displayed names',
-      sourceLabel: 'Health Practitioner Regulation (New South Wales) Regulation 2025, s 11(1)(e) & Schedule 4 s 1; Pharmacy Council of NSW: The Guide (Note 24)',
+      sourceLabel: 'Health Practitioner Regulation (New South Wales) Regulation 2025, s 11(1)(e) & Schedule 4 s 1; Health Practitioner Regulation National Law (NSW), s 139D(1)(c) & (d); Pharmacy Council of NSW: The Guide (Note 14)',
       sourceUrl: 'https://legislation.nsw.gov.au/view/whole/html/inforce/current/sl-2025-0430',
       why: 'Council inspectors check physical equipment against Schedule 4 (including stamping on scales and measures, as the Council Guide expects) and verify that proprietor names are displayed at the entrance and the pharmacist-on-duty name is shown near the dispensary.',
       nextStep: 'Check your dispensary cupboard item by item against Schedule 4, verify stamping and condition of scales and measures, and confirm today\'s pharmacist-on-duty sign is accurate.'
