@@ -70,6 +70,9 @@ for (const w of [390, 1280]) {
   ok(`${w}: private only asks the manufacturer first and still reports`, /Ask the manufacturer of each vaccine/.test(t) && /Report the breach to the public health unit too/.test(t) && !t.includes('1300 656 132'));
   await pick({ fridge: 'no', backup: 'none' }); t = await text();
   ok(`${w}: no logger and no backup are flagged`, /isn’t purpose-built with a data logger/.test(t) && /No backup is arranged/.test(t) && await p.locator('#backup-sub').isHidden());
+  ok(`${w}: with every line filled in, no blank is flagged`, !/Fill in the blank lines/.test(t));
+  await p.locator('#f-pharmacy').fill(''); await p.locator('#f-pharmacy').blur();
+  ok(`${w}: a missing pharmacy name alone is flagged`, /Fill in the blank lines/.test(await text()));
 
   // Blank and awkward answers.
   await p.locator('#btn-reset').click();

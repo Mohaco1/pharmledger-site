@@ -533,7 +533,7 @@
     const gaps = [];
     if (a.fridge !== 'yes') gaps.push((a.fridge === 'no' ? 'You said the fridge isn’t purpose-built with a data logger always running.' : 'You weren’t sure whether the fridge is purpose-built with a data logger always running.') + ' NSW Health requires both for vaccines, and this procedure relies on the data logger report.');
     if (a.backup === 'none') gaps.push('No backup is arranged. NSW Health’s checklist says to have a backup plan and other storage ready for a power failure.');
-    if (JSON.stringify(sections).includes('\\u0000')) gaps.push('Fill in the blank lines.');
+    if (!a.pharmacy || JSON.stringify(sections).includes('\\u0000')) gaps.push('Fill in the blank lines.');
     return { sections, gaps };
   }
 
