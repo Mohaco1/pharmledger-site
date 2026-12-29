@@ -594,7 +594,7 @@
           <a class="btn btn-primary btn-lg" href="#demo" data-demo-link data-fold="next">Request a private demo</a>
           <a class="btn btn-secondary btn-lg" href="#walkthrough">See how a week works</a>
         </div>
-        <p class="cta-note">10 minutes with Ali Mohanna, a practising NSW community pharmacist. Not a dispensing system, and no patient details.</p>
+        <p class="cta-note">10 minutes with Ali Mohanna, a practising NSW community pharmacist. Not a dispensing system, and no patient details needed.</p>
       </div>
 
       <!-- Interactive phone: the app's five tabs, + Log and search, on the fictional Wattle Grove Pharmacy. Nothing is saved or sent. -->
@@ -1223,14 +1223,14 @@
         return h + box(list);
       },
       inspect() {
-        let h = '<p class="p-lede">For an inspector at the counter or a locum on day one. No patient details.</p>';
+        let h = '<p class="p-lede">For an inspector at the counter or a locum on day one.</p>';
         h += kick('Inspection') + '<button type="button" class="p-inspector" data-go="view:counter"><b>An inspector is here</b><span>Opens Counter view (read-only)</span></button>';
         h += box(row({ ic: 'check', t: 'Practice inspection', s: '2 things to sort out first', go: 'peek' }) + row({ ic: 'page', t: 'Evidence pack', s: 'Print or PDF for inspectors', href: '#record' }) +
           row({ ic: 'search', t: 'Find a record', s: 'Search by date or type', go: 'view:ask' }) +
           row({ ic: 'bag', t: 'Evidence locations', s: 'Where every record is kept', go: 'peek' }) +
           row({ ic: 'plus', t: 'Record an inspection', s: 'Who came and what they found', go: 'peek' }));
         h += kick('Handover') + box(row({ ic: 'sheet', t: 'Locum Day-1 sheet', s: 'One-page handover for locums', go: 'peek' }));
-        h += '<button type="button" class="p-btn" data-go="copy">Copy handover</button><p class="p-note">Open actions, next S8 stocktake and SOP briefings to finish, as plain text for WhatsApp or SMS. No patient details.</p>';
+        h += '<button type="button" class="p-btn" data-go="copy">Copy handover</button><p class="p-note">Open actions, next S8 stocktake and SOP briefings to finish, as plain text for WhatsApp or SMS. Check it for patient details before you send it.</p>';
         return h;
       },
       more() {
@@ -1300,7 +1300,7 @@
         const a = (top, t, s) => row({ top: top, t: t, s: s });
         let h = '<div class="p-cvh"><span><b>Wattle Grove Pharmacy</b>' + S.day + ' Dec 2026</span>' + '<span class="p-law">Read-only</span></div>' + kick('At a glance');
         h += box(a('Last S8 stocktake', '18 Sep', 'Next due by 18 Dec') + a('Pharmacist and staff registrations', 'All recorded as current', 'First to run out 10 Aug 2027') + a('Owner’s last site visit', '3 Dec', 'Signed off by the proprietor') + a('Problems found and fixed', d7() ? '1 open, 0 closed in 90 days' : '0 open, 1 closed in 90 days', ''), 'p-ans');
-        return h + '<p class="p-note">No patient details. Nothing on this screen can be changed.</p>';
+        return h + '<p class="p-note">It isn’t built to hold patient details. Nothing on this screen can be changed.</p>';
       }
     };
 
