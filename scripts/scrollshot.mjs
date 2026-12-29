@@ -240,7 +240,7 @@ async function interactions(page, vp, errors) {
   const rec = await page.evaluate(() => {
     const a = document.querySelector('#record .a4'); const t = a.innerText.replace(/\s+/g, ' ');
     const imgs = [...a.querySelectorAll('img')];
-    return { t: /Wattle Grove Pharmacy · Evidence Pack/.test(t) && /Signed · proprietor/.test(t) && /Jordan Avery, proprietor/.test(t) && /Check notes for patient details before sharing · Photo location data removed/.test(t),
+    return { t: /Wattle Grove Pharmacy · Evidence pack/.test(t) && /Signed · proprietor/.test(t) && /Jordan Avery, proprietor/.test(t) && /Check notes for patient details before sharing · Photo location data removed/.test(t),
       imgs: imgs.length === 2 && imgs.every((i) => i.complete && i.naturalWidth > 0 && /grayscale/.test(getComputedStyle(i).filter)), fits: a.scrollWidth <= a.clientWidth + 1, buttons: a.querySelectorAll('button, input').length };
   });
   check(rec.t && rec.imgs && rec.fits && rec.buttons === 0, `${tag} record: static signed A4 excerpt, Wattle Grove, patient-details reminder, both photos loaded in greyscale, fits the width ${JSON.stringify(rec)}`);
