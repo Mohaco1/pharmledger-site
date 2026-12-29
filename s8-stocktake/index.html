@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>S8 Stocktake NSW: How Often and What to Record | PharmLedger</title>
+<meta name="theme-color" content="#FFFFFF" />
+<meta name="description" content="S8 stocktakes in NSW pharmacies are now due at least every 3 months, not just March and September. See what to record, and work out your next date." />
+<link rel="canonical" href="https://pharmledger.com.au/s8-stocktake/" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pharmledger.com.au/s8-stocktake/" />
+<meta property="og:site_name" content="PharmLedger" />
+<meta property="og:locale" content="en_AU" />
+<meta property="og:title" content="S8 stocktake in NSW: now every 3 months" />
+<meta property="og:description" content="The March and September rule ended on 5 November 2026. Work out your next date and see what goes in the drug register." />
+<meta property="og:image" content="https://pharmledger.com.au/og/s8-stocktake.png" />
+<meta property="og:image:secure_url" content="https://pharmledger.com.au/og/s8-stocktake.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="PharmLedger: S8 stocktake in NSW, now every 3 months" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="S8 stocktake in NSW: now every 3 months" />
+<meta name="twitter:description" content="The March and September rule ended on 5 November 2026. Work out your next date and see what goes in the drug register." />
+<meta name="twitter:image" content="https://pharmledger.com.au/og/s8-stocktake.png" />
+<meta name="twitter:image:alt" content="PharmLedger: S8 stocktake in NSW, now every 3 months" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebPage","@id":"https://pharmledger.com.au/s8-stocktake/#webpage","url":"https://pharmledger.com.au/s8-stocktake/","name":"S8 stocktake in NSW pharmacies","description":"S8 stocktakes in NSW pharmacies are now due at least every 3 months, not just March and September. See what to record, and work out your next date.","inLanguage":"en-AU","isAccessibleForFree":true,"datePublished":"2026-12-29","dateModified":"2026-12-29","isPartOf":{"@type":"WebSite","@id":"https://pharmledger.com.au/#website","url":"https://pharmledger.com.au/","name":"PharmLedger"},"publisher":{"@id":"https://pharmledger.com.au/#org"},"breadcrumb":{"@id":"https://pharmledger.com.au/s8-stocktake/#breadcrumb"}},
+ {"@type":"Organization","@id":"https://pharmledger.com.au/#org","name":"PharmLedger","url":"https://pharmledger.com.au/","logo":"https://pharmledger.com.au/apple-touch-icon.png"},
+ {"@type":"BreadcrumbList","@id":"https://pharmledger.com.au/s8-stocktake/#breadcrumb","itemListElement":[
+  {"@type":"ListItem","position":1,"name":"PharmLedger","item":"https://pharmledger.com.au/"},
+  {"@type":"ListItem","position":2,"name":"S8 stocktake in NSW pharmacies","item":"https://pharmledger.com.au/s8-stocktake/"}
+ ]}
+]}
+</script>
+<!-- Static page. Zero analytics, zero cookies/storage, zero network sends: the date stays in this tab. Every rule carries its
+     source number; the legal lines match the app's NSW rules list (s 111) and the NSW Health pages read on 29 Dec 2026. -->
+<link rel="preload" href="/assets/fonts/dm-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+  @font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("/assets/fonts/dm-sans-latin-var.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/ibm-plex-mono-latin-500.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("/assets/fonts/ibm-plex-mono-latin-600.woff2") format("woff2"); }
+
+  :root {
+    --ink: #26303D; --ink-2: #47515F; --mute: #5A6473;
+    --navy: #2E4A75; --oxford: #3A5A8C; --oxford-soft: #E9EEF6;
+    --brass: #C9A55C; --brass-line: #C9A55C;
+    --band: #F4F6F9; --hair: #E2E7EE; --hair-strong: #D5DCE6;
+    --ok: #2A7550; --ok-soft: #E5F2EA;
+    --due: #93540F; --due-soft: #FBEFD9;
+    --bad: #8B2626; --bad-soft: #F9E3E3;
+    --lift: 0 2px 8px rgba(38, 48, 61, 0.05);
+    --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; background: #FFFFFF; color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 48px); }
+  .wrap-narrow { max-width: 820px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 32px); }
+  a { color: var(--oxford); }
+  :focus-visible { outline: 2px solid var(--oxford); outline-offset: 2px; }
+  .skip { position: absolute; left: 8px; top: -60px; z-index: 100; padding: 10px 14px; background: var(--ink); color: #FFFFFF; font-weight: 600; text-decoration: none; border-radius: 2px; }
+  .skip:focus { top: 8px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* Header */
+  header.site-header { position: sticky; top: 0; z-index: 40; background: #FFFFFF; border-bottom: 1px solid var(--hair); }
+  header.site-header.is-scrolled { border-bottom-color: var(--hair-strong); box-shadow: 0 1px 6px rgba(38, 48, 61, 0.05); }
+  .header-inner { height: 61px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; }
+  .brand { justify-self: start; display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 17px; letter-spacing: -0.025em; white-space: nowrap; }
+  .header-right { justify-self: end; display: flex; align-items: center; }
+  .header-back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 14px; font-weight: 500; color: var(--ink-2); text-decoration: none; border-radius: 2px; white-space: nowrap; }
+  .header-back:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+  .scroll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
+  .scroll-progress span { display: block; height: 2px; background: var(--brass-line); transform: scaleX(0); transform-origin: 0 50%; }
+  @media (max-width: 720px) {
+    .header-inner { grid-template-columns: 1fr auto; gap: 8px; }
+      .brand { font-size: 16px; gap: 7px; }
+    .header-back { font-size: 13.5px; padding: 0 6px; }
+  }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 2px; font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: background-color 0.15s ease, border-color 0.15s ease; }
+  .btn-primary { background: var(--oxford); border-color: var(--oxford); color: #FFFFFF; }
+  .btn-primary:hover { background: var(--navy); border-color: var(--navy); }
+  .btn-secondary { background: #FFFFFF; color: var(--ink); border-color: var(--hair-strong); }
+  .btn-secondary:hover { background: var(--band); border-color: #B9C3D0; }
+  .btn-lg { min-height: 50px; padding: 0 22px; font-size: 16px; }
+  .btn:focus-visible { outline: 2px solid var(--oxford); outline-offset: 2px; box-shadow: 0 0 0 4px #FFFFFF; }
+
+  /* Typography & bands */
+  .eyebrow { display: inline-block; margin: 0 0 10px; padding-left: 10px; border-left: 2px solid var(--brass-line); font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--navy); line-height: 1.4; }
+  h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); line-height: 1.09; letter-spacing: -0.03em; font-weight: 700; color: var(--navy); }
+  h2 { margin: 0; font-size: clamp(22px, 3vw, 28px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; color: var(--ink); }
+  h3 { margin: 0; font-size: 17px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 650; color: var(--ink); }
+  .lead { margin: 12px 0 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 40em; }
+  .hl { padding: 0 0.12em; margin: 0 -0.04em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+        background: linear-gradient(to bottom, transparent 14%, var(--hl, #F3E6C2) 14%, var(--hl, #F3E6C2) 90%, transparent 90%); }
+  .hl-brass { --hl: #F3E6C2; } .hl-blue { --hl: #DCE5F2; } .hl-green { --hl: #DCEEE2; }
+
+  .sec { padding: clamp(24px, 3.8vw, 44px) 0; }
+  .sec.band {
+    background-color: var(--band);
+    background-image:
+      linear-gradient(to right, rgba(38, 48, 61, 0.026) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(38, 48, 61, 0.026) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .hero-meta { margin: 12px 0 0; font-family: var(--mono); font-size: 13px; color: var(--mute); line-height: 1.5; }
+  .hero-meta span { white-space: nowrap; }
+  .hero-meta .sep { margin: 0 6px; color: #9AA6B8; }
+
+  /* Footer (matches index.html measured-drawing footer) */
+  footer.site-footer {
+    position: relative;
+    border-top: 1px solid var(--hair-strong);
+    padding: 28px 0 56px;
+    font-size: 14px;
+    color: var(--ink-2);
+    background-color: var(--band);
+    background-image:
+      linear-gradient(to right, rgba(38, 48, 61, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(38, 48, 61, 0.035) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  footer.site-footer::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; pointer-events: none;
+    border-top: 1px solid var(--hair-strong); background-color: #FFFFFF;
+    background-image:
+      repeating-linear-gradient(to right, rgba(46, 74, 117, 0.40) 0 1px, transparent 1px 10px),
+      repeating-linear-gradient(to right, rgba(46, 74, 117, 0.55) 0 1px, transparent 1px 50px),
+      repeating-linear-gradient(to right, rgba(46, 74, 117, 0.75) 0 1px, transparent 1px 100px);
+    background-size: 100% 5px, 100% 9px, 100% 14px;
+    background-repeat: no-repeat;
+  }
+  .foot-draw { margin-bottom: 16px; }
+  .foot-mark { display: block; width: 118px; height: auto; }
+  .footer-inner { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; }
+  .footer-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--navy); font-weight: 600; text-decoration: none; }
+  .foot-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 12px; padding-top: 6px; border-top: 1px solid var(--hair); font-size: 14px; color: var(--mute); }
+  .foot-tools a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+  .foot-tools [aria-current] { color: var(--ink-2); font-weight: 600; text-decoration: none; }
+  .footer-disclaimer { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 13px; line-height: 1.5; color: var(--mute); max-width: 78ch; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  }
+
+  /* S8 stocktake page */
+  [hidden] { display: none !important; }
+  .calc { margin: 0; padding: 18px; background: #FFFFFF; border: 1px solid var(--hair-strong); border-radius: 2px; box-shadow: var(--lift); }
+  .calc h2 { font-size: 21px; }
+  .calc-row { display: grid; gap: 14px; margin-top: 12px; }
+  @media (min-width: 640px) { .calc-row { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 22px; align-items: start; } }
+  .calc label { display: block; margin: 0 0 5px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .calc input { display: block; width: 100%; min-width: 0; min-height: 46px; padding: 9px 12px; font: inherit; font-size: 16px; color: var(--ink); background: #FFFFFF; border: 1px solid #8A96A8; border-radius: 2px; -webkit-appearance: none; appearance: none; }
+  .hint { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--mute); }
+  .calc-out { min-height: 92px; padding: 12px 14px; background: var(--band); border: 1px solid var(--hair); border-left: 3px solid var(--hair-strong); border-radius: 2px; }
+  .calc-out[data-tone="ok"] { border-left-color: var(--ok); }
+  .calc-out[data-tone="late"] { border-left-color: var(--due); background: var(--due-soft); }
+  .calc-line { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+  .calc-sub { margin: 5px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+  .calc-out .btn { margin-top: 12px; }
+  .doc { font-size: 16.5px; line-height: 1.6; }
+  .doc section + section { margin-top: 34px; }
+  .doc p { margin: 10px 0 0; max-width: 42em; }
+  .doc ul { margin: 12px 0 0; padding-left: 22px; max-width: 42em; }
+  .doc li { margin: 0 0 9px; padding-left: 3px; }
+  .doc li::marker { color: var(--navy); }
+  .doc a { text-underline-offset: 3px; }
+  .ref { font-size: 13px; color: var(--mute); white-space: nowrap; }
+  .doc p.kind { display: inline-block; margin: 0 0 8px; padding: 2px 8px; font-family: var(--mono); font-size: 13px; font-weight: 600; border-radius: 2px; }
+  .kind-law { color: var(--navy); background: var(--oxford-soft); }
+  .kind-tip { color: var(--ink-2); background: #FFFFFF; border: 1px solid var(--hair-strong); }
+  .then { display: grid; gap: 10px; margin-top: 14px; }
+  @media (min-width: 640px) { .then { grid-template-columns: 1fr 1fr; } }
+  .then div { padding: 13px 15px; border: 1px solid var(--hair-strong); border-radius: 2px; }
+  .then div + div { border-left: 3px solid var(--navy); }
+  .then b { display: block; font-size: 14px; color: var(--mute); }
+  .then span { font-weight: 600; }
+  .src { margin: 12px 0 0; padding-left: 24px; font-size: 14.5px; line-height: 1.5; }
+  .src li { margin: 0 0 7px; }
+  .after { margin-top: 34px; padding: 16px 18px; background: var(--band); border: 1px solid var(--hair-strong); border-radius: 2px; font-size: 15.5px; line-height: 1.55; }
+  .after p { margin: 0; } .after p + p { margin-top: 8px; }
+  .after a { font-weight: 600; text-underline-offset: 3px; }
+  .footer-home { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+  @page { size: A4; margin: 14mm; }
+  @media print {
+    body { background: #FFFFFF !important; font-size: 10.5pt; }
+    header.site-header, footer.site-footer, .calc, .after, .skip { display: none !important; }
+    .sec.band { background: none !important; border: 0 !important; } .sec { padding: 0 0 8pt !important; }
+    .wrap-narrow { max-width: none !important; padding: 0 !important; }
+    .hl { background: none !important; }
+    .doc { font-size: 10.5pt; line-height: 1.4; } .doc section { break-inside: avoid; } .doc section + section { margin-top: 12pt; }
+    .src a::after { content: " (" attr(href) ")"; font-size: 8pt; word-break: break-all; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="brand" aria-label="PharmLedger home">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false">
+        <path d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#2E4A75" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#2E4A75" stroke-width="1.6"/>
+        <path d="M19.5 16.5V23.5M16 20H23" stroke="#C9A55C" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-word">PharmLedger</span>
+    </a>
+    <div class="header-right">
+      <a class="header-back" href="/">&larr; PharmLedger</a>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+</header>
+
+<main id="main">
+  <section class="sec band hero" aria-labelledby="hero-h">
+    <div class="wrap-narrow">
+      <p class="eyebrow">For NSW community pharmacy owners</p>
+      <h1 id="hero-h">S8 stocktake in NSW: now <span class="hl hl-brass" style="white-space:nowrap">every 3 months</span></h1>
+      <p class="lead">Since 5 November 2026, pharmacies in NSW must count their Schedule 8 medicines and record the balance in the drug register at least once every 3 months. The old rule was March and September.</p>
+      <p class="hero-meta"><span>NSW Health pages read 29 December 2026</span></p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap-narrow">
+      <form class="calc" id="calc" novalidate>
+        <h2 id="calc-h">When is your next count due?</h2>
+        <div class="calc-row">
+          <div>
+            <label for="last">Date of your last S8 count</label>
+            <input id="last" name="last" type="date" autocomplete="off" aria-describedby="last-hint" />
+            <p class="hint" id="last-hint">It’s in your drug register, with the last balance entry.</p>
+          </div>
+          <div class="calc-out" id="out" role="status" aria-live="polite">
+            <p class="calc-line" id="out-line">Enter a date to see when 3 months ends.</p>
+            <p class="calc-sub" id="out-sub">It’s worked out in your browser. Nothing is saved or sent.</p>
+            <button type="button" class="btn btn-secondary" id="ics" hidden>Add to calendar</button>
+          </div>
+        </div>
+        <noscript><p class="hint">The date needs JavaScript. Without it, count 3 calendar months from your last count.</p></noscript>
+      </form>
+    </div>
+  </section>
+
+  <div class="sec" style="padding-top:0">
+    <article class="wrap-narrow doc">
+      <section aria-labelledby="h-changed">
+        <h2 id="h-changed">What changed on 5 November 2026</h2>
+        <div class="then">
+          <div><b>Before</b><span>March and September</span></div>
+          <div><b>Now</b><span>At least once every 3 months, on dates you choose</span></div>
+        </div>
+        <p>If your routine is still March and September, that leaves about 6 months between counts. Private and public hospitals keep a 6-month rule. <span class="ref">[1]</span></p>
+      </section>
+
+      <section aria-labelledby="h-record">
+        <p class="kind kind-law">Required by law</p>
+        <h2 id="h-record">What goes in the drug register</h2>
+        <ul>
+          <li>Count every S8 medicine the pharmacy holds, expired stock included. <span class="ref">[2, 4]</span></li>
+          <li>Under the last entry for each one, write the quantity held and the date, and sign it. <span class="ref">[4]</span></li>
+          <li>Keep the register at the pharmacy, and keep it for 2 years after its last entry. <span class="ref">[2]</span></li>
+        </ul>
+        <p>The owner is responsible for a compliant register and for making sure the count is done, even when a pharmacist on staff does the counting. <span class="ref">[1, 4]</span></p>
+        <p>NSW Health can approve other times for a pharmacy. Without that approval, 3 months is the limit. <span class="ref">[4]</span></p>
+      </section>
+
+      <section aria-labelledby="h-control">
+        <p class="kind kind-law">Required by law</p>
+        <h2 id="h-control">Buying a pharmacy, or taking charge for a month or more</h2>
+        <p>Whoever takes control for one month or more has the S8 stock counted straight away, whatever the date of the last count. <span class="ref">[2, 4]</span></p>
+      </section>
+
+      <section aria-labelledby="h-match">
+        <p class="kind kind-law">Required by law</p>
+        <h2 id="h-match">If the count doesn’t match</h2>
+        <ul>
+          <li>Record every S8 loss in the drug register, even one you can explain, like a witnessed spill. <span class="ref">[1, 3]</span></li>
+          <li>Tell NSW Health immediately about any theft, or any loss you can’t explain, on its <a href="https://www.health.nsw.gov.au/pharmaceutical/Pages/lost-stolen-drugs.aspx" target="_blank" rel="noopener noreferrer">online form</a>. NSW Health says to keep a copy. <span class="ref">[3]</span></li>
+          <li>A loss you can explain no longer has to be reported. <span class="ref">[1]</span></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="h-tips">
+        <p class="kind kind-tip">Good practice, not law</p>
+        <h2 id="h-tips">Making 3 months easy to keep</h2>
+        <ul>
+          <li>Book each count a week early, so a busy day doesn’t push you past the limit. The next 3 months runs from the day you count.</li>
+          <li>Before you call it a loss, check the last few entries against your invoices and dispensing records.</li>
+          <li>Have a second person check the count, and note who did it.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="h-src">
+        <h2 id="h-src">Sources</h2>
+        <ol class="src">
+          <li><a href="https://www.health.nsw.gov.au/pharmaceutical/Pages/medicine-laws-pharmacists.aspx" target="_blank" rel="noopener noreferrer">NSW Health, Legislation changes for pharmacists</a> (last updated 23 October 2026)</li>
+          <li><a href="https://www.health.nsw.gov.au/pharmaceutical/Pages/schedule-8-medicines.aspx" target="_blank" rel="noopener noreferrer">NSW Health, Management of Schedule 8 medicines</a> (current as at 16 December 2026)</li>
+          <li><a href="https://www.health.nsw.gov.au/pharmaceutical/Pages/lost-stolen-drugs.aspx" target="_blank" rel="noopener noreferrer">NSW Health, Notifying the loss or theft of medicines</a> (current as at 5 November 2026)</li>
+          <li><a href="https://legislation.nsw.gov.au/view/html/inforce/current/sl-2026-0330" target="_blank" rel="noopener noreferrer">Medicines, Poisons and Therapeutic Goods Regulation 2026 (NSW)</a>, sections 109 to 111</li>
+        </ol>
+        <p class="hint">NSW Health’s pages were read on 29 December 2026. The Regulation’s own page didn’t open that day, so lines marked 4 rest on an earlier reading. Check the official pages for anything newer.</p>
+      </section>
+
+      <aside class="after" aria-label="More from PharmLedger">
+        <p>PharmLedger counts the 3 months from your last stocktake, keeps the date in front of you and holds a dated record that it was done. Your drug register stays your legal record. <a href="/">See PharmLedger</a></p>
+        <p>Also free: a <a href="/self-check/">20-point inspection checklist</a> and a <a href="/procedure-starter/">cold chain breach procedure</a> you can print.</p>
+      </aside>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-draw" aria-hidden="true">
+    <svg class="foot-mark" viewBox="0 2 112 92" width="118" height="97" focusable="false">
+      <g fill="none" stroke="#9AA6B8" stroke-width="1">
+        <path d="M24 8H88" /><path d="M24 4v8M88 4v8" />
+        <path d="M100 20v64" /><path d="M96 20h8M96 84h8" />
+        <circle cx="56" cy="52" r="40" stroke-dasharray="2 3" />
+        <path d="M24 20h64v64H24z" stroke-dasharray="3 3" />
+      </g>
+      <g transform="translate(24 20) scale(2.2857)" fill="none">
+        <path d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#2E4A75" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#2E4A75" stroke-width="1.6"/>
+        <path d="M19.5 16.5V23.5M16 20H23" stroke="#C9A55C" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g fill="#2E4A75"><rect x="22" y="18" width="4" height="4"/><rect x="86" y="18" width="4" height="4"/><rect x="22" y="82" width="4" height="4"/><rect x="86" y="82" width="4" height="4"/></g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="footer-inner">
+      <a href="/" class="footer-brand">
+        <svg width="18" height="18" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false">
+          <path d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#2E4A75" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#2E4A75" stroke-width="1.6"/>
+          <path d="M19.5 16.5V23.5M16 20H23" stroke="#C9A55C" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span>PharmLedger</span>
+      </a>
+      <a class="footer-home" href="/">pharmledger.com.au</a>
+    </div>
+    <nav class="foot-tools" aria-label="Free tools">
+      <span>Free for NSW owners:</span>
+      <a href="/self-check/">Inspection self-check and checklist</a>
+      <a href="/s8-stocktake/" aria-current="page">S8 stocktake rules and date</a>
+      <a href="/procedure-starter/">Cold chain breach procedure</a>
+    </nav>
+    <p class="footer-disclaimer">
+      General information only — not legal, regulatory or professional advice. PharmLedger is an independent tool and is not affiliated with or endorsed by the Pharmacy Council of NSW, NSW Health, or the Pharmacy Board of Australia. Always verify current requirements against the linked official sources.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const el = (id) => document.getElementById(id);
+  const input = el('last'); const out = el('out'); const line = el('out-line'); const sub = el('out-sub'); const ics = el('ics');
+  const FIRST = [line.textContent, sub.textContent];
+  // Dates are plain calendar days (YYYY-MM-DD), so no time zone can move them.
+  const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+  const iso = (d) => d.toISOString().slice(0, 10);
+  const today = () => { const n = new Date(); return iso(new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()))); };
+  // Three calendar months on, or the last day of that month when it is shorter (30 Nov gives 28 Feb). Same rule as the app.
+  function add3(s) {
+    const d = parse(s); const day = d.getUTCDate();
+    d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + 3);
+    d.setUTCDate(Math.min(day, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()));
+    return iso(d);
+  }
+  const days = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+  const nice = (s) => { const d = parse(s); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+  const START = '2026-11-05';           // the day the 3-month rule began
+  let due = '';
+
+  function show(l, s, tone) { line.textContent = l; sub.textContent = s; out.dataset.tone = tone || ''; ics.hidden = tone !== 'ok'; }
+  function update() {
+    const last = input.value; const now = today(); due = '';
+    if (!/^(19|20)\d\d-/.test(last)) return show(FIRST[0], FIRST[1]);
+    if (last > now) return show('That date hasn’t happened yet.', 'Enter the day your last count was finished.');
+    due = add3(last);
+    const n = days(now, due);
+    const early = last < START ? ' That count was before the rule began on 5 November 2026. The NSW Health pages below don’t say how the first 3 months is measured, so this is the cautious reading.' : '';
+    if (n < 0) return show('Your 3 months ended on ' + nice(due) + '.', 'Count as soon as you can. The next 3 months runs from that day.' + early, 'late');
+    if (n === 0) return show('Your 3 months ends today.', 'Count today and record the balance in the drug register.' + early, 'late');
+    show('Count again by ' + nice(due) + '.', (n === 1 ? 'That’s tomorrow.' : 'That’s ' + n + ' days away.') + early, 'ok');
+  }
+  input.addEventListener('input', update); input.addEventListener('change', update);
+  window.addEventListener('pageshow', update);
+  el('calc').addEventListener('submit', (e) => { e.preventDefault(); update(); });
+
+  // An all-day calendar entry with a reminder 7 days before, made in the browser.
+  ics.addEventListener('click', () => {
+    if (!due) return;
+    const d8 = (s) => s.replace(/-/g, ''); const next = iso(new Date(parse(due).getTime() + 864e5));
+    const text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PharmLedger//S8 stocktake//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+      'UID:s8-stocktake-' + d8(due) + '@pharmledger.com.au', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
+      'DTSTART;VALUE=DATE:' + d8(due), 'DTEND;VALUE=DATE:' + d8(next), 'SUMMARY:S8 stocktake due by today',
+      'DESCRIPTION:3 months after the last count on ' + nice(input.value) + '. Record the balance in the drug register.', 'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:S8 stocktake due in 7 days', 'TRIGGER:-P7D', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+    const a = document.createElement('a'); const u = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
+    a.href = u; a.download = 's8-stocktake-' + due + '.ics'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 4000);
+  });
+
+  // Scroll hairline and header shadow (matches the other pages)
+  const header = el('site-header'); const bar = el('scroll-progress-bar'); let ticking = false;
+  const upd = () => { ticking = false; const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0).toFixed(4) + ')'; header.classList.toggle('is-scrolled', window.scrollY > 4); };
+  const on = () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };
+  window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on);
+  update(); upd();
+})();
+</script>
+</body>
+</html>

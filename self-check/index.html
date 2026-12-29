@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NSW Pharmacy Inspection Readiness Self-Check — PharmLedger</title>
+<title>NSW Pharmacy Inspection Checklist and Self-Check | PharmLedger</title>
 <meta name="theme-color" content="#FFFFFF" />
-<meta name="description" content="Free 20-question inspection readiness self-check for NSW community pharmacy owners. Grounded in NSW law and national guidelines. Runs only in your browser." />
+<meta name="description" content="Free 20-point inspection checklist for NSW community pharmacy owners. Answer online or print it, and see which legal duties to fix first. No sign-up." />
 <link rel="canonical" href="https://pharmledger.com.au/self-check/" />
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -14,35 +14,28 @@
 <meta property="og:url" content="https://pharmledger.com.au/self-check/" />
 <meta property="og:site_name" content="PharmLedger" />
 <meta property="og:locale" content="en_AU" />
-<meta property="og:title" content="NSW Pharmacy Inspection Readiness Self-Check — PharmLedger" />
-<meta property="og:description" content="Free 20-question inspection readiness self-check for NSW community pharmacy owners. Grounded in NSW law and national guidelines. Runs only in your browser." />
-<meta property="og:image" content="https://pharmledger.com.au/og-card.png" />
-<meta property="og:image:secure_url" content="https://pharmledger.com.au/og-card.png" />
+<meta property="og:title" content="NSW pharmacy inspection checklist and self-check" />
+<meta property="og:description" content="Free 20-point inspection checklist for NSW community pharmacy owners. Answer online or print it, and see which legal duties to fix first. No sign-up." />
+<meta property="og:image" content="https://pharmledger.com.au/og/self-check.png" />
+<meta property="og:image:secure_url" content="https://pharmledger.com.au/og/self-check.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="PharmLedger: NSW Pharmacy Inspection Readiness Self-Check" />
+<meta property="og:image:alt" content="PharmLedger: NSW pharmacy inspection checklist, 20 checks for owners" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="NSW Pharmacy Inspection Readiness Self-Check — PharmLedger" />
-<meta name="twitter:description" content="Free 20-question inspection readiness self-check for NSW community pharmacy owners. Runs only in your browser." />
-<meta name="twitter:image" content="https://pharmledger.com.au/og-card.png" />
-<meta name="twitter:image:alt" content="PharmLedger: NSW Pharmacy Inspection Readiness Self-Check" />
+<meta name="twitter:title" content="NSW pharmacy inspection checklist and self-check" />
+<meta name="twitter:description" content="Free 20-point inspection checklist for NSW community pharmacy owners. Answer online or print it, and see which legal duties to fix first. No sign-up." />
+<meta name="twitter:image" content="https://pharmledger.com.au/og/self-check.png" />
+<meta name="twitter:image:alt" content="PharmLedger: NSW pharmacy inspection checklist, 20 checks for owners" />
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://pharmledger.com.au/self-check/#webpage",
-  "url": "https://pharmledger.com.au/self-check/",
-  "name": "NSW Pharmacy Inspection Readiness Self-Check",
-  "description": "Free 20-question inspection readiness self-check for NSW community pharmacy owners. Grounded in NSW law and national guidelines. Runs only in your browser.",
-  "inLanguage": "en-AU",
-  "isPartOf": {
-    "@type": "WebSite",
-    "@id": "https://pharmledger.com.au/#website",
-    "url": "https://pharmledger.com.au/",
-    "name": "PharmLedger"
-  }
-}
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebPage","@id":"https://pharmledger.com.au/self-check/#webpage","url":"https://pharmledger.com.au/self-check/","name":"NSW pharmacy inspection checklist and self-check","description":"Free 20-point inspection checklist for NSW community pharmacy owners. Answer online or print it, and see which legal duties to fix first. No sign-up.","inLanguage":"en-AU","isAccessibleForFree":true,"dateModified":"2026-12-29","isPartOf":{"@type":"WebSite","@id":"https://pharmledger.com.au/#website","url":"https://pharmledger.com.au/","name":"PharmLedger"},"publisher":{"@id":"https://pharmledger.com.au/#org"},"breadcrumb":{"@id":"https://pharmledger.com.au/self-check/#breadcrumb"}},
+ {"@type":"Organization","@id":"https://pharmledger.com.au/#org","name":"PharmLedger","url":"https://pharmledger.com.au/","logo":"https://pharmledger.com.au/apple-touch-icon.png"},
+ {"@type":"BreadcrumbList","@id":"https://pharmledger.com.au/self-check/#breadcrumb","itemListElement":[
+  {"@type":"ListItem","position":1,"name":"PharmLedger","item":"https://pharmledger.com.au/"},
+  {"@type":"ListItem","position":2,"name":"NSW pharmacy inspection checklist and self-check","item":"https://pharmledger.com.au/self-check/"}
+ ]}
+]}
 </script>
 <!-- Static self-check page. Zero analytics, zero cookies/storage, zero network sends, zero email capture.
      Fonts are served locally from /assets/fonts/ (SIL Open Font License, latin subset): no third-party request. -->
@@ -346,6 +339,29 @@
 
   /* Print / Save as PDF — crisp black-and-white A4 report */
   @page { size: A4; margin: 14mm; }
+  /* The 20 checks as a plain, printable list (29 Dec 2026) */
+  .hero-alt { margin: 6px 0 0; font-size: 15px; }
+  .hero-alt a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: 3px; }
+  .checklist { border-top: 1px solid var(--hair); }
+  .cl-sheet { padding: clamp(18px, 4vw, 32px); background: #FFFFFF; border: 1px solid var(--hair-strong); border-radius: 2px; box-shadow: var(--lift); }
+  .cl-lead { margin: 8px 0 14px; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); max-width: 44em; }
+  .cl-sheet p.no-print { margin: 0; }
+  .cl-fill { display: none; }
+  .cl-group { margin-top: 20px; }
+  .cl-group h3 { margin: 0 0 4px; font-size: 15.5px; color: var(--navy); }
+  .cl-group ul { margin: 0; padding: 0; list-style: none; }
+  .cl-group li { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; border-top: 1px solid var(--hair); font-size: 15.5px; line-height: 1.4; }
+  .cl-box { flex: none; width: 15px; height: 15px; border: 1.5px solid #8A96A8; border-radius: 2px; transform: translateY(2px); }
+  .cl-t { flex: 1 1 auto; min-width: 0; }
+  .cl-law { flex: none; font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--navy); white-space: nowrap; }
+  .cl-sheet p.cl-more { margin-top: 18px; font-size: 15px; }
+  .cl-more a { font-weight: 600; text-underline-offset: 3px; }
+  .cl-foot { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--mute); }
+  @media (max-width: 520px) { .cl-group li { flex-wrap: wrap; gap: 2px 10px; } .cl-t { flex-basis: calc(100% - 30px); } .cl-law { margin-left: 25px; } }
+  .foot-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 12px; padding-top: 6px; border-top: 1px solid var(--hair); font-size: 14px; color: var(--mute); }
+  .foot-tools a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+  .foot-tools [aria-current] { color: var(--ink-2); font-weight: 600; text-decoration: none; }
+
   @media print {
     body { background: #FFFFFF !important; color: #111111 !important; font-size: 11pt; line-height: 1.4; }
     header.site-header, .progress-bar-wrap, .hero, footer.site-footer, .no-print { display: none !important; }
@@ -364,6 +380,21 @@
     .soft-note a, .gap-source a, .q-source a { color: #111111 !important; text-decoration: none !important; }
     .gap-source a::after, .q-source a::after { content: " (" attr(href) ")"; font-family: var(--mono); font-size: 8.5pt; color: #333333; word-break: break-all; }
     .rep-print-disclaimer { display: block !important; }
+    /* Printing prints the report; "Print the checklist" prints only the list, on one A4 page. */
+    body:not(.print-list) .checklist { display: none !important; }
+    body.print-list #questions-section, body.print-list .report-section { display: none !important; }
+    body.print-list .checklist { padding: 0 !important; background: none !important; border: 0 !important; }
+    .cl-sheet { padding: 0; border: 0; box-shadow: none; }
+    .cl-sheet h2 { font-size: 15pt; color: #111111; }
+    .cl-lead { margin: 3pt 0 7pt; font-size: 9.5pt; color: #222222; max-width: none; }
+    .cl-fill { display: grid; grid-template-columns: 2fr 1.4fr 1fr; gap: 14pt; font-size: 9pt; color: #222222; }
+    .cl-fill span { padding-bottom: 13pt; border-bottom: 0.75pt solid #111111; }
+    .cl-group { margin-top: 8pt; break-inside: avoid; }
+    .cl-group h3 { font-size: 10pt; color: #111111; margin: 0 0 1pt; }
+    .cl-group li { flex-wrap: nowrap; padding: 3.5pt 0; font-size: 10pt; line-height: 1.3; }
+    .cl-box { border-color: #111111; width: 10pt; height: 10pt; }
+    .cl-law { font-size: 8.5pt; color: #111111; margin: 0; }
+    .cl-foot { margin-top: 8pt; font-size: 8pt; color: #222222; }
   }
 </style>
 </head>
@@ -392,7 +423,7 @@
   <section class="sec band hero" aria-labelledby="hero-h">
     <div class="wrap-narrow">
       <p class="eyebrow">NSW community pharmacy proprietors</p>
-      <h1 id="hero-h">Inspection readiness <span class="hl hl-brass">self-check</span></h1>
+      <h1 id="hero-h">NSW pharmacy inspection <span class="hl hl-brass" style="white-space:nowrap">self-check</span></h1>
       <p class="lead">20 plain-English checks grounded in NSW pharmacy law and national standards. Answer Yes, No or Not sure to see which legal duties to fix first, what else needs a look and practical next steps. Answer Yes only if every part of a question is true.</p>
       <p class="hero-meta">
         <span>20 quick questions</span><span class="sep" aria-hidden="true">&middot;</span>
@@ -401,6 +432,7 @@
         <span>Runs only in your browser</span><span class="sep" aria-hidden="true">&middot;</span>
         <span>Nothing saved or sent</span>
       </p>
+      <p class="hero-alt"><a href="#checklist">Prefer paper? Print the 20-point checklist</a></p>
     </div>
   </section>
 
@@ -482,6 +514,62 @@
       </div>
     </div>
   </section>
+
+  <!-- The same 20 checks as a plain list, in the page itself, so it can be read, searched and printed without answering
+       anything. Titles and the "Legal duty" mark come from QUESTIONS below; scripts/self-check-qa.mjs fails if they drift. -->
+  <section class="sec band checklist" id="checklist" aria-labelledby="checklist-h">
+    <div class="wrap-narrow">
+      <div class="cl-sheet">
+        <h2 id="checklist-h">NSW pharmacy inspection checklist: 20 checks</h2>
+        <p class="cl-lead">The same checks on one page, to walk around the pharmacy with. “Legal duty” marks a check where an Act or Regulation sets at least part of it. The rest come from standards, guidelines and program rules.</p>
+        <p class="no-print"><button type="button" class="btn btn-secondary" id="btn-print-list">Print the checklist</button></p>
+        <div class="cl-fill" aria-hidden="true"><span>Pharmacy</span><span>Checked by</span><span>Date</span></div>
+        <section class="cl-group"><h3>S8 and drugs of addiction registers</h3>
+          <ul>
+            <li data-q="s8-register" class="is-law"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">Same-day Schedule 8 drug register entries</span> <span class="cl-law">Legal duty</span></li>
+            <li data-q="s8-stocktake" class="is-law"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">3-monthly physical Schedule 8 stocktake</span> <span class="cl-law">Legal duty</span></li>
+            <li data-q="s8-storage" class="is-law"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">S8 safe storage, keys and access codes</span> <span class="cl-law">Legal duty</span></li>
+            <li data-q="s8-receipts" class="is-law"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">S8 order receipts within 24 hours</span> <span class="cl-law">Legal duty</span></li>
+          </ul></section>
+        <section class="cl-group"><h3>Cold chain and vaccine fridge</h3>
+          <ul>
+            <li data-q="cc-temp"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">Purpose-built vaccine fridge and twice-daily temperature logs</span></li>
+            <li data-q="cc-logger"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">Data-logger reviews and 12-monthly vaccine storage self-audit</span></li>
+            <li data-q="cc-breach"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">Cold-chain breach protocol and staff training certificates</span></li>
+          </ul></section>
+        <section class="cl-group"><h3>Premises and equipment</h3>
+          <ul>
+            <li data-q="prem-dispensary" class="is-law"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">Dispensary layout, hot/cold sink and barcode scanners</span> <span class="cl-law">Legal duty</span></li>
+            <li data-q="prem-refs" class="is-law"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">Current mandatory reference publications and locum access</span> <span class="cl-law">Legal duty</span></li>
+            <li data-q="prem-equip" class="is-law"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">Schedule 4 dispensary equipment and displayed names</span> <span class="cl-law">Legal duty</span></li>
+          </ul></section>
+        <section class="cl-group"><h3>Records and retention</h3>
+          <ul>
+            <li data-q="rec-2yr" class="is-law"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">2-year statutory prescription and supply records</span> <span class="cl-law">Legal duty</span></li>
+            <li data-q="rec-directions" class="is-law"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">Tracking and reporting unconfirmed emergency directions</span> <span class="cl-law">Legal duty</span></li>
+            <li data-q="rec-oversight"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">Routine proprietor oversight reports and incident review</span></li>
+          </ul></section>
+        <section class="cl-group"><h3>Staff and registration</h3>
+          <ul>
+            <li data-q="staff-reg"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">Pharmacist Ahpra registration, CPD and PII verification</span></li>
+            <li data-q="staff-renewal"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">Pharmacy Council premises registration and annual declarations</span></li>
+            <li data-q="staff-supervision"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">Written service workload assessment, supervision and immuniser credentials</span></li>
+          </ul></section>
+        <section class="cl-group"><h3>Opioid treatment</h3>
+          <ul>
+            <li data-q="otp-reg" class="is-law"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">OTP registration currency and pharmacist Standards acknowledgement</span> <span class="cl-law">Legal duty</span></li>
+            <li data-q="otp-dosing"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">OTP photo ID, written authorities, returned doses and self-audit</span></li>
+          </ul></section>
+        <section class="cl-group"><h3>Privacy</h3>
+          <ul>
+            <li data-q="priv-consult" class="is-law"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">Private consultation area and Australian Privacy Principles</span> <span class="cl-law">Legal duty</span></li>
+            <li data-q="priv-retention" class="is-law"><span class="cl-box" aria-hidden="true"></span><span class="cl-t">Health record retention (7 years / age 25) and 30-day data breach assessment</span> <span class="cl-law">Legal duty</span></li>
+          </ul></section>
+        <p class="cl-more no-print">For more: <a href="/s8-stocktake/">S8 stocktakes, now every 3 months</a> and a <a href="/procedure-starter/">cold chain breach procedure</a> you can fill in and print.</p>
+        <p class="cl-foot">From pharmledger.com.au/self-check, where each check has its official source. General information only, not legal advice, and not a prediction of any inspection. PharmLedger is independent of the Pharmacy Council of NSW and NSW Health.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -513,6 +601,12 @@
       </a>
       <a href="/" style="font-size:14px;">pharmledger.com.au</a>
     </div>
+    <nav class="foot-tools" aria-label="Free tools">
+      <span>Free for NSW owners:</span>
+      <a href="/self-check/" aria-current="page">Inspection self-check and checklist</a>
+      <a href="/s8-stocktake/">S8 stocktake rules and date</a>
+      <a href="/procedure-starter/">Cold chain breach procedure</a>
+    </nav>
     <p class="footer-disclaimer">
       General information only — not legal, regulatory or professional advice. PharmLedger is an independent tool and is not affiliated with or endorsed by the Pharmacy Council of NSW, NSW Health, or the Pharmacy Board of Australia. Always verify current requirements against the linked official sources.
     </p>
@@ -1071,6 +1165,13 @@
   document.getElementById('btn-print').addEventListener('click', () => {
     window.print();
   });
+
+  // The checklist prints on its own; the class goes again as soon as the print window closes.
+  document.getElementById('btn-print-list').addEventListener('click', () => {
+    document.body.classList.add('print-list');
+    window.print();
+  });
+  window.addEventListener('afterprint', () => document.body.classList.remove('print-list'));
 
   document.getElementById('btn-edit').addEventListener('click', () => {
     document.getElementById('questions-section').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });

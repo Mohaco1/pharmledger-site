@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pharmledger.com.au/</loc></url>
-  <url><loc>https://pharmledger.com.au/self-check/</loc></url>
-  <url><loc>https://pharmledger.com.au/procedure-starter/</loc></url>
+  <url><loc>https://pharmledger.com.au/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://pharmledger.com.au/self-check/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://pharmledger.com.au/s8-stocktake/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://pharmledger.com.au/procedure-starter/</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>

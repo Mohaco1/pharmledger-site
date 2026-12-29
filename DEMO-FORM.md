@@ -1,3 +1,7 @@
+---
+published: false   # developer notes: keeps this file off the public site
+---
+
 # Private demo form: configuration
 
 The form at `#demo-form` in `index.html` is a static page with no back end of its own. It sends nothing until the owner
