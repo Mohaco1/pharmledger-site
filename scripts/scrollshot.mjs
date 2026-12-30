@@ -4,7 +4,7 @@
 //   npm ci && npm run qa          (or: node scripts/scrollshot.mjs)
 //
 // At every checkpoint it asserts: no horizontal overflow, no console.error or
-// pageerror, web fonts loaded (document.fonts.ready + DM Sans / IBM Plex Mono),
+// pageerror, web fonts loaded (document.fonts.ready + DM Sans),
 // and saves a screenshot to qa-shots/ (git-ignored). On desktop it also checks
 // that the 2px brass scroll hairline grows from 0% to 100% and that the
 // segmented-track header is intact and unclipped. At every viewport it then checks the hero's first screen (audience,
@@ -145,7 +145,7 @@ async function interactions(page, vp, errors) {
     return { n: cards.length, text: cards.map((c) => c.innerText.replace(/\s+/g, ' ')), fold: cards.every((c) => { const r = c.getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }) };
   });
   check(wk.n === 2 && (vp.width > 920 || wk.fold) && /MON 7 DEC · ONE EXCEPTION/i.test(wk.text[0]) && /Vaccine fridge door seal worn/.test(wk.text[0]) && /Due Sun 13 Dec/.test(wk.text[0]) && /Waiting on: Seal technician · visit booked 7 Dec/.test(wk.text[0])
-    && /MON 14 DEC · A QUIET WEEK/i.test(wk.text[1]) && /Nothing overdue\. Nothing else due until Fri 18 Dec\./.test(wk.text[1]),
+    && /MON 14 DEC · A QUIET WEEK/i.test(wk.text[1]) && /Nothing overdue\. One check due on Fri 18 Dec\./.test(wk.text[1]),
     `${tag} hero: one exception (Mon 7 Dec) beside a quiet week (Mon 14 Dec)${vp.width <= 920 ? ', both above the fold' : ''} ${JSON.stringify(wk.text)}`);
 
   // [Replaces the 5 dock tabs check] Straight answers: 8 questions, each opens and closes from the keyboard.
@@ -174,7 +174,7 @@ async function interactions(page, vp, errors) {
     const over = [...document.querySelectorAll('#phone *')].filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && (r.right > fr.right + 1 || r.left < fr.left - 1); }).length;
     return { tab: sel && sel.dataset.tab, focus: document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.tab || '' : '', text: body.innerText.replace(/\s+/g, ' '), labelled: body.getAttribute('aria-labelledby'), over, stage: Math.round(document.getElementById('phone-stage').getBoundingClientRect().right) <= innerWidth };
   });
-  const want = { today: /Nothing overdue/, reviews: /Required by law/i, actions: /Open \(\d\)/, inspect: /Counter view \(read-only\)/, more: /Text size/i };
+  const want = { today: /Nothing overdue/, reviews: /Required by law/i, actions: /Open \d/, inspect: /An inspector is here Opens Counter view \(read-only\)/, more: /Text size/i };
   for (const t of Object.keys(want)) {
     await page.click(`#phone [data-tab="${t}"]`);
     const st = await phoneState();
@@ -191,14 +191,14 @@ async function interactions(page, vp, errors) {
   await page.click('#p-tab-today');
   await page.click('.phone-day-b[data-day="7"]');
   const d7 = await phoneState();
-  ph.day = /MON 7 DEC/.test(d7.text) && /Waiting on: Seal technician · visit booked 7 Dec/.test(d7.text) && /Due Sun 13 Dec/.test(d7.text) ? 'ok' : d7.text.slice(0, 120);
+  ph.day = /Mon 7 Dec/.test(d7.text) && /One action to check back today/.test(d7.text) && /Waiting · check back 7 Dec/.test(d7.text) ? 'ok' : d7.text.slice(0, 120);
   await page.click('.phone-day-b[data-day="14"]');
   await page.click('#p-log'); await page.click('#phone [data-go="save"]');
   const err = await page.evaluate(() => { const e = document.getElementById('p-log-e'); return e && e.textContent; });
   await page.fill('#p-log-t', 'Check fridge log'); await page.click('#phone [data-go="save"]');
   const logged = await phoneState();
-  ph.log = err === 'The action needs a title.' && logged.tab === 'actions' && /Check fridge log/.test(logged.text) && /Open \(1\)/.test(logged.text) ? 'ok' : `${err} / ${logged.text.slice(0, 80)}`;
-  await page.click('#p-ask'); await page.fill('#p-q', 'fridge');
+  ph.log = err === 'The action needs a title.' && logged.tab === 'actions' && /Check fridge log/.test(logged.text) && /Open 1/.test(logged.text) ? 'ok' : `${err} / ${logged.text.slice(0, 80)}`;
+  await page.click('#p-tab-today'); await page.click('#p-ask'); await page.fill('#p-q', 'fridge');
   const asked = await phoneState();
   ph.ask = /Vaccine fridge door seal worn/.test(asked.text) && /Nothing you type here is saved/.test(asked.text) ? 'ok' : asked.text.slice(0, 80);
   await page.click('#phone [data-go="back"]');
@@ -240,7 +240,7 @@ async function interactions(page, vp, errors) {
   const rec = await page.evaluate(() => {
     const a = document.querySelector('#record .a4'); const t = a.innerText.replace(/\s+/g, ' ');
     const imgs = [...a.querySelectorAll('img')];
-    return { t: /Wattle Grove Pharmacy · Evidence Pack/.test(t) && /SIGNED · PROPRIETOR/.test(t) && /Jordan Avery, proprietor/.test(t) && /Check notes for patient details before sharing · Photo location data removed/.test(t),
+    return { t: /Wattle Grove Pharmacy · Evidence pack/.test(t) && /Signed · proprietor/.test(t) && /Jordan Avery, proprietor/.test(t) && /Check notes for patient details before sharing · Photo location data removed/.test(t),
       imgs: imgs.length === 2 && imgs.every((i) => i.complete && i.naturalWidth > 0 && /grayscale/.test(getComputedStyle(i).filter)), fits: a.scrollWidth <= a.clientWidth + 1, buttons: a.querySelectorAll('button, input').length };
   });
   check(rec.t && rec.imgs && rec.fits && rec.buttons === 0, `${tag} record: static signed A4 excerpt, Wattle Grove, patient-details reminder, both photos loaded in greyscale, fits the width ${JSON.stringify(rec)}`);
@@ -297,13 +297,13 @@ async function siteChecks(browser) {
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
   await page.waitForTimeout(600);
-  const fonts = await page.evaluate(() => ({ sans: document.fonts.check('600 16px "DM Sans"'), mono: document.fonts.check('500 16px "IBM Plex Mono"') }));
-  check(offsite.length === 0 && fonts.sans && fonts.mono && fontFiles.length >= 2 && fontFiles.every((f) => f.startsWith('/assets/fonts/')),
+  const fonts = await page.evaluate(() => ({ sans: document.fonts.check('600 16px "DM Sans"') }));
+  check(offsite.length === 0 && fonts.sans && fontFiles.length === 1 && fontFiles.every((f) => f.startsWith('/assets/fonts/')),
     `${tag}: no third-party requests (${offsite.length ? offsite.join(', ') : 'none'}); fonts load from this site ${JSON.stringify(fontFiles)}`);
 
   // Files a browser, a search engine or a share preview asks for
   const files = {};
-  for (const f of ['favicon.ico', 'favicon.svg', 'favicon-48.png', 'apple-touch-icon.png', 'og-card.png', 'robots.txt', 'sitemap.xml', 'assets/fonts/OFL-DM-Sans.txt', 'assets/fonts/OFL-IBM-Plex-Mono.txt']) {
+  for (const f of ['favicon.ico', 'favicon.svg', 'favicon-48.png', 'apple-touch-icon.png', 'og-card.png', 'robots.txt', 'sitemap.xml', 'assets/fonts/OFL-DM-Sans.txt']) {
     const r = await page.request.get(BASE + f); files[f] = r.status() + ' ' + (await r.body()).length;
   }
   const head = await page.evaluate(() => {
@@ -337,19 +337,19 @@ async function siteChecks(browser) {
       && /spotted 3 Dec 2026/.test(a4) && /new seal 7 Dec 2026/.test(a4) && /closed 12 Dec 2026/.test(a4) && /Before · 3 Dec 2026/.test(a4) && /After · 12 Dec 2026/.test(a4),
     // Replaces openUntilClosed: the action is due Sun 13 Dec everywhere it shows a due date, and waits on the technician.
     dueAndWaiting: [...all.matchAll(/\bDue (?:Sun )?(\d+) Dec/g)].every((m) => m[1] === '13') && /Due Sun 13 Dec/.test(hero) && /Waiting on: Seal technician · visit booked 7 Dec/.test(hero) && /Waiting on: Seal technician · visit booked 7 Dec/.test(walk),
-    s8: /Fri 18 Dec/.test(texts[0]) && /S8 stocktake/.test(walk) && /every 3 months \(last 18 Sep\)/.test(walk),
+    s8: /Fri 18 Dec/.test(texts[0]) && /S8 stocktake/.test(walk) && /every 3 months: last 18 Sep/i.test(walk),
     pharmacy: /Wattle Grove Pharmacy/.test(a4) && !/Sample NSW Community Pharmacy|Wattle Grove South/.test(all),
     // Replaces gated: the page never lists a service the sample pharmacy doesn't offer (S8 · DAA · OTP · Vaccination).
     gated: !/cannabis/i.test(all) && /only relevant checks show/.test(answers),
     // Replaces closedCount: the A4 shows one action raised at the visit, and the walkthrough follows exactly one action.
-    oneAction: /Actions raised 1/.test(a4) && /Actions · Open \(1\)/.test(walk),
+    oneAction: /Actions raised 1/.test(a4) && /1 open\. Only you close an action/.test(walk),
     // Replaces briefed: the visit is signed by the fictional proprietor, never by a real person.
-    signed: /Signed off Jordan Avery, proprietor/.test(a4) && /SIGNED · PROPRIETOR/.test(a4),
+    signed: /Signed off Jordan Avery, proprietor/.test(a4) && /Signed · proprietor/.test(a4),
     later: /12 Jun 2027/.test(a4),
   };
   check(Object.values(story).every(Boolean), `${tag} story: fridge seal 3 -> 7 -> 12 -> 14 Dec, due Sun 13 Dec, S8 Fri 18 Dec (last 18 Sep), one pharmacy name, one action, signed record, retrieved 12 Jun 2027 ${JSON.stringify(story)}`);
   const nsw = await page.evaluate(() => [...document.querySelectorAll('#nsw .nsw-row')].map((r) => r.querySelector('.nsw-badge').textContent.trim() + ' | ' + r.querySelector('h3').textContent.trim()));
-  check(nsw.some((r) => /^RECOMMENDED \| Monthly script/.test(r)), `${tag}: NSW rules section labels the monthly spot-check as recommended, not law ${JSON.stringify(nsw)}`);
+  check(nsw.some((r) => /^Recommended \| Monthly script/.test(r)), `${tag}: NSW rules section labels the monthly spot-check as recommended, not law ${JSON.stringify(nsw)}`);
 
   // Terms & Privacy: focus moves in, Tab stays inside, Escape and Close give focus back to the button that opened it.
   await page.focus('[data-open-legal="privacy"]'); await page.keyboard.press('Enter'); await page.waitForTimeout(250);
@@ -490,13 +490,13 @@ try {
         return {
           sw: document.documentElement.scrollWidth, bw: document.body.scrollWidth, iw: innerWidth,
           fontsStatus: document.fonts.status,
-          sans: document.fonts.check('16px "DM Sans"'), mono: document.fonts.check('16px "IBM Plex Mono"'),
+          sans: document.fonts.check('16px "DM Sans"'),
         };
       });
       const problems = [];
       if (Math.max(m.sw, m.bw) > m.iw) problems.push(`horizontal overflow ${Math.max(m.sw, m.bw)} > ${m.iw}`);
       if (errors.length) problems.push(errors.splice(0).join(' | '));
-      if (m.fontsStatus !== 'loaded' || !m.sans || !m.mono) problems.push(`fonts not loaded (status=${m.fontsStatus}, DM Sans=${m.sans}, Plex Mono=${m.mono})`);
+      if (m.fontsStatus !== 'loaded' || !m.sans) problems.push(`fonts not loaded (status=${m.fontsStatus}, DM Sans=${m.sans})`);
       if (vp.name === 'desktop' && (pct === 0 || pct === 100)) {
         const hs = await headerState(page);
         if (!(hs.top === 0 && hs.height >= 61 && hs.headerFits && hs.trackVisible && hs.trackFits && hs.linksFit && hs.ctaFits)) {
