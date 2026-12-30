@@ -206,6 +206,7 @@
   .next-step p { margin: 12px 0 0; font-size: 1.05rem; color: #DCE5F2; max-width: 34em; }
   .next-step .btn { margin-top: 20px; background: #FFFFFF; color: var(--navy); }
   .next-step .btn:hover { background: var(--oxford-soft); }
+  .next-step .btn.plain { min-height: 44px; padding: 0; border: 0; background: none; color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; margin-top: 0; }
   .next-step .small { font-size: 0.92rem; }
   .next-step :focus-visible { outline-color: #FFFFFF; }
   .mini { background: #FFFFFF; color: var(--ink); border-radius: 10px; padding: 16px 0 8px; box-shadow: 0 16px 40px rgba(10, 22, 44, 0.35); }
@@ -295,7 +296,7 @@
   }
 </style>
 </head>
-<body data-app-reads-answers="no">
+<body data-app-reads-answers="yes">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -378,9 +379,10 @@
         <h2 id="n-title"></h2>
         <p>PharmLedger does. It counts the 3 months again after every count, keeps each job open until you’ve seen it done, and prints the record when someone asks.</p>
         <p class="small">It runs on your phone and doesn’t need patient details. Your drug register stays your legal record.</p>
-        <a class="btn" href="/">See how it works</a>
+        <p id="carry" hidden><a class="btn" id="carry-go" href="#">Open my answers in PharmLedger</a></p>
+        <p class="small" id="carry-say" hidden>They go straight to the app on this device, not to us, and nothing is added until you tap Add. On an iPhone they can’t follow you to the Home Screen app, so keep your sheet and enter them there.</p>
+        <p><a class="btn" id="how" href="/">See how it works</a></p>
         <p class="small">PharmLedger saves its records on your phone, so keep a backup. On an iPhone, add it to your Home Screen and open it from there.</p>
-        <p class="small" id="carry" hidden><a id="carry-go" href="#" style="color:inherit">Start PharmLedger with these answers</a>. They go straight to the app on this device, not to us.</p>
       </div>
       <div class="mini" aria-label="Your dates and jobs, as a list in PharmLedger">
         <p class="mini-cap" style="margin:0;color:var(--ink-2);font-size:0.9rem"><b>Your pharmacy</b>Your answers, as a list in PharmLedger</p>
@@ -830,14 +832,17 @@
     $('n-title').textContent = due ? `This sheet is right today. Who’ll remember ${g.due ? long(g.due) : MON[parts(g.dueMonth)[1] - 1]}?` : 'This sheet is right today. Who’ll keep it right?';
     const rows = [...s.no, ...s.look].slice(0, 2).map((l) => li(WORD[l.a], l.a, esc(l.t))); const ds = s.dates.slice(0, rows.length ? 2 : 3).map((d) => li(d.m, 'date', esc(dateTitle(d))));
     $('mini-lines').innerHTML = rows.concat(ds).join('');
-    // Carrying the answers over: off until the app can read them (see carry). Until then the page doesn't mention it.
-    const ready = document.body.dataset.appReadsAnswers === 'yes'; $('carry').hidden = !ready; if (ready) $('carry-go').href = carry();
+    // Carrying the answers over (the app reads them since version 1.1): offered only when there is something it can add.
+    const href = document.body.dataset.appReadsAnswers === 'yes' ? carry() : ''; $('carry').hidden = $('carry-say').hidden = !href; $('carry-go').href = href || '#'; $('how').classList.toggle('plain', !!href);
   }
-  // The answers as part of the address after the #, which a browser never sends to a server. Only made when they tap it.
-  // The app would read it once, show what it found, ask before adding anything, then clear it from the address bar.
+  // The answers as part of the address after the #, which a browser never sends to a server. Only used when they tap it.
+  // The app reads it once, clears it from the address bar, shows what it found and asks before adding anything.
+  // s8 is the day when they picked one, or else the month (YYYY-MM), and the app then asks for the day.
   function carry() {
-    const s = sheet(); const r = ans['s8-stocktake']; const day = r && r.day ? iso(...parts(r.v).slice(0, 2), r.day) : '';
-    const o = { v: 1, on: T, s8: day, audit: (ans['cc-logger'] && ans['cc-logger'].month || '').slice(0, 7), no: s.no.map((l) => l.q.id), look: s.look.map((l) => l.q.id), off: s.off };
+    const s = sheet(); const r = ans['s8-stocktake']; const known = r && /^\d{4}-\d\d-\d\d$/.test(r.v); const day = !known ? '' : r.day ? iso(...parts(r.v).slice(0, 2), r.day) : r.v.slice(0, 7);
+    const ids = (list) => list.map((l) => l.q.id).filter((id) => id !== 's8-stocktake');
+    const o = { v: 1, on: T, s8: day, audit: (ans['cc-logger'] && ans['cc-logger'].month || '').slice(0, 7), no: ids(s.no), look: ids(s.look), off: s.off };
+    if (!o.s8 && !o.no.length && !o.look.length) return '';
     return 'https://app.pharmledger.com.au/#self-check=' + btoa(JSON.stringify(o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
