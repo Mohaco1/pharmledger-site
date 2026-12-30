@@ -18,7 +18,7 @@ for (const pg of PAGES) {
   ok(`${pg} one h1, indexable, canonical and share address agree`, h.h1 === 1 && !/noindex/.test(h.robots) && h.canon === SITE + pg && h.url === SITE + pg);
   ok(`${pg} its own share picture, 1200 x 630, with title, words and alt text`, buf.readUInt32BE(16) === 1200 && buf.readUInt32BE(20) === 630 && h.tw === h.og && !seen.og.has(h.og) && !!h.ogT && !!h.ogD && h.alt.length > 20, h.og);
   ok(`${pg} structured data names the page's own address`, !!h.ld && JSON.stringify(h.ld).includes(SITE + pg) && (pg === '/' || h.ld.some((x) => x['@type'] === 'BreadcrumbList')));
-  ok(`${pg} footer links to every free page`, FREE.every((f) => h.foot.includes(f)), h.foot.join());
+  ok(`${pg} footer links to every free page, once each`, FREE.every((f) => h.foot.filter((x) => x === f).length === 1), h.foot.join());
   const dead = []; for (const l of new Set(h.links)) { const r = await p.request.get(origin + l); if (r.status() !== 200) dead.push(l); }
   ok(`${pg} every link inside the site works`, !dead.length, dead.join());
   seen.title.add(h.title); seen.desc.add(h.desc); seen.og.add(h.og); await p.close();
