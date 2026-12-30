@@ -377,7 +377,7 @@
       <div>
         <h2 id="n-title"></h2>
         <p>PharmLedger does. It counts the 3 months again after every count, keeps each job open until you’ve seen it done, and prints the record when someone asks.</p>
-        <p class="small">It runs on your phone and holds no patient details. Your drug register stays your legal record.</p>
+        <p class="small">It runs on your phone and doesn’t need patient details. Your drug register stays your legal record.</p>
         <a class="btn" href="/">See how it works</a>
         <p class="small" id="carry" hidden><a id="carry-go" href="#" style="color:inherit">Start PharmLedger with these answers</a>. They go straight to the app on this device, not to us.</p>
       </div>
@@ -589,12 +589,12 @@
       row: { yes: 'Vaccine fridge chart, filled in twice a day', look: ['Check today’s vaccine fridge readings', 'Current, minimum and maximum, twice a day.'], no: ['Get the vaccine fridge read twice a day', 'Write down current, minimum and maximum, then reset.'] },
       src: ['NSW Health, Vaccine storage and cold chain management', COLD] },
     { id: 'cc-breach', where: 'Training records', kind: 'NSW Health requirement', na: NV, svc: 'vac', shortTitle: 'Cold-chain breach protocol and staff training certificates',
-      ask: 'Are two cold chain training certificates on file?',
-      say: { yes: 'Keep them with the self-audit.', look: 'Ask the two people who look after the fridge.', no: 'The module is online, from NSW Health.' },
-      fact: 'At least two staff who manage vaccines must have passed the NSW Health module to keep ordering government-funded ones, and NSW Health can ask for the certificates.',
+      ask: 'Is a cold chain training certificate on file for everyone who looks after the vaccines?',
+      say: { yes: 'Keep them with the self-audit.', look: 'Ask everyone who looks after the fridge.', no: 'The module is online, from NSW Health.' },
+      fact: 'NSW Health wants everyone responsible for storing vaccines to do its online module, admin staff included. A new vaccine account needs at least two certificates, and NSW Health can ask to see them.',
       link: ['/procedure-starter/', 'Write a breach procedure too'],
-      row: { yes: 'Two cold chain training certificates', look: ['Find two cold chain training certificates', 'From the NSW Health online module.'], no: ['Get two staff through the NSW Health cold chain module', 'Keep both certificates on file.'] },
-      src: ['NSW Health, Vaccine storage and cold chain management', COLD] },
+      row: { yes: 'Cold chain training certificates', look: ['Find the cold chain training certificates', 'One for everyone who looks after the vaccines.'], no: ['Get everyone who looks after vaccines through the NSW Health cold chain module', 'Keep each certificate on file.'] },
+      src: ['NSW Health, Order, store and dispose of vaccines', H + 'immunisation/professionals/pharmacist-immunisers/Pages/order-store-dispose-vaccines.aspx'] },
     { id: 'staff-renewal', where: 'Council paperwork', kind: 'Council requirement', shortTitle: 'Pharmacy Council premises registration and annual declarations',
       ask: 'Did the pharmacy’s renewal and your own declaration both go in by 30 June?',
       say: { yes: 'Keep both receipts together.', look: 'Search your email for the Council’s notices from May.', no: 'Call the Council first thing.' },
@@ -628,11 +628,11 @@
       row: { yes: 'Privacy policy a patient can read', look: ['Find the privacy policy', 'A patient should be able to read it when they ask.'], no: ['Write a privacy policy and collection notice', 'The OAIC’s quick reference lists what each one covers.'] },
       src: ['OAIC, Australian Privacy Principles quick reference', 'https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-quick-reference', 'Privacy Act 1988 (Cth), APPs 1, 5 and 11'] },
     { id: 'priv-retention', fixed: true, where: 'Privacy', shortTitle: 'Health record retention (7 years / age 25) and 30-day data breach assessment',
-      duty: 'Keep patient health records for at least 7 years (or until age 25 for a child’s), and assess a suspected data breach within 30 days.',
+      duty: 'Keep patient health records, such as vaccination consent and prescribing notes, for at least 7 years (or until age 25 for a child’s), and assess a suspected data breach within 30 days.',
       ask: 'If patient details went to the wrong person, would someone know to start the 30-day assessment?',
       say: { yes: 'Write the name down for the day they’re away.', look: 'Ask who it would be.', no: 'Pick one person, and tell them.' },
       fact: 'A suspected breach has to be assessed within 30 days. If serious harm is likely, you tell the OAIC and the people affected.',
-      tip: 'Health records are a separate job: 7 years, or until a child turns 25. That line rests on an earlier reading of the Act, because its page didn’t open on 29 December.',
+      tip: 'Health records are a separate job. NSW Health asks for 7 years, or until a child turns 25, for vaccination consent and prescribing notes. Whether that reaches ordinary dispensing records isn’t settled, so get advice before you destroy any older than 2 years.',
       row: { yes: 'Who assesses a data breach, within 30 days', look: ['Ask who would assess a data breach', 'There are 30 days to do it.'], no: ['Name one person to assess a data breach', 'There are 30 days to do it.'] },
       src: ['OAIC, Responding to data breaches', 'https://www.oaic.gov.au/privacy/notifiable-data-breaches/quick-reference-guide-for-responding-to-data-breaches', 'Privacy Act 1988 (Cth), Part IIIC; Health Records and Information Privacy Act 2002 (NSW), s 25'] },
     { id: 'otp-reg', where: 'Opioid treatment', na: NO, svc: 'otp', shortTitle: 'OTP registration currency and pharmacist Standards acknowledgement',
