@@ -48,17 +48,43 @@ ok('every question names an official page', Q.every((q) => /^https:\/\/(www\.)?(
 ok('one question to a question, 140 characters at most', Q.every((q) => q.ask.length <= 140 && (q.ask.match(/\?/g) || []).length === 1), Q.filter((q) => q.ask.length > 140).map((q) => q.id).join());
 ok('no storage, no sending, no email box in the page', !/localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon|type="email"/.test(html));
 
+// With only a month tapped, the page may say only what holds for every day the count could have been (29 Dec 2026: "November"
+// used to be read as 1 November, so a count on the 20th was told it came before the rule). Each month on the list is
+// compared with every one of its days, then the sheet, the calendar file and the copied text are read for the month alone.
+for (const now of ['2026-11-04', '2026-11-05', '2026-11-30', '2026-12-29', '2026-12-31', '2027-01-15', '2027-02-01', '2027-02-28', '2027-03-01']) jobs.push(async () => {
+  const p = await open({ now: now + 'T09:00:00+11:00' }); const bad = []; let days = 0; const months = await p.$$eval('.opt input', (l) => l.map((i) => i.value).filter((v) => /^\d/.test(v)));
+  const note = () => p.evaluate(() => ({ head: document.querySelector('#note-h').innerText, all: document.querySelector('#note').innerText })); const RULE = /before the rule began/;
+  for (const m of months) { await pick(p, m); const alone = await note(); const each = [];
+    for (const d of await p.$$eval('#f-day option', (o) => o.map((x) => x.textContent).filter((x) => /^\d/.test(x)))) { await p.selectOption('#f-day', d); each.push([d, await note()]); days++; }
+    const said = each.filter(([d, n]) => RULE.test(n.all) !== (m.slice(0, 8) + d.padStart(2, '0') < '2026-11-05')); if (said.length) bad.push(`${m}: the rule is wrong on day ${said.map((x) => x[0])}`);
+    if (RULE.test(alone.all) && !each.every(([, n]) => RULE.test(n.all))) bad.push(`${m}: the month alone says "before the rule", but not every day was`);
+    const again = /^Count again in (\w+) (\d{4})/.exec(alone.head); const kind = (n) => /^Count again by/.test(n.head) ? 'yes' : 'no'; const monthOf = (n) => (/ (\w{3}) (\d{4})\.$/.exec(n.head) || []).slice(1).join(' ');
+    if (again) { if (!each.every(([, n]) => kind(n) === 'yes' && monthOf(n) === again[1].slice(0, 3) + ' ' + again[2])) bad.push(`${m}: "${alone.head}" isn’t true for every day`); }
+    else if (/has ended/.test(alone.head)) { if (!each.every(([, n]) => /ended on/.test(n.head))) bad.push(`${m}: "${alone.head}" isn’t true for every day`); }
+    else if (!/^Your 3 months ends in \w+ \d{4}, or already has\.$/.test(alone.head)) bad.push(`${m}: ${alone.head}`);
+    else if (each.every(([, n]) => kind(n) === 'yes') || each.every(([, n]) => /ended on/.test(n.head))) bad.push(`${m}: "${alone.head}" hides a sure answer`); }
+  ok(`${now}: a month alone says nothing that isn’t true for each of its days (${months.map((m) => m.slice(5, 7)).join(', ')}; ${days} days)`, !bad.length && days > 90, bad.join('; ')); await p.context().close();
+});
+jobs.push(async () => { const p = await open(); await pick(p, '2026-11-01'); const n = await text(p, '#note'); await next(p); const bad = [];
+  ok('29 Dec, November alone: next in February 2027, asks for the day, no word on the rule’s start', /^Count again in February 2027\./.test(n) && /Add the day for the exact date/.test(n) && !/before the rule|cautious/.test(n), n);
+  for (let i = 0; i < 9 && !await p.locator('#result').isVisible(); i++) { await p.locator('.opt input').first().click(); await next(p); }
+  const s = await sheet(p); const row = s.g['Dates ahead'].find((l) => /S8/.test(l.t)); if (row.m !== 'Feb 2027' || !/last done November 2026/.test(s.all) || /1 Nov|1 Feb/.test(s.all)) bad.push('sheet: ' + row.m);
+  await p.click('#share'); const copied = await p.evaluate(() => navigator.clipboard.readText()); if (!/Feb 2027: S8 count due/.test(copied) || /1 Nov|1 Feb|before the rule/.test(copied)) bad.push('copied text');
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#cal')]); const ics = fs.readFileSync(await dl.path(), 'utf8'); const ev = ics.split('BEGIN:VEVENT').find((e) => /S8/.test(e)); if (!/SUMMARY:S8 count due this month/.test(ev) || !/DTSTART;VALUE=DATE:20270201/.test(ev)) bad.push('calendar: ' + ev);
+  if (/1 February/.test(await text(p, '#n-title'))) bad.push('the step into the app names a day');
+  ok('November alone: the sheet, the copied text and the calendar name the month, never a day it can’t know', !bad.length, bad.join('; ')); await p.context().close(); });
+
 // S8 dates: today, the month and day tapped, then what the answer must say, where the line lands and what it says
 const D = [
   ['2026-12-29', '2026-12-01', 10, 'Count again by Wed 10 Mar 2027.', 'yes'], ['2026-12-29', '2026-12-01', 0, 'Count again in March 2027.', 'yes'], ['2026-12-29', '2026-11-01', 30, 'Count again by Sun 28 Feb 2027.', 'yes'],
   ['2026-12-29', '2026-09-01', 28, 'Your 3 months ended on Mon 28 Dec 2026.', 'no'], ['2026-12-29', '2026-09-01', 29, 'Your 3 months ends today.', 'no'], ['2026-12-29', '2026-09-01', 30, 'Count again by Wed 30 Dec 2026.', 'yes'], ['2026-12-29', '2026-09-01', 0, 'Your 3 months ends in December 2026, or already has.', 'look'],
-  ['2026-12-29', 'old', 0, 'Count as soon as you can.', 'no'], ['2026-12-29', 'look', 0, 'Then that’s the first thing to find.', 'look'],
+  ['2026-12-29', 'old', 0, 'Count as soon as you can.', 'no'], ['2027-02-15', 'old', 0, 'Count as soon as you can.', 'no'], ['2027-03-15', 'old', 0, 'Count as soon as you can.', 'no'], ['2026-12-29', '2026-11-01', 4, 'Count again by Thu 4 Feb 2027.', 'yes'], ['2026-12-29', '2026-11-01', 5, 'Count again by Fri 5 Feb 2027.', 'yes'], ['2026-12-29', 'look', 0, 'Then that’s the first thing to find.', 'look'],
   ['2027-01-01', '2027-01-01', 1, 'Count again by Thu 1 Apr 2027.', 'yes'], ['2027-05-31', '2027-02-01', 28, 'Your 3 months ended on Fri 28 May 2027.', 'no'], ['2027-05-31', '2027-02-01', 0, 'Your 3 months has ended.', 'no'], ['2027-07-31', '2027-04-01', 0, 'Your 3 months has ended.', 'no'], ['2027-07-30', '2027-04-01', 0, 'Your 3 months ends in July 2027, or already has.', 'look'], ['2028-02-29', '2028-02-01', 29, 'Count again by Mon 29 May 2028.', 'yes'], ['2027-03-31', '2026-12-01', 31, 'Your 3 months ends today.', 'no']
 ];
 const GROUP = { yes: 'Ready to show', no: 'Put right', look: 'Go and look' };
 for (const [now, m, day, head, a] of D) jobs.push(async () => {
   const p = await open({ now: now + 'T09:00:00+10:00' }); await pick(p, m); if (day) await p.selectOption('#f-day', String(day)); const got = await text(p, '#note-h'); const note = await text(p, '#note');
-  const early = m === 'old' ? now < '2027-02-05' : /^\d/.test(m) && (day ? m.slice(0, 8) + String(day).padStart(2, '0') : m) < '2026-11-05';
+  const early = m === 'old' ? now < '2027-03-01' : /^\d/.test(m) && (day ? m.slice(0, 8) + String(day).padStart(2, '0') < '2026-11-05' : m < '2026-11-01');
   for (let i = 0; i < 7; i++) { await next(p); await pick(p, 'yes'); } await next(p); const s = await sheet(p);
   ok(`S8 on ${now}, count ${m} day ${day || '-'}: ${head}`, got === head && !!s.g[GROUP[a]]?.some((l) => /S8/.test(l.t)) && (!early || /cautious reading/.test(note)) && (early || !/cautious reading/.test(note)), got + ' | ' + JSON.stringify(s.g[GROUP[a]]) + note);
   ok(`   and a next S8 date only when there is one`, (a === 'yes') === !!s.g['Dates ahead'].find((l) => /S8 count/.test(l.t)));
