@@ -206,6 +206,94 @@ async function interactions(page, vp, errors) {
   check(ph.tabs.length === 5 && ph.tabs.every(Boolean) && ph.keys.every(Boolean) && ph.day === 'ok' && ph.log === 'ok' && ph.ask === 'ok' && !ph.overflow.length,
     `${tag} hero phone: 5 tabs ${ph.tabs.map((b) => (b ? 'ok' : 'x')).join(' ')}, keys ${ph.keys.map((b) => (b ? 'ok' : 'x')).join(' ')}, Mon 7 Dec ${ph.day}, + Log ${ph.log}, Ask ${ph.ask}, overflow ${ph.overflow.join(',') || 'none'}`);
 
+  // v1.1 phone checks: ledger date margins, S8 date & name first, navy inspector cover, expandable Counter view answers.
+  const v11 = {};
+  const dmCount = () => page.evaluate(() => ({
+    dm: document.querySelectorAll('#p-body .p-row.has-dm > .p-dm').length,
+    dated: document.querySelectorAll('#p-body .p-row.has-dm > .p-dm:not(.is-none)').length,
+    over: (() => {
+      const fr = document.getElementById('phone').getBoundingClientRect();
+      return [...document.querySelectorAll('#phone *')].filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && (r.right > fr.right + 1 || r.left < fr.left - 1); }).length;
+    })(),
+  }));
+  await page.click('.phone-day-b[data-day="14"]');
+  const t14Dm = await dmCount();
+  await page.click('.phone-day-b[data-day="7"]');
+  const t7Dm = await dmCount();
+  await page.click('#phone [data-go="view:all"]');
+  const allDm = await dmCount();
+  await page.click('#phone [data-go="back"]');
+  await page.click('#p-tab-reviews');
+  const revDm = await dmCount();
+  await page.click('#p-tab-actions');
+  const actOpenDm = await dmCount();
+  await page.click('.phone-day-b[data-day="14"]');
+  await page.click('#p-tab-actions');
+  await page.click('#phone [data-go="list:closed"]');
+  const actClosedDm = await dmCount();
+  v11.margins = t14Dm.dated === 1 && t7Dm.dated === 2 && allDm.dated === 7 && revDm.dm === 4 && revDm.dated === 3 && actOpenDm.dated === 1 && actClosedDm.dated === 1
+    && [t14Dm, t7Dm, allDm, revDm, actOpenDm, actClosedDm].every((x) => x.over === 0);
+
+  // S8 stocktake: date and name asked first, nothing pre-selected, Choose date… shows date input.
+  await page.click('#p-tab-reviews');
+  await page.click('#phone [data-go="view:s8"]');
+  const s8Init = await page.evaluate(() => {
+    const facts = document.querySelector('#p-body .p-s8facts');
+    const q1 = document.querySelector('#p-body .p-q');
+    const dateBox = document.querySelector('#p-body .p-date-box');
+    const pressed = [...document.querySelectorAll('#p-body .p-s8facts [aria-pressed="true"]')].length;
+    const before = !!(facts && q1 && (facts.compareDocumentPosition(q1) & Node.DOCUMENT_POSITION_FOLLOWING));
+    return { before, text: facts ? facts.innerText.replace(/\s+/g, ' ') : '', pressed, dateHidden: !!dateBox && dateBox.hidden };
+  });
+  await page.click('#phone [data-go="s8date:today"]');
+  const s8Today = await page.getAttribute('#phone [data-go="s8date:today"]', 'aria-pressed');
+  await page.click('#phone [data-go="s8date:choose"]');
+  const s8ChooseVis = await page.isVisible('#p-s8-date');
+  await page.click('#phone [data-go="s8by:Jordan Avery"]');
+  const s8ByVal = await page.inputValue('#p-s8-by');
+  const s8Over = (await dmCount()).over;
+  v11.s8 = s8Init.before && /When was the stocktake done\?/.test(s8Init.text) && /Completed by/.test(s8Init.text)
+    && s8Init.pressed === 0 && s8Init.dateHidden && s8Today === 'true' && s8ChooseVis && s8ByVal === 'Jordan Avery' && s8Over === 0;
+  await page.click('#phone [data-go="back"]');
+
+  // Inspect -> navy cover -> Counter view with answers opening in place -> Exit.
+  await page.click('#p-tab-inspect');
+  await page.click('#phone .p-inspector');
+  const cover = await page.evaluate(() => {
+    const c = document.querySelector('#p-body .p-cover');
+    const fr = document.getElementById('phone').getBoundingClientRect();
+    const over = [...document.querySelectorAll('#phone *')].filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && (r.right > fr.right + 1 || r.left < fr.left - 1); }).length;
+    return c ? {
+      bg: getComputedStyle(c).backgroundColor,
+      text: c.innerText.replace(/\s+/g, ' '),
+      dockHidden: getComputedStyle(document.querySelector('#phone .p-dock')).display === 'none',
+      over,
+    } : null;
+  });
+  await page.click('#phone [data-go="view:counter"]');
+  const cvClosed = await page.evaluate(() => ({
+    rows: document.querySelectorAll('#p-body details.p-ask-d').length,
+    dm: document.querySelectorAll('#p-body details.p-ask-d > summary > .p-dm').length,
+    dated: document.querySelectorAll('#p-body details.p-ask-d > summary > .p-dm:not(.is-none)').length,
+    openBefore: document.querySelectorAll('#p-body details.p-ask-d[open]').length,
+    dockHidden: getComputedStyle(document.querySelector('#phone .p-dock')).display === 'none',
+  }));
+  await page.click('#p-body li[data-ans="s8"] > details > summary');
+  const cvOpen = await page.evaluate(() => {
+    const d = document.querySelector('#p-body li[data-ans="s8"] > details');
+    const fr = document.getElementById('phone').getBoundingClientRect();
+    const over = [...document.querySelectorAll('#phone *')].filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && (r.right > fr.right + 1 || r.left < fr.left - 1); }).length;
+    return { open: !!d?.open, text: d ? d.innerText.replace(/\s+/g, ' ') : '', over };
+  });
+  await page.click('#phone [data-go="back"]');
+  const afterExit = await phoneState();
+  v11.cover = !!cover && cover.bg === 'rgb(58, 90, 140)' && /Wattle Grove Pharmacy/.test(cover.text) && /Show the records/.test(cover.text) && /Only you see this\./.test(cover.text) && cover.dockHidden && cover.over === 0;
+  v11.counter = cvClosed.rows === 4 && cvClosed.dm === 4 && cvClosed.dated === 2 && cvClosed.openBefore === 0 && cvClosed.dockHidden
+    && cvOpen.open && /Stocktake done 18 Sep/.test(cvOpen.text) && cvOpen.over === 0 && afterExit.tab === 'inspect';
+  await page.click('#p-tab-today');
+  check(v11.margins && v11.s8 && v11.cover && v11.counter,
+    `${tag} hero phone v1.1: margins ${v11.margins}, S8 facts first ${v11.s8}, navy cover ${v11.cover}, Counter view details ${v11.counter} ${JSON.stringify({ t14Dm, t7Dm, allDm, revDm, actOpenDm, actClosedDm, s8Init, cover: cover && { bg: cover.bg, dockHidden: cover.dockHidden, over: cover.over }, cvClosed, cvOpen: { open: cvOpen.open, over: cvOpen.over } })}`);
+
   // See how a week works -> 4 static screens, Previous / Next (no autoplay)
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.click('.hero a[href="#walkthrough"]');

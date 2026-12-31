@@ -452,11 +452,50 @@
   .p-cal i.is-act { background: var(--due); }
   .p-day { flex: none; width: 34px; text-align: center; font-size: 13px; line-height: 1.25; color: var(--mute); }
   .p-day b { display: block; font-size: 18px; font-weight: 600; color: var(--ink); }
-  .p-cvh { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--hair); }
+  .p-cvh { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--hair); }
+  .p-cvh-id { flex: 1 1 auto; min-width: 0; }
   #p-results .p-kick:first-child { margin-top: 22px; }
   .p-cvh b { display: block; color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.3; }
   .p-cvh span { font-size: 14px; color: var(--mute); }
-  .p-ans .p-row-s:first-child { font-size: 13.5px; }
+  .p-cvh .p-law { flex: none; font-size: 13px; color: var(--ink); }
+  /* 31 Dec 2026 (version 1.1): ledger date margin, S8 facts first, navy inspector cover, expandable Counter view answers. */
+  .p-row.has-dm { position: relative; padding-left: 78px; }
+  .p-dm { position: absolute; left: 0; top: 0; bottom: 0; width: 66px; padding: 10px 9px 10px 0; border-right: 1px solid #CBD5E3; display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-start; color: var(--navy); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .p-dm::before { content: attr(data-top); font-size: 12.5px; line-height: 1.3; color: var(--mute); }
+  .p-dm::after { content: attr(data-day); font-size: 15px; font-weight: 600; line-height: 1.35; }
+  .p-dm.is-none::before, .p-dm.is-none::after { content: none; }
+  .p-said { display: inline-block; width: 1px; height: 1px; margin-right: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; vertical-align: bottom; }
+  .p-pill > .p-said:first-child { margin-right: -0.3em; }
+  .p-s8facts { margin: 12px 0 16px; padding: 0 0 14px; border-bottom: 1px solid #CBD5E3; }
+  .p-s8facts .p-chips { margin: 6px 0 12px; }
+  .p-s8facts .p-date-box { margin: -4px 0 12px; }
+  .phone-screen.is-cover .p-appbar, .phone-screen.is-cover .p-toast, .phone-screen.is-cover .p-dock, .phone-screen.is-nonav .p-dock { display: none; }
+  .phone-screen.is-cover .p-status { background: #3A5A8C; color: #FFFFFF; }
+  .phone-screen.is-cover .p-status-dots i { background: rgba(255, 255, 255, 0.85); }
+  .phone-screen.is-cover .p-body { padding: 0; background: #3A5A8C; color: #FFFFFF; }
+  .p-cover { min-height: 100%; display: flex; padding: 24px 20px; background: #3A5A8C; color: #FFFFFF; }
+  .p-cover-in { width: 100%; margin: auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .p-cover-mark { display: block; margin-bottom: 14px; }
+  .p-cover-h { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25; color: #FFFFFF; overflow-wrap: anywhere; }
+  .p-cover-sub { margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: #FFFFFF; }
+  .p-cover-go { width: 100%; min-height: 48px; margin-top: 24px; padding: 0 14px; font: inherit; font-weight: 600; color: #2E4A75; background: #FFFFFF; border: 1px solid #FFFFFF; border-radius: 2px; cursor: pointer; }
+  .p-cover-back { min-height: 44px; margin-top: 6px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: none; border: 0; cursor: pointer; }
+  .p-cover-own { width: 100%; margin-top: 24px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.4); font-size: 14px; line-height: 1.45; color: #FFFFFF; }
+  .p-cover button:focus-visible { outline-color: #FFFFFF; box-shadow: 0 0 0 1px #3A5A8C inset; }
+  .p-ask-list { list-style: none; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid var(--hair); }
+  .p-ask-list > li + li { border-top: 1px solid var(--hair); }
+  .p-ask-d > summary { list-style: none; cursor: pointer; }
+  .p-ask-d > summary::-webkit-details-marker { display: none; }
+  .p-ask-d > .p-ask-row { position: relative; display: flex; align-items: center; gap: 8px; min-height: 58px; padding: 10px 11px 10px 78px; color: var(--ink); }
+  .p-ask-d > .p-ask-row .p-chev { transform: rotate(90deg); }
+  .p-ask-d[open] > .p-ask-row .p-chev { transform: rotate(-90deg); }
+  .p-ask-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .p-ask-q { font-size: 13.5px; line-height: 1.35; color: var(--mute); }
+  .p-ask-a { font-size: 15.5px; font-weight: 600; line-height: 1.3; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .p-ask-in { position: relative; padding: 0 12px 10px 78px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .p-ask-in::before { content: ""; position: absolute; left: 66px; top: 0; bottom: 0; border-left: 1px solid #CBD5E3; margin-left: -1px; }
+  .p-ask-s { font-size: 13.5px; line-height: 1.45; color: var(--mute); }
+  .p-ask-in .p-link { min-height: 36px; font-size: 14px; }
   .p-toast { flex: none; margin: 0; padding: 0 15px; font-size: 14px; line-height: 1.4; color: var(--navy); background: var(--oxford-soft); }
   .p-toast:not(:empty) { padding: 9px 15px; border-top: 1px solid rgba(58, 90, 140, 0.2); }
   .p-dock { flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--hair-strong); background: #FFFFFF; }
@@ -470,6 +509,23 @@
   .phone-frame.is-large .p-calm, .phone-frame.is-large .p-h { font-size: 24px; }
   .phone-frame.is-large .p-row-s, .phone-frame.is-large .p-row-d, .phone-frame.is-large .p-lede, .phone-frame.is-large .p-hist li { font-size: 16.5px; }
   .phone-frame.is-large .p-pill, .phone-frame.is-large .p-law, .phone-frame.is-large .p-grp, .phone-frame.is-large .p-kick { font-size: 15px; }
+  .phone-frame.is-large .p-row.has-dm, .phone-frame.is-large .p-ask-d > .p-ask-row, .phone-frame.is-large .p-ask-in { padding-left: 86px; }
+  .phone-frame.is-large .p-dm { width: 74px; }
+  .phone-frame.is-large .p-dm::before { font-size: 14px; }
+  .phone-frame.is-large .p-dm::after { font-size: 17px; }
+  .phone-frame.is-large .p-ask-in::before { left: 74px; }
+  .phone-frame.is-large .p-ask-q, .phone-frame.is-large .p-ask-s { font-size: 15.5px; }
+  .phone-frame.is-large .p-ask-a { font-size: 18px; }
+  @media (max-width: 350px) {
+    .phone-frame.is-large .p-row.has-dm, .phone-frame.is-large .p-ask-d > .p-ask-row { padding-left: 12px; flex-wrap: wrap; row-gap: 2px; }
+    .phone-frame.is-large .p-row.has-dm > .p-row-c { flex: 1 1 calc(100% - 30px); }
+    .phone-frame.is-large .p-row.has-dm > .p-pill { order: 3; }
+    .phone-frame.is-large .p-row.has-dm > .p-chev { order: 2; }
+    .phone-frame.is-large .p-row.has-dm > .p-dm, .phone-frame.is-large .p-ask-d > .p-ask-row > .p-dm { position: static; order: -1; flex: 0 0 100%; width: auto; padding: 0; border: 0; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+    .phone-frame.is-large .p-row.has-dm > .p-dm.is-none, .phone-frame.is-large .p-ask-d > .p-ask-row > .p-dm.is-none { display: none; }
+    .phone-frame.is-large .p-ask-in { padding-left: 12px; }
+    .phone-frame.is-large .p-ask-in::before { content: none; }
+  }
   .phone-hint { margin: 10px 4px 0; font-size: 13.5px; line-height: 1.45; color: var(--mute); text-align: center; }
   @media (hover: none) { .phone-keys { display: none; } }
   @media (prefers-reduced-motion: no-preference) {
@@ -685,7 +741,7 @@
             <div class="scr-bar is-tab"><b>Actions</b><span>Thu 3 Dec</span></div>
             <div class="scr-body">
               <p>1 open. Only you close an action once you’ve seen the fix.</p>
-              <div class="p-box"><div class="p-row"><span class="p-row-c"><span class="p-row-t">Vaccine fridge door seal worn</span><span class="p-row-s">Site visit</span><span class="p-pill is-due">Waiting · check back 7 Dec</span></span></div></div>
+              <div class="p-box"><div class="p-row has-dm"><span class="p-dm" data-top="Sun" data-day="13 Dec" role="img" aria-label="13 Dec 2026"></span><span class="p-row-c"><span class="p-row-t">Vaccine fridge door seal worn</span><span class="p-row-s">Site visit</span><span class="p-pill is-due">Waiting · check back 7 Dec</span></span></div></div>
               <p class="foot-line">Waiting on: Seal technician · visit booked 7 Dec. On Mon 7 Dec the technician fits a replacement seal, and the action still stays open until you see it.</p>
             </div>
           </div>
@@ -709,7 +765,7 @@
             <div class="scr-bar is-tab"><b>Today</b><span>Mon 14 Dec</span></div>
             <div class="scr-body">
               <p class="p-calm">Nothing overdue. One check due on Fri 18 Dec.</p>
-              <div class="p-box"><p class="p-grp">Coming up · 1</p><div class="p-row"><span class="p-row-c"><span class="p-row-t">S8 stocktake</span><span class="p-pill is-due">Next due 18 Dec · 4 days left</span></span></div></div>
+              <div class="p-box"><p class="p-grp">Coming up · 1</p><div class="p-row has-dm"><span class="p-dm" data-top="Fri" data-day="18 Dec" aria-hidden="true"></span><span class="p-row-c"><span class="p-row-t">S8 stocktake</span><span class="p-pill is-due"><span class="p-said">Next due 18 Dec · </span>4 days left</span></span></div></div>
               <p class="foot-line">Every 3 months: last 18 Sep, next due Fri 18 Dec. The fridge seal, closed 12 Dec, has left the list and is on the record.</p>
             </div>
           </div>
@@ -1128,11 +1184,11 @@
     if (!frame || !body || !appbar) return;
     const stage = document.getElementById('phone-stage');
     const tabs = Array.from(frame.querySelectorAll('.p-dock [role="tab"]'));
-    const S = { day: '14', scope: 'single', tab: 'today', view: null, from: null, cal: false, actions: 'open', looked: {}, ans: {}, logged: [], logErr: false, logText: '', q: '', large: false };
+    const S = { day: '14', scope: 'single', tab: 'today', view: null, from: null, cal: false, actions: 'open', looked: {}, ans: {}, s8DateMode: '', s8Date: '', s8By: '', logged: [], logErr: false, logText: '', q: '', large: false };
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const say = (t) => { toast.textContent = ''; window.setTimeout(() => { toast.textContent = t; }, 30); };
     const d7 = () => S.day === '7';
-    // The app's own icons (version 1.0).
+    // The app's own icons (version 1.1).
     const ICONS = {
       chev: '<path d="M9 5l7 7-7 7"/>', back: '<path d="M15 5l-7 7 7 7"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', tick: '<path d="M5 12l4 4L19 6"/>',
       check: '<path d="M5 12l4 4L19 6"/>', page: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>', bag: '<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5h8v2"/>', plus: '<path d="M12 5v14M5 12h14"/>',
@@ -1143,25 +1199,34 @@
     const ico = (n, cls) => '<svg class="' + (cls || 'p-i') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ICONS[n] + '</svg>';
     const chev = ico('chev', 'p-chev');
     const pill = (cls, t) => '<span class="p-pill ' + cls + '">' + t + '</span>';
+    const dm = (m) => {
+      if (!m || !m.length) return '<span class="p-dm is-none" aria-hidden="true"></span>';
+      const a11y = m[2] ? ' role="img" aria-label="' + esc(m[2]) + '"' : ' aria-hidden="true"';
+      return '<span class="p-dm" data-top="' + esc(m[0]) + '" data-day="' + esc(m[1]) + '"' + a11y + '></span>';
+    };
     // One row, as the app draws it: title, small line, then one status under them (tag) or at the right (end).
+    // With dm (ledger margin), the date sits down the left; srDate keeps the words for screen readers and search.
     const row = (o) => {
-      const inner = (o.ic ? ico(o.ic) : '') + (o.pre || '') + '<span class="p-row-c">' + (o.top ? '<span class="p-row-s">' + o.top + '</span>' : '') + '<span class="p-row-t">' + o.t + '</span>' + (o.s || o.law ? '<span class="p-row-s">' + (o.law ? '<span class="p-law">Required by law</span> ' : '') + (o.s || '') + '</span>' : '') + (o.date ? '<span class="p-row-d">' + o.date + '</span>' : '') + (o.tag || '') + '</span>' + (o.end || '') + (o.go || o.href ? chev : '');
-      if (o.href) return '<a class="p-row" href="' + o.href + '">' + inner + '</a>';
-      if (o.go) return '<button type="button" class="p-row" data-go="' + o.go + '">' + inner + '</button>';
-      return '<div class="p-row">' + inner + '</div>';
+      const hasDm = Array.isArray(o.dm);
+      const cls = 'p-row' + (hasDm ? ' has-dm' : '');
+      const inner = (o.ic ? ico(o.ic) : '') + (o.pre || '') + '<span class="p-row-c">' + (o.top ? '<span class="p-row-s">' + o.top + '</span>' : '') + '<span class="p-row-t">' + o.t + '</span>' + (o.s || o.law ? '<span class="p-row-s">' + (o.law ? '<span class="p-law">Required by law</span> ' : '') + (o.s || '') + '</span>' : '') + (o.srDate ? '<span class="p-said">' + o.srDate + '</span>' : o.date ? '<span class="p-row-d">' + o.date + '</span>' : '') + (o.tag || '') + '</span>' + (o.end || '') + (o.go || o.href ? chev : '') + (hasDm ? dm(o.dm) : '');
+      if (o.href) return '<a class="' + cls + '" href="' + o.href + '">' + inner + '</a>';
+      if (o.go) return '<button type="button" class="' + cls + '" data-go="' + o.go + '">' + inner + '</button>';
+      return '<div class="' + cls + '">' + inner + '</div>';
     };
     const box = (h, cls) => '<div class="p-box' + (cls ? ' ' + cls : '') + '">' + h + '</div>';
     const kick = (t) => '<p class="p-kick">' + t + '</p>';
     const seg = (cls, label, opts) => '<div class="' + cls + '" role="group" aria-label="' + label + '">' + opts.map(([go, l, on]) => '<button type="button" data-go="' + go + '" aria-pressed="' + !!on + '">' + l + '</button>').join('') + '</div>';
     const sealOpen = () => d7();
     const openCount = () => (sealOpen() ? 1 : 0) + S.logged.length;
-    const s8Tag = (pre) => pill('is-due', pre + ' 18 Dec · ' + (d7() ? '11' : '4') + ' days left');
+    const s8Tag = (pre) => pill('is-due', '<span class="p-said">' + pre + ' 18 Dec · </span>' + (d7() ? '11' : '4') + ' days left');
     const s8Row = (o) => row(Object.assign({ t: 'S8 stocktake', go: 'view:s8' }, o));
 
     // The white bar on top: the notebook mark, the tab's name and the pharmacy; a screen inside a tab has Back and its own name.
     const MARK = '<svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false"><path d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#2E4A75" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><line x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#2E4A75" stroke-width="1.6"/><path d="M19.5 16.5V23.5M16 20H23" stroke="#C9A55C" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    const MARK_OPEN = '<svg width="56" height="56" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false"><path d="M13.5 23.5H7C5.619 23.5 4.5 22.381 4.5 21V6C4.5 4.619 5.619 3.5 7 3.5H17C18.381 3.5 19.5 4.619 19.5 6V13.5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><line x1="8.5" y1="3.5" x2="8.5" y2="23.5" stroke="#FFFFFF" stroke-width="1.6"/><path d="M19.5 16.5V23.5M16 20H23" stroke="#C9A55C" stroke-width="2.2" stroke-linecap="round"/></svg>';
     const TITLES = { today: 'Today', reviews: 'Reviews', actions: 'Actions', inspect: 'Inspect', more: 'More' };
-    const VIEWS = { action: 'Action', log: 'Log an issue', ask: 'Ask &amp; search', counter: 'Counter view', s8: 'S8 stocktake', all: 'All scheduled items' };
+    const VIEWS = { action: 'Action', log: 'Log an issue', ask: 'Ask &amp; search', cover: 'For the inspector', counter: 'Counter view', s8: 'S8 stocktake', all: 'All scheduled items' };
     const askBtnH = '<button type="button" class="p-ask" id="p-ask" aria-label="Ask and search">' + ico('search') + '</button>';
     const bar = () => {
       if (S.view) return '<button type="button" class="p-back" data-go="back" aria-label="' + (S.view === 'counter' ? 'Exit Counter view' : 'Back') + '">' + ico('back') + (S.view === 'counter' ? 'Exit' : '') + '</button><span class="p-bar-c"><span class="p-bar-t">' + VIEWS[S.view] + '</span></span>';
@@ -1193,7 +1258,7 @@
         if (S.cal) h += calendar();
         else {
           h += '<p class="p-calm">' + (d7() ? 'Nothing overdue. One action to check back today.' : 'Nothing overdue. One check due on Fri 18 Dec.') + '</p>';
-          h += box((d7() ? '<p class="p-grp is-you">For you · 1</p>' + row({ t: 'Vaccine fridge door seal worn', tag: pill('is-due', 'Waiting · check back 7 Dec'), go: 'action' }) : '') + '<p class="p-grp">Coming up · 1</p>' + s8Row({ tag: s8Tag('Next due') }));
+          h += box((d7() ? '<p class="p-grp is-you">For you · 1</p>' + row({ t: 'Vaccine fridge door seal worn', dm: ['Mon', '7 Dec'], tag: pill('is-due', 'Waiting · check back 7 Dec'), go: 'action' }) : '') + '<p class="p-grp">Coming up · 1</p>' + s8Row({ dm: ['Fri', '18 Dec'], tag: s8Tag('Next due') }));
         }
         h += '<button type="button" class="p-all" data-go="view:all"><span>See all scheduled items</span>' + chev + '</button>';
         if (S.cal) return h;
@@ -1205,10 +1270,10 @@
       reviews() {
         let h = '<p class="p-lede">Every check in your plan and when it’s next due. “Recommended” ones are PharmLedger’s suggestion.</p>';
         h += kick('Core pharmacy checks');
-        h += box(row({ t: 'Owner walk-around', s: 'Recommended · 5 quick ticks as you walk the dispensary', go: 'peek' }) +
-          s8Row({ s: 'Quarterly', law: true, tag: s8Tag('Due') }) +
-          row({ t: 'Monthly script &amp; OTP spot-check', s: 'Recommended · Monthly', date: 'Due 4 Jan 2027', go: 'peek' }) +
-          row({ t: 'Proprietor site visit', s: 'Recommended · Quarterly', date: 'Due 3 Mar 2027', go: 'peek' }));
+        h += box(row({ t: 'Owner walk-around', dm: [], s: 'Recommended · 5 quick ticks as you walk the dispensary', go: 'peek' }) +
+          s8Row({ dm: ['Fri', '18 Dec'], s: 'Quarterly', law: true, tag: s8Tag('Due') }) +
+          row({ t: 'Monthly script &amp; OTP spot-check', dm: ['Mon', '4 Jan', '4 Jan 2027'], s: 'Recommended · Monthly', srDate: 'Due 4 Jan 2027', go: 'peek' }) +
+          row({ t: 'Proprietor site visit', dm: ['2027', '3 Mar', '3 Mar 2027'], s: 'Recommended · Quarterly', srDate: 'Due 3 Mar 2027', go: 'peek' }));
         return h;
       },
       actions() {
@@ -1217,16 +1282,16 @@
         h += seg('p-tabs', 'Which actions to show', [['list:open', 'Open <b>' + n + '</b>', S.actions === 'open'], ['list:closed', 'Closed <b>' + closed + '</b>', S.actions === 'closed']]);
         let list = '';
         if (S.actions === 'open') {
-          S.logged.forEach((t) => { list += row({ t: esc(t), s: 'Added on this page · not saved' }); });
-          if (sealOpen()) list += row({ t: 'Vaccine fridge door seal worn', s: 'Site visit', end: pill('is-plain', 'Waiting'), go: 'action' });
+          S.logged.forEach((t) => { list += row({ t: esc(t), dm: [], s: 'Added on this page · not saved' }); });
+          if (sealOpen()) list += row({ t: 'Vaccine fridge door seal worn', dm: ['Sun', '13 Dec', '13 Dec 2026'], s: 'Site visit', end: pill('is-plain', 'Waiting'), go: 'action' });
           if (!list) list = '<div class="p-row"><span class="p-row-s">No open actions.</span></div>';
-        } else if (closed) list = row({ t: 'Vaccine fridge door seal worn', s: 'Site visit', end: pill('is-ok', 'Closed 12 Dec'), go: 'action' });
+        } else if (closed) list = row({ t: 'Vaccine fridge door seal worn', dm: ['Sat', '12 Dec'], s: 'Site visit', end: pill('is-ok', 'Closed<span class="p-said"> 12 Dec</span>'), go: 'action' });
         else list = '<div class="p-row"><span class="p-row-s">No closed actions yet.</span></div>';
         return h + box(list);
       },
       inspect() {
         let h = '<p class="p-lede">For an inspector at the counter or a locum on day one.</p>';
-        h += kick('Inspection') + '<button type="button" class="p-inspector" data-go="view:counter"><b>An inspector is here</b><span>Opens Counter view (read-only)</span></button>';
+        h += kick('Inspection') + '<button type="button" class="p-inspector" data-go="view:cover"><b>An inspector is here</b><span>Opens Counter view (read-only)</span></button>';
         h += box(row({ ic: 'check', t: 'Practice inspection', s: '2 things to sort out first', go: 'peek' }) + row({ ic: 'page', t: 'Evidence pack', s: 'Print or PDF for inspectors', href: '#record' }) +
           row({ ic: 'search', t: 'Find a record', s: 'Search by date or type', go: 'view:ask' }) +
           row({ ic: 'bag', t: 'Evidence locations', s: 'Where every record is kept', go: 'peek' }) +
@@ -1274,14 +1339,32 @@
       },
       s8() {
         const left = 6 - Object.keys(S.ans).length;
-        let h = '<p class="p-lede"><span class="p-law">Required by law</span> · Every 3 months · due 18 Dec. Your DD book stays your register.</p><p class="p-note" style="margin-bottom:16px">' + left + ' questions left · tap one answer for each</p>';
+        const dmOpts = [['today', 'Today'], ['yesterday', 'Yesterday'], ['choose', 'Choose date…']];
+        let h = '<p class="p-lede"><span class="p-law">Required by law</span> · Every 3 months · due 18 Dec. Your DD book stays your register.</p>';
+        h += '<section class="p-s8facts" aria-label="The count">';
+        h += '<p class="p-label">When was the stocktake done?</p>';
+        h += '<div class="p-chips" role="group" aria-label="When was the stocktake done?">' + dmOpts.map(([m, l]) => '<button type="button" class="p-chip" data-go="s8date:' + m + '" aria-pressed="' + (S.s8DateMode === m) + '">' + l + '</button>').join('') + '</div>';
+        h += '<div class="p-date-box"' + (S.s8DateMode === 'choose' ? '' : ' hidden') + '><input class="p-input" id="p-s8-date" type="date" max="2026-12-14" aria-label="Stocktake date" value="' + esc(S.s8Date) + '" /></div>';
+        h += '<label class="p-label" for="p-s8-by">Completed by</label>';
+        h += '<div class="p-chips" role="group" aria-label="Who completed the stocktake"><button type="button" class="p-chip" data-go="s8by:Jordan Avery" aria-pressed="' + (S.s8By === 'Jordan Avery') + '">Jordan Avery (you)</button></div>';
+        h += '<input class="p-input" id="p-s8-by" type="text" autocomplete="off" placeholder="Or type a name (e.g. a locum)" value="' + esc(S.s8By) + '" />';
+        h += '<p class="p-note" style="margin-top:6px">Tap a pharmacist from Staff, or type another name.</p>';
+        h += '</section>';
+        h += '<p class="p-note" style="margin-bottom:16px">' + left + ' questions left · tap one answer for each</p>';
         QS.forEach(([q, opts], i) => { h += '<p class="p-q">' + (i + 1) + '. ' + q + '</p><div class="p-chips" role="group" aria-label="' + q + '">' + opts.map((o, k) => '<button type="button" class="p-chip" data-go="ans:' + i + ':' + k + '" aria-pressed="' + (S.ans[i] === k) + '">' + o + '</button>').join('') + '</div>'; });
-        h += '<p class="p-note">The other four, then when it was done and by whom, are in the app.</p><button type="button" class="p-btn" disabled>Sign off &amp; save review</button><p class="p-note"><button type="button" class="p-link" data-go="ics">Add the date to your calendar</button></p>';
+        h += '<p class="p-note">The other four questions and proprietor sign-off are in the app.</p><button type="button" class="p-btn" disabled>Sign off &amp; save review</button><p class="p-note"><button type="button" class="p-link" data-go="ics">Add the date to your calendar</button></p>';
         return h;
       },
       all() {
-        return kick('Next 14 days') + box((d7() ? row({ t: 'Vaccine fridge door seal worn', tag: pill('is-due', 'Waiting · check back 7 Dec'), go: 'action' }) : '') + s8Row({ tag: s8Tag('Next due') })) +
-          kick('Later') + box([['Monthly script &amp; OTP spot-check', '4 Jan 2027'], ['Staff safety meeting', '12 Jan 2027'], ['Proprietor check-in', '21 Jan 2027'], ['Proprietor site visit', '3 Mar 2027'], ['Pharmacy premises registration renewal', '30 Jun 2027']].map(([t, d]) => row({ t: t, date: 'Due ' + d, go: 'peek' })).join(''));
+        const later = [
+          ['Monthly script &amp; OTP spot-check', ['Mon', '4 Jan'], '4 Jan 2027'],
+          ['Staff safety meeting', ['Tue', '12 Jan'], '12 Jan 2027'],
+          ['Proprietor check-in', ['Thu', '21 Jan'], '21 Jan 2027'],
+          ['Proprietor site visit', ['2027', '3 Mar'], '3 Mar 2027'],
+          ['Pharmacy premises registration renewal', ['2027', '30 Jun'], '30 Jun 2027']
+        ];
+        return kick('Next 14 days') + box((d7() ? row({ t: 'Vaccine fridge door seal worn', dm: ['Mon', '7 Dec'], tag: pill('is-due', 'Waiting · check back 7 Dec'), go: 'action' }) : '') + s8Row({ dm: ['Fri', '18 Dec'], tag: s8Tag('Next due') })) +
+          kick('Later') + box(later.map(([t, m, full]) => row({ t: t, dm: [m[0], m[1], full], srDate: 'Due ' + full, go: 'peek' })).join(''));
       },
       log() {
         let h = '<div class="p-chips" style="margin-top:0">' + ['Fridge log', 'S8 register', 'RUM bin', 'Premises'].map((t) => '<button type="button" class="p-chip" data-go="fill:' + t + '">' + t + '</button>').join('') + '</div>';
@@ -1298,11 +1381,26 @@
         h += '<p class="p-note">No patient names. Nothing you type here is saved. Try “fridge”, “S8” or a name.</p>';
         return h + '<div id="p-results">' + results() + '</div>';
       },
+      cover() {
+        return '<div class="p-cover"><div class="p-cover-in">' +
+          '<span class="p-cover-mark" aria-hidden="true">' + MARK_OPEN + '</span>' +
+          '<p class="p-cover-h">Wattle Grove Pharmacy</p>' +
+          '<p class="p-cover-sub">Records for the inspector. Read only.</p>' +
+          '<button type="button" class="p-cover-go" data-go="view:counter">Show the records</button>' +
+          '<button type="button" class="p-cover-back" data-go="back">Back</button>' +
+          '<p class="p-cover-own"><b>Only you see this.</b> 2 things are still on your list. Your list isn’t shown to the inspector.</p>' +
+          '</div></div>';
+      },
       counter() {
-        const a = (top, t, s) => row({ top: top, t: t, s: s });
-        let h = '<div class="p-cvh"><span><b>Wattle Grove Pharmacy</b>' + S.day + ' Dec 2026</span>' + '<span class="p-law">Read-only</span></div>' + kick('At a glance');
-        h += box(a('Last S8 stocktake', '18 Sep', 'Next due by 18 Dec') + a('Pharmacist and staff registrations', 'All recorded as current', 'First to run out 10 Aug 2027') + a('Owner’s last site visit', '3 Dec', 'Signed off by the proprietor') + a('Problems found and fixed', d7() ? '1 open, 0 closed in 90 days' : '0 open, 1 closed in 90 days', ''), 'p-ans');
-        return h + '<p class="p-note">It isn’t built to hold patient details. Nothing on this screen can be changed.</p>';
+        const items = [
+          { id: 's8', ask: 'Last S8 stocktake', says: 'Next due by 18 Dec', dm: ['2026', '18 Sep', '18 Sep 2026'], lines: ['Stocktake done 18 Sep', 'Drug register: Dispensing safe, bound book'], to: 'peek' },
+          { id: 'staff', ask: 'Pharmacist and staff registrations', says: 'All recorded as current', dm: [], lines: ['First to run out 10 Aug 2027'], to: 'peek' },
+          { id: 'visit', ask: 'Owner’s last site visit', says: 'Signed off by the proprietor', dm: ['Thu', '3 Dec'], lines: ['Visit on 3 Dec', 'Next planned 3 Mar 2027'], to: 'peek' },
+          { id: 'actions', ask: 'Problems found and fixed', says: d7() ? '1 open, 0 closed in 90 days' : '0 open, 1 closed in 90 days', dm: [], lines: [d7() ? 'Vaccine fridge door seal worn · waiting on Seal technician' : 'Vaccine fridge door seal worn · closed 12 Dec'], to: 'peek' }
+        ];
+        let h = '<div class="p-cvh">' + MARK + '<span class="p-cvh-id"><b>Wattle Grove Pharmacy</b><span>Mon ' + S.day + ' Dec 2026</span></span><span class="p-law">Read only</span></div>' + kick('At a glance');
+        h += '<ul class="p-ask-list">' + items.map((r) => '<li data-ans="' + r.id + '"><details class="p-ask-d"><summary class="p-ask-row"><span class="p-ask-main"><span class="p-ask-q">' + r.ask + '</span><span class="p-ask-a">' + r.says + '</span></span>' + dm(r.dm) + chev + '</summary><div class="p-ask-in">' + r.lines.map((l) => '<p class="p-ask-s">' + l + '</p>').join('') + '<button type="button" class="p-link" data-go="' + r.to + '">See the records</button></div></details></li>').join('') + '</ul>';
+        return h + '<p class="p-note">Proprietor oversight record only, from what is recorded in PharmLedger. It isn’t built to hold patient details. Nothing can be changed from this view.</p>';
       }
     };
 
@@ -1320,6 +1418,7 @@
       return hits.map((r) => kick(r.g) + box(row({ t: r.t, s: r.s(), go: r.go }))).join('');
     }
 
+    const screenEl = frame.querySelector('.phone-screen');
     function render(focus) {
       tabs.forEach((t) => {
         const on = t.dataset.tab === S.tab;
@@ -1327,6 +1426,10 @@
         t.tabIndex = on ? 0 : -1;
       });
       body.setAttribute('aria-labelledby', 'p-tab-' + S.tab);
+      if (screenEl) {
+        screenEl.classList.toggle('is-cover', S.view === 'cover');
+        screenEl.classList.toggle('is-nonav', S.view === 'counter');
+      }
       appbar.innerHTML = bar();
       frame.classList.toggle('is-large', S.large);
       body.innerHTML = S.view ? views[S.view]() : screens[S.tab]();
@@ -1344,7 +1447,7 @@
     function openView(v) {
       S.from = S.view ? S.from : S.tab;
       S.view = v;
-      render(v === 'log' ? '#p-log-t' : v === 'ask' ? '#p-q' : '.p-back');
+      render(v === 'log' ? '#p-log-t' : v === 'ask' ? '#p-q' : v === 'cover' ? '.p-cover-go' : '.p-back');
     }
 
     function act(go, el) {
@@ -1355,6 +1458,24 @@
       if (go.indexOf('size:') === 0) { S.large = go === 'size:large'; return render('[data-go="' + go + '"]'); }
       if (go.indexOf('cal:') === 0) { S.cal = go === 'cal:cal'; return render('[data-go="' + go + '"]'); }
       if (go.indexOf('ans:') === 0) { const p = go.split(':'); S.ans[p[1]] = Number(p[2]); const y = body.scrollTop; render('[data-go="' + go + '"]'); body.scrollTop = y; return; }
+      if (go.indexOf('s8date:') === 0) {
+        const m = go.slice(7);
+        S.s8DateMode = m;
+        if (m === 'today') S.s8Date = d7() ? '2026-12-07' : '2026-12-14';
+        else if (m === 'yesterday') S.s8Date = d7() ? '2026-12-06' : '2026-12-13';
+        const y = body.scrollTop;
+        render('[data-go="' + go + '"]');
+        body.scrollTop = y;
+        return;
+      }
+      if (go.indexOf('s8by:') === 0) {
+        const n = go.slice(5);
+        S.s8By = S.s8By === n ? '' : n;
+        const y = body.scrollTop;
+        render('[data-go="' + go + '"]');
+        body.scrollTop = y;
+        return;
+      }
       if (go.indexOf('fill:') === 0) { S.logText = go.slice(5); S.logErr = false; return render('#p-log-t'); }
       switch (go) {
         case 'look': S.looked[S.day] = true; return render('[data-go="unlook"]');
@@ -1393,6 +1514,12 @@
     frame.addEventListener('input', (e) => {
       if (e.target.id === 'p-q') { S.q = e.target.value; const r = document.getElementById('p-results'); if (r) r.innerHTML = results(); }
       if (e.target.id === 'p-log-t') { S.logText = e.target.value; }
+      if (e.target.id === 'p-s8-date') { S.s8Date = e.target.value; }
+      if (e.target.id === 'p-s8-by') {
+        S.s8By = e.target.value;
+        const chip = frame.querySelector('[data-go="s8by:Jordan Avery"]');
+        if (chip) chip.setAttribute('aria-pressed', String(S.s8By === 'Jordan Avery'));
+      }
     });
     frame.addEventListener('keydown', (e) => {
       const tab = e.target.closest && e.target.closest('.p-dock [role="tab"]');
